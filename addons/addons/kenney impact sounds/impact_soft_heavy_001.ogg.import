@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b430fwtsbosjh"
+path="res://.godot/imported/impact_soft_heavy_001.ogg-ca00b228d084c4bbd11dd6c92166c013.oggvorbisstr"
+
+[deps]
+
+source_file="res://addons/addons/kenney impact sounds/impact_soft_heavy_001.ogg"
+dest_files=["res://.godot/imported/impact_soft_heavy_001.ogg-ca00b228d084c4bbd11dd6c92166c013.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

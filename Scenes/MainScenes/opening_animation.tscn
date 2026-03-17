@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://cx1sfnaddkafr"]
+
+[ext_resource type="PackedScene" uid="uid://bdddkoym64pdj" path="res://Scenes/Ikons/CharacterIcon2.tscn" id="1_gsjhn"]
+
+[node name="OpeningAnimation" type="Node2D"]
+
+[node name="TextureButton" parent="." instance=ExtResource("1_gsjhn")]
+offset_left = 539.0
+offset_top = 266.0
+offset_right = 639.0
+offset_bottom = 336.0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(579, 314)
+zoom = Vector2(2, 2)

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3 uid="uid://b3b8dqow31qwr"]
+
+[ext_resource type="Script" path="res://Data/Units/unit_stats.gd" id="1_yx4i0"]
+
+[resource]
+script = ExtResource("1_yx4i0")
+name = "Skeleton"
+team = 0
+HP = 50
+Dmg = 6
+CD = 2
+speed = 7
+LVL = 1
+BuffChance = 1.0
+evolved = false
+max_targets = 1
+crit_chance = 0.0
+crit_multiplier = 1.5
+dodge_chance = 0.1
+range = 1.0
+life_steal = 0.0
+on_evolve_dmg_mult = 1.0
+special_dmg_mult = 1.0
+knockback_power = 0.0
+weight_class = "medium"
+debuff_duration_mult = 1.0
+buff_duration_mult = 1.0

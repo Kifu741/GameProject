@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3 uid="uid://cj7nrackn3du"]
+
+[ext_resource type="Script" path="res://Data/Units/unit_stats.gd" id="1_y5g8e"]
+
+[resource]
+script = ExtResource("1_y5g8e")
+name = "GoblinSpawner"
+team = 0
+HP = 69
+Dmg = 0
+CD = 0
+speed = 0
+LVL = 1
+BuffChance = 0.1
+evolved = false

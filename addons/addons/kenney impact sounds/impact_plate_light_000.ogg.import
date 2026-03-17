@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cr8s5kpayh5uv"
+path="res://.godot/imported/impact_plate_light_000.ogg-c43178639b6036140d35288dc1544305.oggvorbisstr"
+
+[deps]
+
+source_file="res://addons/addons/kenney impact sounds/impact_plate_light_000.ogg"
+dest_files=["res://.godot/imported/impact_plate_light_000.ogg-c43178639b6036140d35288dc1544305.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

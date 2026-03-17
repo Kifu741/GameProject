@@ -1,0 +1,176 @@
+[gd_scene load_steps=12 format=3 uid="uid://ctue20i43vdh0"]
+
+[ext_resource type="Theme" uid="uid://cq221xged0b2b" path="res://Data/UI/MainTheme.tres" id="1_813ic"]
+[ext_resource type="Script" path="res://Scripts/MainScenes/upgrade.gd" id="1_sg14j"]
+[ext_resource type="Script" path="res://Scripts/Others/gridDropr.gd" id="2_7y2d2"]
+[ext_resource type="Texture2D" uid="uid://1fcst2imlyrv" path="res://Pictures/BackGrounds/BlackSmithBG.png" id="2_278kx"]
+[ext_resource type="Texture2D" uid="uid://r8y158t824l0" path="res://Pictures/Resources/wood20-pixilart.png" id="4_76q6k"]
+[ext_resource type="Texture2D" uid="uid://blhkdv24ckebg" path="res://Pictures/Items/BorderUI3.png" id="4_j6uo6"]
+[ext_resource type="Theme" uid="uid://cux0do4tonwpn" path="res://Data/UI/CustomButton/Default.tres" id="6_f3vns"]
+[ext_resource type="Script" path="res://Scripts/Buttons/button_do_city.gd" id="8_t4g8s"]
+[ext_resource type="Texture2D" uid="uid://d3a5h6pqh2vlt" path="res://Pictures/Items/MissingUnit.png" id="9_bfg6u"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_464sv"]
+font_size = 20
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_l2ceu"]
+font_size = 20
+
+[node name="UpgradeRoom" type="Control"]
+layout_mode = 3
+anchor_left = -0.048
+anchor_top = -0.134
+anchor_right = -0.048
+anchor_bottom = -0.134
+offset_left = -46.704
+offset_top = -29.168
+offset_right = 78.296
+offset_bottom = 124.832
+theme = ExtResource("1_813ic")
+script = ExtResource("1_sg14j")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -1094.0
+offset_top = -592.0
+offset_right = 16.0
+offset_bottom = -5.0
+color = Color(0.65351, 0.617147, 0.558235, 1)
+
+[node name="BlackSmithBg" type="Sprite2D" parent="."]
+position = Vector2(-620, -486)
+texture = ExtResource("2_278kx")
+
+[node name="UnitsBG" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -982.5
+offset_top = -613.0
+offset_right = -487.5
+offset_bottom = -194.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_j6uo6")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="UpgradeSlotBG" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -476.5
+offset_top = -478.0
+offset_right = -226.5
+offset_bottom = -307.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_j6uo6")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-561, -328)
+zoom = Vector2(1.4, 1.4)
+
+[node name="GridContainer" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -6.36
+anchor_top = -2.857
+anchor_right = 0.904
+anchor_bottom = 0.358
+offset_left = -101.0
+offset_top = -74.022
+offset_right = -551.0
+offset_bottom = -317.132
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 10
+columns = 4
+script = ExtResource("2_7y2d2")
+
+[node name="MissingUnit" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = -335.0
+offset_top = -329.0
+offset_right = -235.0
+offset_bottom = -259.0
+texture_normal = ExtResource("9_bfg6u")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+z_index = 1
+layout_mode = 1
+offset_left = -335.0
+offset_top = -329.0
+offset_right = -213.0
+offset_bottom = -301.0
+localize_numeral_system = false
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = -399.0
+offset_top = -217.0
+offset_right = -175.0
+offset_bottom = -120.0
+theme = ExtResource("6_f3vns")
+text = "LEVEL UP 
+"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16
+anchor_top = 0.075
+anchor_right = 0.16
+anchor_bottom = 0.075
+offset_left = -375.0
+offset_top = -390.55
+offset_right = -327.0
+offset_bottom = -359.55
+label_settings = SubResource("LabelSettings_464sv")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="."]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = -222.0
+offset_top = -378.0
+offset_right = -189.0
+offset_bottom = -354.0
+label_settings = SubResource("LabelSettings_l2ceu")
+
+[node name="Wood-pixilart" type="Sprite2D" parent="."]
+position = Vector2(-372, -368)
+scale = Vector2(2, 2)
+texture = ExtResource("4_76q6k")
+
+[node name="Wood-pixilart2" type="Sprite2D" parent="."]
+position = Vector2(-254, -368)
+scale = Vector2(2, 2)
+texture = ExtResource("4_76q6k")
+
+[node name="town" type="Button" parent="."]
+layout_mode = 0
+offset_left = -322.0
+offset_top = -551.0
+offset_right = -159.0
+offset_bottom = -489.0
+theme = ExtResource("6_f3vns")
+text = "Town"
+script = ExtResource("8_t4g8s")
+
+[connection signal="button_up" from="Button2" to="." method="_on_button_2_button_up"]
+[connection signal="pressed" from="town" to="town" method="_on_pressed"]

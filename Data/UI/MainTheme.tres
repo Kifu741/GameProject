@@ -1,0 +1,15 @@
+[gd_resource type="Theme" load_steps=5 format=3 uid="uid://cq221xged0b2b"]
+
+[ext_resource type="StyleBox" uid="uid://4r4ktc80xts7" path="res://Data/UI/hover_button.tres" id="1_qg4wj"]
+[ext_resource type="StyleBox" uid="uid://pm3u6owjjhy8" path="res://Data/UI/pressed_button.tres" id="3_puchn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5fpv5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kk0vf"]
+
+[resource]
+Button/font_sizes/font_size = 32
+Button/styles/focus = SubResource("StyleBoxEmpty_5fpv5")
+Button/styles/hover = ExtResource("1_qg4wj")
+Button/styles/normal = SubResource("StyleBoxTexture_kk0vf")
+Button/styles/pressed = ExtResource("3_puchn")

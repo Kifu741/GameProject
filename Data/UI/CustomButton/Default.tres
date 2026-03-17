@@ -1,0 +1,45 @@
+[gd_resource type="Theme" load_steps=10 format=3 uid="uid://cux0do4tonwpn"]
+
+[ext_resource type="Texture2D" uid="uid://dxp2acy860t6r" path="res://Pictures/Buttons/DisabledM.png" id="1_1j16k"]
+[ext_resource type="Texture2D" uid="uid://b4w438iyuv57b" path="res://Pictures/Buttons/HoverM.png" id="1_bu2nd"]
+[ext_resource type="Texture2D" uid="uid://c7hxep4morln6" path="res://Pictures/Buttons/NormalM.png" id="2_1dllc"]
+[ext_resource type="Texture2D" uid="uid://b53tpo671ac8a" path="res://Pictures/Buttons/PressedM.png" id="3_p2yo0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5ihbx"]
+texture = ExtResource("1_1j16k")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ap7nq"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h1ay2"]
+texture = ExtResource("1_bu2nd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_03x5d"]
+texture = ExtResource("2_1dllc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rx1mu"]
+texture = ExtResource("3_p2yo0")
+
+[resource]
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+Button/colors/icon_focus_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 4
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 32
+Button/styles/disabled = SubResource("StyleBoxTexture_5ihbx")
+Button/styles/focus = SubResource("StyleBoxEmpty_ap7nq")
+Button/styles/hover = SubResource("StyleBoxTexture_h1ay2")
+Button/styles/normal = SubResource("StyleBoxTexture_03x5d")
+Button/styles/pressed = SubResource("StyleBoxTexture_rx1mu")

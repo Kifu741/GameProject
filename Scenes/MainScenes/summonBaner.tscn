@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3 uid="uid://bpoua45xao37p"]
+
+[ext_resource type="Script" path="res://Scripts/Banners/summon_baner.gd" id="1_k708p"]
+[ext_resource type="Theme" uid="uid://cux0do4tonwpn" path="res://Data/UI/CustomButton/Default.tres" id="2_cht33"]
+
+[node name="SummonBaner" type="Node2D"]
+position = Vector2(585, 264)
+script = ExtResource("1_k708p")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(0, 700)
+offset_left = -803.0
+offset_top = -300.0
+offset_right = 786.0
+offset_bottom = 400.0
+color = Color(0.368627, 0.368627, 0.309804, 0.541176)
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="."]
+offset_left = -134.0
+offset_top = 245.0
+offset_right = 141.0
+offset_bottom = 360.0
+theme = ExtResource("2_cht33")
+theme_override_font_sizes/font_size = 60
+text = "BACK"
+
+[node name="Button2" type="Button" parent="."]
+offset_left = -172.0
+offset_top = -228.0
+offset_right = 178.0
+offset_bottom = -106.0
+theme = ExtResource("2_cht33")
+theme_override_font_sizes/font_size = 60
+button_mask = 0
+text = "NEW UNIT"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

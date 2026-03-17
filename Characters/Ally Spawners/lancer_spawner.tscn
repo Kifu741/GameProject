@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://dshn7emgra264"]
+
+[ext_resource type="Script" path="res://Scripts/Characters/Ally Spawners/lancer_spawner.gd" id="1_od5rl"]
+[ext_resource type="PackedScene" uid="uid://bnl5d4hx5p4ta" path="res://Characters/Ally/lancer.tscn" id="2_obqtb"]
+
+[node name="LancerSpawner" type="CharacterBody2D"]
+script = ExtResource("1_od5rl")
+unit_scene = ExtResource("2_obqtb")

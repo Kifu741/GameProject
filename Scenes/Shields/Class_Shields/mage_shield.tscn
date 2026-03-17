@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://b08dst5nd0e8o"]
+
+[ext_resource type="Texture2D" uid="uid://da7oyrr5i3y23" path="res://Pictures/Shields/unishieldmage-pixilart.png" id="1_4d5ur"]
+
+[node name="MAGEshield" type="TextureButton"]
+texture_normal = ExtResource("1_4d5ur")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

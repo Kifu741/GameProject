@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bm2snh3jafeq7"]
+
+[ext_resource type="Texture2D" uid="uid://dk283l3dxoxfr" path="res://Pictures/Shields/uniclass-pixilart.png" id="1_7020j"]
+
+[node name="SUPPORTshield" type="TextureButton"]
+texture_normal = ExtResource("1_7020j")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

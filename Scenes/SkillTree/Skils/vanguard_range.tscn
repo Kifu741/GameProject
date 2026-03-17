@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dkp3n2qs6l6aj"]
+
+[ext_resource type="Script" path="res://Scripts/Skills/vanguard_range.gd" id="1_kgvat"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_852c1"]
+size = Vector2(21.9999, 97.625)
+
+[node name="vanguard_range" type="Area2D"]
+script = ExtResource("1_kgvat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-24.1875, -1.51587e-05)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_852c1")

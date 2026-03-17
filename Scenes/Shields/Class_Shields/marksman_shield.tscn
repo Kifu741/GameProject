@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://s1p5y3qhl2e6"]
+
+[ext_resource type="Texture2D" uid="uid://ccfn0hyu73k3i" path="res://Pictures/Shields/unishieldarcher-pixilart.png" id="1_my88k"]
+
+[node name="MARKSMANshield" type="TextureButton"]
+texture_normal = ExtResource("1_my88k")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

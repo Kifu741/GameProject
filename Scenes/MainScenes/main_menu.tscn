@@ -1,0 +1,100 @@
+[gd_scene load_steps=8 format=3 uid="uid://7xixepyvcisy"]
+
+[ext_resource type="Theme" uid="uid://cux0do4tonwpn" path="res://Data/UI/CustomButton/Default.tres" id="1_8y07b"]
+[ext_resource type="Script" path="res://Scripts/Buttons/button_do_lvl_selection.gd" id="1_ibl0i"]
+[ext_resource type="Texture2D" uid="uid://b40q2iwsbmtg5" path="res://Pictures/BackGrounds/MenuBG.png" id="2_2u2ec"]
+[ext_resource type="Script" path="res://Scripts/Components/animation_component.gd" id="2_lalln"]
+[ext_resource type="Script" path="res://Scripts/Buttons/button_do_settings.gd" id="3_4ac4l"]
+[ext_resource type="Script" path="res://Scripts/GameSaves/ResetButton.gd" id="4_jg3gh"]
+[ext_resource type="Script" path="res://Scripts/Buttons/quit_game_button.gd" id="6_nij32"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+theme = ExtResource("1_8y07b")
+
+[node name="MenuBg" type="Sprite2D" parent="."]
+position = Vector2(-11.8591, 43)
+scale = Vector2(1.03448, 0.921875)
+texture = ExtResource("2_2u2ec")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = -105.0
+offset_top = -117.0
+offset_right = 107.0
+offset_bottom = -44.0
+text = "Play"
+script = ExtResource("1_ibl0i")
+
+[node name="AnimationComponent2" type="Node" parent="Button"]
+script = ExtResource("2_lalln")
+hover_scale = Vector2(1.2, 1.1)
+time = 0.3
+transition_type = 10
+
+[node name="SettingsButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = -105.0
+offset_top = -19.0
+offset_right = 107.0
+offset_bottom = 54.0
+text = "Settings"
+script = ExtResource("3_4ac4l")
+
+[node name="AnimationComponent" type="Node" parent="SettingsButton"]
+script = ExtResource("2_lalln")
+hover_scale = Vector2(1.2, 1.1)
+time = 0.3
+transition_type = 10
+
+[node name="QuitButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = -105.0
+offset_top = 171.0
+offset_right = 107.0
+offset_bottom = 244.0
+text = "Quit"
+script = ExtResource("6_nij32")
+
+[node name="AnimationComponent2" type="Node" parent="QuitButton"]
+script = ExtResource("2_lalln")
+hover_scale = Vector2(1.2, 1.1)
+time = 0.3
+transition_type = 10
+
+[node name="ResetButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = -105.0
+offset_top = 77.0
+offset_right = 107.0
+offset_bottom = 150.0
+text = "RESET!!!"
+script = ExtResource("4_jg3gh")
+
+[node name="AnimationComponent3" type="Node" parent="ResetButton"]
+script = ExtResource("2_lalln")
+hover_scale = Vector2(1.2, 1.1)
+time = 0.3
+transition_type = 10
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="TextureButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = -305.0
+offset_top = -298.0
+offset_right = 308.0
+offset_bottom = -173.0
+theme_override_font_sizes/font_size = 80
+action_mode = 0
+button_mask = 0
+keep_pressed_outside = true
+text = "Game_Name"
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="button_up" from="SettingsButton" to="SettingsButton" method="_on_button_up"]
+[connection signal="pressed" from="SettingsButton" to="SettingsButton" method="_on_pressed"]
+[connection signal="button_up" from="QuitButton" to="QuitButton" method="_on_button_up"]
+[connection signal="button_up" from="ResetButton" to="ResetButton" method="_on_button_up"]
+[connection signal="pressed" from="ResetButton" to="ResetButton" method="_on_pressed"]

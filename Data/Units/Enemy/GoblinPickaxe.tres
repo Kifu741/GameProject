@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3 uid="uid://5i2up67qpf2j"]
+
+[ext_resource type="Script" path="res://Data/Units/unit_stats.gd" id="1_747pe"]
+
+[resource]
+script = ExtResource("1_747pe")
+name = "GoblinPickaxe"
+team = 0
+HP = 20
+speed = 8
+CD = 5
+Dmg = 8
+HPperLVL = 1
+DmgperLVL = 1
+LVL = 1

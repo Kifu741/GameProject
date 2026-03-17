@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bi6afj6tqvuag"]
+
+[ext_resource type="Texture2D" uid="uid://c3seqqjo5wquh" path="res://Pictures/Shields/unishield-tank-pixilart.png" id="1_jgecb"]
+
+[node name="TANKshield" type="TextureButton"]
+texture_normal = ExtResource("1_jgecb")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

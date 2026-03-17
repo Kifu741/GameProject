@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3 uid="uid://58uuatia6xdi"]
+
+[ext_resource type="Script" path="res://Data/Units/unit_stats.gd" id="1_b5ov2"]
+
+[resource]
+script = ExtResource("1_b5ov2")
+name = "SkeletonArmored"
+team = 0
+HP = 200
+Dmg = 16
+CD = 2
+speed = 6
+LVL = 1
+BuffChance = 1.0
+evolved = false

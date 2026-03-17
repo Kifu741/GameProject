@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3 uid="uid://ybyegha7004t"]
+
+[ext_resource type="Script" path="res://Scripts/Buttons/item_banner.gd" id="1_x7vgd"]
+
+[node name="Item_banner" type="Node2D"]
+script = ExtResource("1_x7vgd")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -68.0
+offset_top = 55.0
+offset_right = 1291.0
+offset_bottom = 582.0
+color = Color(0.760784, 0.945098, 0.933333, 0.356863)
+
+[node name="Button" type="Button" parent="."]
+offset_left = 503.0
+offset_top = 438.0
+offset_right = 687.0
+offset_bottom = 509.0
+text = "Back"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+offset_left = 572.0
+offset_top = 302.0
+offset_right = 680.0
+offset_bottom = 367.0
+size_flags_horizontal = 4
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

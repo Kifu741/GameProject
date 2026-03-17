@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://bcwd6cint7m7a"]
+
+[ext_resource type="Script" path="res://Scripts/Characters/Enemy Spawners/skeleton_spawner.gd" id="1_2rmka"]
+[ext_resource type="PackedScene" uid="uid://c0bstl84u1hia" path="res://Characters/Enemy/skeleton.tscn" id="2_mcqt8"]
+
+[node name="skeleton_spawner" type="CharacterBody2D"]
+script = ExtResource("1_2rmka")
+unit_scene = ExtResource("2_mcqt8")

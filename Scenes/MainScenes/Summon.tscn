@@ -1,0 +1,172 @@
+[gd_scene load_steps=17 format=3 uid="uid://1hc8uh0o1bul"]
+
+[ext_resource type="Script" path="res://Scripts/MainScenes/summon.gd" id="1_ic3kx"]
+[ext_resource type="Script" path="res://Scripts/Buttons/button_do_city.gd" id="1_rd2er"]
+[ext_resource type="Texture2D" uid="uid://ea1ojbfnnrii" path="res://Pictures/BackGrounds/basicGlow.png" id="2_1bsoq"]
+[ext_resource type="Texture2D" uid="uid://cf6jsxivbtlho" path="res://Pictures/BackGrounds/Summon2.png" id="2_x1pbv"]
+[ext_resource type="Texture2D" uid="uid://blhkdv24ckebg" path="res://Pictures/Items/BorderUI3.png" id="3_gkc2e"]
+[ext_resource type="Script" path="res://Scripts/Buttons/label_in_summon.gd" id="4_wmkcr"]
+[ext_resource type="Theme" uid="uid://cux0do4tonwpn" path="res://Data/UI/CustomButton/Default.tres" id="5_8a6ny"]
+[ext_resource type="Script" path="res://Scripts/Buttons/basic_summon.gd" id="6_a7i3b"]
+[ext_resource type="Script" path="res://Scripts/Buttons/epic_summon.gd" id="7_od272"]
+[ext_resource type="Script" path="res://Scripts/Buttons/label_to_rare_in_summon.gd" id="7_ou4vh"]
+[ext_resource type="PackedScene" uid="uid://2ig73lt24j5o" path="res://Scenes/Ikons/Currency/basic_summon_crystal.tscn" id="7_qupai"]
+[ext_resource type="PackedScene" uid="uid://dligvhptenrao" path="res://Scenes/Ikons/Currency/epic_summon_crystal.tscn" id="8_4ugph"]
+[ext_resource type="Script" path="res://Scripts/Buttons/label_epic_in_summon.gd" id="8_ep3jf"]
+[ext_resource type="Script" path="res://Scripts/Buttons/rare_summon.gd" id="8_ph4y3"]
+[ext_resource type="PackedScene" uid="uid://burf38lc470xx" path="res://Scenes/Ikons/Currency/rare_summon_crystal.tscn" id="9_mse0h"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_c3qg0"]
+font_size = 45
+
+[node name="Summon" type="Node2D"]
+script = ExtResource("1_ic3kx")
+
+[node name="BasicSummonBG" type="Sprite2D" parent="."]
+position = Vector2(-58, 51)
+scale = Vector2(1.097, 1.067)
+texture = ExtResource("2_1bsoq")
+
+[node name="NormalBG" type="Sprite2D" parent="."]
+position = Vector2(-39, 51)
+scale = Vector2(1.10206, 1.06696)
+texture = ExtResource("2_x1pbv")
+
+[node name="UnitsBG2" type="NinePatchRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -267.0
+offset_right = -221.0
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_gkc2e")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="UnitsBG3" type="NinePatchRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.0
+offset_top = -267.0
+offset_right = 116.0
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_gkc2e")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="UnitsBG4" type="NinePatchRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 237.0
+offset_top = -267.0
+offset_right = 466.0
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_gkc2e")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="BasicSummon" type="Button" parent="."]
+offset_left = -404.0
+offset_top = -139.0
+offset_right = -262.0
+offset_bottom = -67.0
+theme = ExtResource("5_8a6ny")
+theme_override_font_sizes/font_size = 25
+text = "Summon"
+script = ExtResource("6_a7i3b")
+
+[node name="EpicSummon" type="Button" parent="."]
+offset_left = -70.0
+offset_top = -139.0
+offset_right = 72.0
+offset_bottom = -67.0
+theme = ExtResource("5_8a6ny")
+theme_override_font_sizes/font_size = 25
+text = "Summon"
+script = ExtResource("7_od272")
+
+[node name="RareSummon" type="Button" parent="."]
+offset_left = 285.0
+offset_top = -139.0
+offset_right = 427.0
+offset_bottom = -67.0
+theme = ExtResource("5_8a6ny")
+theme_override_font_sizes/font_size = 25
+text = "Summon"
+script = ExtResource("8_ph4y3")
+
+[node name="Button2" type="Button" parent="."]
+offset_left = 484.0
+offset_top = -300.0
+offset_right = 557.0
+offset_bottom = -231.0
+theme = ExtResource("5_8a6ny")
+theme_override_font_sizes/font_size = 50
+text = "x"
+script = ExtResource("1_rd2er")
+
+[node name="Camera2D" type="Camera2D" parent="." groups=["MainCamera"]]
+
+[node name="LabelBasic" type="Label" parent="."]
+offset_left = -392.0
+offset_top = -242.0
+offset_right = -259.0
+offset_bottom = -155.0
+label_settings = SubResource("LabelSettings_c3qg0")
+script = ExtResource("4_wmkcr")
+
+[node name="LabelRare" type="Label" parent="."]
+offset_left = 296.0
+offset_top = -242.0
+offset_right = 429.0
+offset_bottom = -155.0
+label_settings = SubResource("LabelSettings_c3qg0")
+script = ExtResource("7_ou4vh")
+
+[node name="LabelEpic" type="Label" parent="."]
+offset_left = -58.0
+offset_top = -242.0
+offset_right = 75.0
+offset_bottom = -155.0
+label_settings = SubResource("LabelSettings_c3qg0")
+script = ExtResource("8_ep3jf")
+
+[node name="Rare_summon_crystal" parent="." instance=ExtResource("9_mse0h")]
+position = Vector2(407, -210)
+scale = Vector2(4, 4)
+
+[node name="Basic_summon_crystal" parent="." instance=ExtResource("7_qupai")]
+position = Vector2(-283, -210)
+scale = Vector2(4, 4)
+
+[node name="Epic_summon_crystal" parent="." instance=ExtResource("8_4ugph")]
+position = Vector2(63, -210)
+scale = Vector2(4, 4)
+
+[connection signal="pressed" from="BasicSummon" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button2" to="Button2" method="_on_pressed"]

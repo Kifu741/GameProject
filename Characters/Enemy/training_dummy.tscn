@@ -1,0 +1,67 @@
+[gd_scene load_steps=12 format=3 uid="uid://cae20880dep1q"]
+
+[ext_resource type="Script" path="res://Scripts/Characters/Enemy/training_dummy.gd" id="1_1icsg"]
+[ext_resource type="Material" uid="uid://db3gtqccalhki" path="res://Data/hit_effect.tres" id="1_w4o8p"]
+[ext_resource type="Resource" uid="uid://donfvmlu8mep6" path="res://Data/Units/Enemy/TrainingDummy.tres" id="2_ve3wf"]
+[ext_resource type="Texture2D" uid="uid://b2d7bom3rcomt" path="res://Pictures/Enemy/Training Dummy/dummy_01.png" id="4_j8s6a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_egega"]
+size = Vector2(16, 23.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7bye"]
+atlas = ExtResource("4_j8s6a")
+region = Rect2(0, 0, 19, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgsek"]
+atlas = ExtResource("4_j8s6a")
+region = Rect2(19, 0, 19, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_262ba"]
+atlas = ExtResource("4_j8s6a")
+region = Rect2(38, 0, 19, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25fcj"]
+atlas = ExtResource("4_j8s6a")
+region = Rect2(57, 0, 19, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtysv"]
+atlas = ExtResource("4_j8s6a")
+region = Rect2(76, 0, 19, 25)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8ndx6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u7bye")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgsek")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_262ba")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25fcj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qtysv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="Training dummy" type="CharacterBody2D" groups=["Enemy"]]
+material = ExtResource("1_w4o8p")
+script = ExtResource("1_1icsg")
+stats = ExtResource("2_ve3wf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(6, -11)
+shape = SubResource("RectangleShape2D_egega")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(6, -11)
+sprite_frames = SubResource("SpriteFrames_8ndx6")
+autoplay = "default"
+flip_h = true

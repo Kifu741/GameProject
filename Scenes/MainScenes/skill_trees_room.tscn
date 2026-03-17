@@ -1,0 +1,1852 @@
+[gd_scene load_steps=15 format=3 uid="uid://2kovq0egub2m"]
+
+[ext_resource type="Script" path="res://Scripts/MainScenes/skill_trees_room.gd" id="1_68csx"]
+[ext_resource type="Texture2D" uid="uid://cykk0a7xmusob" path="res://Pictures/BackGrounds/ArmoryBG.png" id="2_pbpg4"]
+[ext_resource type="Texture2D" uid="uid://blhkdv24ckebg" path="res://Pictures/Items/BorderUI3.png" id="3_u2vw7"]
+[ext_resource type="Script" path="res://Scripts/Others/gridDropr.gd" id="4_5qwjn"]
+[ext_resource type="Texture2D" uid="uid://d3a5h6pqh2vlt" path="res://Pictures/Items/MissingUnit.png" id="5_27dkm"]
+[ext_resource type="Theme" uid="uid://cux0do4tonwpn" path="res://Data/UI/CustomButton/Default.tres" id="6_w3p5q"]
+[ext_resource type="Script" path="res://Scenes/SkillTree/Class/right.gd" id="6_ys5pk"]
+[ext_resource type="Texture2D" uid="uid://dvt1mwphesv2d" path="res://Pictures/Icons/rarity_orangev2.png" id="7_a5ee4"]
+[ext_resource type="Texture2D" uid="uid://se5lgc7g34ic" path="res://Pictures/Icons/rarity_bluev2.png" id="7_ga44u"]
+[ext_resource type="Texture2D" uid="uid://h2ssq8myq3lw" path="res://Pictures/Icons/green_icon.png" id="7_yxysc"]
+[ext_resource type="Texture2D" uid="uid://b6l5rfd1nn8fj" path="res://Pictures/Icons/rarity_purplev2.png" id="9_42qi6"]
+[ext_resource type="Script" path="res://Scripts/Icons/IconSkript.gd" id="9_u168j"]
+[ext_resource type="Texture2D" uid="uid://cdb56bsy7h23p" path="res://Pictures/Icons/SkillTreeIcons/Mage/ikona-mage01.png" id="10_4ljj1"]
+[ext_resource type="Script" path="res://Scenes/SkillTree/Fraction/left.gd" id="10_bi3gx"]
+
+[node name="SkillTreesRoom" type="Control"]
+layout_mode = 3
+anchor_left = -0.048
+anchor_top = -0.134
+anchor_right = -0.048
+anchor_bottom = -0.134
+offset_left = -46.704
+offset_top = -29.168
+offset_right = 78.296
+offset_bottom = 124.832
+script = ExtResource("1_68csx")
+
+[node name="ArmoryBg" type="Sprite2D" parent="."]
+position = Vector2(-367, -199)
+texture = ExtResource("2_pbpg4")
+
+[node name="UnitsBG" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1019.5
+offset_top = -621.0
+offset_right = -384.5
+offset_bottom = -184.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_u2vw7")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-561, -328)
+zoom = Vector2(1.4, 1.4)
+
+[node name="GridContainer" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -7.496
+anchor_top = -3.344
+anchor_right = 0.904
+anchor_bottom = 0.358
+offset_left = -3.0
+offset_top = -9.02399
+offset_right = -449.0
+offset_bottom = -317.132
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 10
+columns = 4
+script = ExtResource("4_5qwjn")
+
+[node name="Town" type="Button" parent="."]
+layout_mode = 0
+offset_left = -311.0
+offset_top = -553.0
+offset_right = -161.0
+offset_bottom = -483.0
+theme = ExtResource("6_w3p5q")
+text = "Town
+"
+
+[node name="SkilTreeBG" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1025.5
+offset_top = -629.0
+offset_right = -220.5
+offset_bottom = -182.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_u2vw7")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Button" type="Button" parent="SkilTreeBG"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 398.0
+offset_right = 78.0
+offset_bottom = 432.0
+theme = ExtResource("6_w3p5q")
+
+[node name="Tank" type="Control" parent="SkilTreeBG"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_ys5pk")
+
+[node name="HH" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 407.75
+offset_top = 189.0
+offset_right = 425.75
+offset_bottom = 207.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="LL" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 721.75
+offset_top = 189.0
+offset_right = 739.75
+offset_bottom = 207.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="JJ" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 564.75
+offset_top = 189.0
+offset_right = 582.75
+offset_bottom = 207.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="KK" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 643.75
+offset_top = 189.0
+offset_right = 661.75
+offset_bottom = 207.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="RR" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 487.5
+offset_top = 20.0
+offset_right = 505.5
+offset_bottom = 38.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="QQ" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 409.75
+offset_top = 20.0
+offset_right = 427.75
+offset_bottom = 38.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="UU" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 723.75
+offset_top = 20.0
+offset_right = 741.75
+offset_bottom = 38.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="SS" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 566.75
+offset_top = 20.0
+offset_right = 584.75
+offset_bottom = 38.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="TT" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 645.75
+offset_top = 20.0
+offset_right = 663.75
+offset_bottom = 38.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="MM" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 448.75
+offset_top = 103.0
+offset_right = 466.75
+offset_bottom = 121.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="DD" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 449.0
+offset_top = 274.0
+offset_right = 474.0
+offset_bottom = 299.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="NN" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 103.0
+offset_right = 546.0
+offset_bottom = 121.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="EE" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 274.0
+offset_right = 546.0
+offset_bottom = 292.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="OO" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 607.0
+offset_top = 103.0
+offset_right = 625.0
+offset_bottom = 121.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="FF" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 607.0
+offset_top = 274.0
+offset_right = 625.0
+offset_bottom = 292.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="PP" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 686.0
+offset_top = 103.0
+offset_right = 704.0
+offset_bottom = 121.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="GG" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 686.0
+offset_top = 274.0
+offset_right = 704.0
+offset_bottom = 292.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="AA" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 485.5
+offset_top = 359.0
+offset_right = 503.5
+offset_bottom = 377.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="BB" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 564.75
+offset_top = 359.0
+offset_right = 582.75
+offset_bottom = 377.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="CC" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 643.75
+offset_top = 359.0
+offset_right = 661.75
+offset_bottom = 377.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="II" type="TextureButton" parent="SkilTreeBG/Tank"]
+layout_mode = 0
+offset_left = 485.5
+offset_top = 189.0
+offset_right = 503.5
+offset_bottom = 207.0
+scale = Vector2(2.138, 2.138)
+texture_normal = ExtResource("10_4ljj1")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("10_4ljj1")
+script = ExtResource("9_u168j")
+
+[node name="Bruiser" type="Control" parent="SkilTreeBG"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_ys5pk")
+
+[node name="II" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 485.5
+offset_top = 189.0
+offset_right = 503.5
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="HH" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 407.75
+offset_top = 189.0
+offset_right = 425.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="LL" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 721.75
+offset_top = 189.0
+offset_right = 739.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="JJ" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 564.75
+offset_top = 189.0
+offset_right = 582.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="KK" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 643.75
+offset_top = 189.0
+offset_right = 661.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="RR" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 487.5
+offset_top = 20.0
+offset_right = 505.5
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="QQ" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 409.75
+offset_top = 20.0
+offset_right = 427.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="UU" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 723.75
+offset_top = 20.0
+offset_right = 741.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="SS" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 566.75
+offset_top = 20.0
+offset_right = 584.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="TT" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 645.75
+offset_top = 20.0
+offset_right = 663.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="MM" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 448.75
+offset_top = 103.0
+offset_right = 466.75
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="DD" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 448.75
+offset_top = 274.0
+offset_right = 466.75
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="NN" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 103.0
+offset_right = 546.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="EE" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 274.0
+offset_right = 546.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="OO" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 607.0
+offset_top = 103.0
+offset_right = 625.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="FF" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 607.0
+offset_top = 274.0
+offset_right = 625.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="PP" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 686.0
+offset_top = 103.0
+offset_right = 704.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="GG" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 686.0
+offset_top = 274.0
+offset_right = 704.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="AA" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 485.5
+offset_top = 359.0
+offset_right = 503.5
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="BB" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 564.75
+offset_top = 359.0
+offset_right = 582.75
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="CC" type="TextureButton" parent="SkilTreeBG/Bruiser"]
+layout_mode = 0
+offset_left = 643.75
+offset_top = 359.0
+offset_right = 661.75
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="Scout" type="Control" parent="SkilTreeBG"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_ys5pk")
+
+[node name="II" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 485.5
+offset_top = 189.0
+offset_right = 503.5
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="HH" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 407.75
+offset_top = 189.0
+offset_right = 425.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="LL" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 721.75
+offset_top = 189.0
+offset_right = 739.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="JJ" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 564.75
+offset_top = 189.0
+offset_right = 582.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="KK" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 643.75
+offset_top = 189.0
+offset_right = 661.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="RR" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 487.5
+offset_top = 20.0
+offset_right = 505.5
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="QQ" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 409.75
+offset_top = 20.0
+offset_right = 427.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="UU" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 723.75
+offset_top = 20.0
+offset_right = 741.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="SS" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 566.75
+offset_top = 20.0
+offset_right = 584.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="TT" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 645.75
+offset_top = 20.0
+offset_right = 663.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="MM" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 448.75
+offset_top = 103.0
+offset_right = 466.75
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="DD" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 448.75
+offset_top = 274.0
+offset_right = 466.75
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="NN" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 103.0
+offset_right = 546.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="EE" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 274.0
+offset_right = 546.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="OO" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 607.0
+offset_top = 103.0
+offset_right = 625.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="FF" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 607.0
+offset_top = 274.0
+offset_right = 625.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="PP" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 686.0
+offset_top = 103.0
+offset_right = 704.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="GG" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 686.0
+offset_top = 274.0
+offset_right = 704.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="AA" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 485.5
+offset_top = 359.0
+offset_right = 503.5
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="BB" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 564.75
+offset_top = 359.0
+offset_right = 582.75
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="CC" type="TextureButton" parent="SkilTreeBG/Scout"]
+layout_mode = 0
+offset_left = 643.75
+offset_top = 359.0
+offset_right = 661.75
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="Marksman" type="Control" parent="SkilTreeBG"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_ys5pk")
+
+[node name="II" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 485.5
+offset_top = 189.0
+offset_right = 503.5
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="HH" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 407.75
+offset_top = 189.0
+offset_right = 425.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="LL" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 721.75
+offset_top = 189.0
+offset_right = 739.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="JJ" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 564.75
+offset_top = 189.0
+offset_right = 582.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="KK" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 643.75
+offset_top = 189.0
+offset_right = 661.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="RR" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 487.5
+offset_top = 20.0
+offset_right = 505.5
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="QQ" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 409.75
+offset_top = 20.0
+offset_right = 427.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="UU" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 723.75
+offset_top = 20.0
+offset_right = 741.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="SS" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 566.75
+offset_top = 20.0
+offset_right = 584.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="TT" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 645.75
+offset_top = 20.0
+offset_right = 663.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="MM" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 448.75
+offset_top = 103.0
+offset_right = 466.75
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="DD" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 448.75
+offset_top = 274.0
+offset_right = 466.75
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="NN" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 103.0
+offset_right = 546.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="EE" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 274.0
+offset_right = 546.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="OO" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 607.0
+offset_top = 103.0
+offset_right = 625.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="FF" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 607.0
+offset_top = 274.0
+offset_right = 625.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="PP" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 686.0
+offset_top = 103.0
+offset_right = 704.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="GG" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 686.0
+offset_top = 274.0
+offset_right = 704.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="AA" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 485.5
+offset_top = 359.0
+offset_right = 503.5
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="BB" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 564.75
+offset_top = 359.0
+offset_right = 582.75
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="CC" type="TextureButton" parent="SkilTreeBG/Marksman"]
+layout_mode = 0
+offset_left = 643.75
+offset_top = 359.0
+offset_right = 661.75
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="Mage" type="Control" parent="SkilTreeBG"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_ys5pk")
+
+[node name="II" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 485.5
+offset_top = 189.0
+offset_right = 503.5
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="HH" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 407.75
+offset_top = 189.0
+offset_right = 425.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="LL" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 721.75
+offset_top = 189.0
+offset_right = 739.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="JJ" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 564.75
+offset_top = 189.0
+offset_right = 582.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="KK" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 643.75
+offset_top = 189.0
+offset_right = 661.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="RR" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 487.5
+offset_top = 20.0
+offset_right = 505.5
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="QQ" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 409.75
+offset_top = 20.0
+offset_right = 427.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="UU" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 723.75
+offset_top = 20.0
+offset_right = 741.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="SS" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 566.75
+offset_top = 20.0
+offset_right = 584.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="TT" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 645.75
+offset_top = 20.0
+offset_right = 663.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="MM" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 448.75
+offset_top = 103.0
+offset_right = 466.75
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="DD" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 448.75
+offset_top = 274.0
+offset_right = 466.75
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="NN" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 103.0
+offset_right = 546.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="EE" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 274.0
+offset_right = 546.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="OO" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 607.0
+offset_top = 103.0
+offset_right = 625.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="FF" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 607.0
+offset_top = 274.0
+offset_right = 625.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="PP" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 686.0
+offset_top = 103.0
+offset_right = 704.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="GG" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 686.0
+offset_top = 274.0
+offset_right = 704.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="AA" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 485.5
+offset_top = 359.0
+offset_right = 503.5
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="BB" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 564.75
+offset_top = 359.0
+offset_right = 582.75
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="CC" type="TextureButton" parent="SkilTreeBG/Mage"]
+layout_mode = 0
+offset_left = 643.75
+offset_top = 359.0
+offset_right = 661.75
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="Support" type="Control" parent="SkilTreeBG"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_ys5pk")
+
+[node name="II" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 485.5
+offset_top = 189.0
+offset_right = 503.5
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="HH" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 407.75
+offset_top = 189.0
+offset_right = 425.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="LL" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 721.75
+offset_top = 189.0
+offset_right = 739.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="JJ" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 564.75
+offset_top = 189.0
+offset_right = 582.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="KK" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 643.75
+offset_top = 189.0
+offset_right = 661.75
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="RR" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 487.5
+offset_top = 20.0
+offset_right = 505.5
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="QQ" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 409.75
+offset_top = 20.0
+offset_right = 427.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="UU" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 723.75
+offset_top = 20.0
+offset_right = 741.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="SS" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 566.75
+offset_top = 20.0
+offset_right = 584.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="TT" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 645.75
+offset_top = 20.0
+offset_right = 663.75
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="MM" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 448.75
+offset_top = 103.0
+offset_right = 466.75
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="DD" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 448.75
+offset_top = 274.0
+offset_right = 466.75
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="NN" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 103.0
+offset_right = 546.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="EE" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 274.0
+offset_right = 546.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="OO" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 607.0
+offset_top = 103.0
+offset_right = 625.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="FF" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 607.0
+offset_top = 274.0
+offset_right = 625.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="PP" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 686.0
+offset_top = 103.0
+offset_right = 704.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="GG" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 686.0
+offset_top = 274.0
+offset_right = 704.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="AA" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 485.5
+offset_top = 359.0
+offset_right = 503.5
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="BB" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 564.75
+offset_top = 359.0
+offset_right = 582.75
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="CC" type="TextureButton" parent="SkilTreeBG/Support"]
+layout_mode = 0
+offset_left = 643.75
+offset_top = 359.0
+offset_right = 661.75
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="Left" type="Control" parent="SkilTreeBG"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("10_bi3gx")
+
+[node name="CC" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 359.0
+offset_right = 269.0
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="AA" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 359.0
+offset_right = 112.0
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="BB" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 359.0
+offset_right = 190.0
+offset_bottom = 377.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="II" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 189.0
+offset_right = 112.0
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="HH" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 189.0
+offset_right = 33.0
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="LL" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 329.0
+offset_top = 189.0
+offset_right = 347.0
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="JJ" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 189.0
+offset_right = 190.0
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="KK" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 189.0
+offset_right = 269.0
+offset_bottom = 207.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="RR" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 20.0
+offset_right = 112.0
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="QQ" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 20.0
+offset_right = 33.0
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="UU" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 329.0
+offset_top = 20.0
+offset_right = 347.0
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="SS" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 20.0
+offset_right = 190.0
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="TT" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 20.0
+offset_right = 269.0
+offset_bottom = 38.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="DD" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 274.0
+offset_right = 72.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="EE" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 274.0
+offset_right = 151.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="FF" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 274.0
+offset_right = 230.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="GG" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 291.0
+offset_top = 274.0
+offset_right = 309.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="MM" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 103.0
+offset_right = 72.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="NN" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 103.0
+offset_right = 150.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="OO" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 211.0
+offset_top = 103.0
+offset_right = 229.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="PP" type="TextureButton" parent="SkilTreeBG/Left"]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 103.0
+offset_right = 308.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+
+[node name="Center" type="Control" parent="SkilTreeBG"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RarityBluev48" type="TextureButton" parent="SkilTreeBG/Center"]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 274.0
+offset_right = 388.0
+offset_bottom = 292.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+texture_focused = ExtResource("9_42qi6")
+
+[node name="RarityBluev49" type="TextureButton" parent="SkilTreeBG/Center"]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 103.0
+offset_right = 388.0
+offset_bottom = 121.0
+scale = Vector2(3.86111, 3.86111)
+texture_normal = ExtResource("7_ga44u")
+texture_pressed = ExtResource("7_a5ee4")
+texture_disabled = ExtResource("7_yxysc")
+texture_focused = ExtResource("9_42qi6")
+
+[node name="MissingUnit" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = -610.0
+offset_top = -192.0
+offset_right = -510.0
+offset_bottom = -122.0
+texture_normal = ExtResource("5_27dkm")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+z_index = 1
+layout_mode = 1
+offset_left = -610.0
+offset_top = -192.0
+offset_right = -488.0
+offset_bottom = -164.0
+localize_numeral_system = false
+
+[node name="EmblemSlot1" type="Node2D" parent="."]
+position = Vector2(-936, -183)
+
+[node name="EmblemSlot2" type="Node2D" parent="."]
+position = Vector2(-244, -196)
+
+[connection signal="pressed" from="Town" to="." method="_on_button_3_pressed"]
+[connection signal="pressed" from="SkilTreeBG/Button" to="." method="_on_button_pressed"]

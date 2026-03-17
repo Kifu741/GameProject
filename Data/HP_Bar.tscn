@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://barylf3pmi1fb"]
+
+[ext_resource type="Script" path="res://Scripts/Components/HP_Bar.gd" id="1_nmlpk"]
+
+[node name="HP_Bar" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_nmlpk")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SubViewport" type="SubViewport" parent="."]

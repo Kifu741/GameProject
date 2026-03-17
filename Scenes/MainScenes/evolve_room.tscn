@@ -1,0 +1,450 @@
+[gd_scene load_steps=15 format=3 uid="uid://ejcxen40lgit"]
+
+[ext_resource type="Script" path="res://Scripts/MainScenes/evolve_room.gd" id="1_0tv3r"]
+[ext_resource type="Script" path="res://Scripts/Others/gridDropr.gd" id="2_6hcw5"]
+[ext_resource type="Texture2D" uid="uid://blhkdv24ckebg" path="res://Pictures/Items/BorderUI3.png" id="2_8xbxi"]
+[ext_resource type="Texture2D" uid="uid://byrh34ecy72gj" path="res://Pictures/BackGrounds/EvolveBG.png" id="2_w6158"]
+[ext_resource type="Texture2D" uid="uid://cu7ayb7fqdue5" path="res://Pictures/EvolveStones/crystal---1-pixilart.png" id="3_rlosw"]
+[ext_resource type="Texture2D" uid="uid://d3a5h6pqh2vlt" path="res://Pictures/Items/MissingUnit.png" id="4_2u3m3"]
+[ext_resource type="Texture2D" uid="uid://cwex5pqgqmh7k" path="res://Pictures/EvolveStones/crystal---2-pixilart.png" id="4_qnh1b"]
+[ext_resource type="Texture2D" uid="uid://e74bs7hy1onh" path="res://Pictures/EvolveStones/crystal---3-pixilart.png" id="5_cyi06"]
+[ext_resource type="Texture2D" uid="uid://cpy8p3rhdav5y" path="res://Pictures/EvolveStones/crystal---6-pixilart.png" id="6_ldroi"]
+[ext_resource type="Texture2D" uid="uid://d0u4aivdar47s" path="res://Pictures/EvolveStones/crystal---5-pixilart.png" id="7_aq64h"]
+[ext_resource type="Texture2D" uid="uid://choyujl2u1lmt" path="res://Pictures/EvolveStones/crystal---4-pixilart.png" id="8_0e0rl"]
+[ext_resource type="Texture2D" uid="uid://cqjgmx6sweo5i" path="res://Pictures/EvolveStones/crystal---7-pixilart.png" id="9_8l0nw"]
+[ext_resource type="Theme" uid="uid://cux0do4tonwpn" path="res://Data/UI/CustomButton/Default.tres" id="13_k85wq"]
+[ext_resource type="Script" path="res://Scripts/Buttons/button_do_city.gd" id="14_bjaw8"]
+
+[node name="EvolveRoom" type="Control"]
+layout_mode = 3
+anchor_left = -0.048
+anchor_top = -0.134
+anchor_right = -0.048
+anchor_bottom = -0.134
+offset_left = -46.704
+offset_top = -29.168
+offset_right = 78.296
+offset_bottom = 124.832
+script = ExtResource("1_0tv3r")
+
+[node name="EvolveBg" type="Sprite2D" parent="."]
+position = Vector2(-562, -370)
+scale = Vector2(0.723493, 0.723493)
+texture = ExtResource("2_w6158")
+
+[node name="zaplata" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -191.0
+offset_top = -108.0
+offset_right = -170.0
+offset_bottom = -68.0
+color = Color(0.403922, 0.384314, 0.654902, 1)
+
+[node name="UpgradeSlotBG3" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -761.5
+offset_top = -512.0
+offset_right = -483.5
+offset_bottom = -369.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_8xbxi")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="UpgradeSlotBG2" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1019.5
+offset_top = -395.0
+offset_right = -852.5
+offset_bottom = -181.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_8xbxi")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="UpgradeSlotBG4" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -389.5
+offset_top = -395.0
+offset_right = -223.5
+offset_bottom = -181.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_8xbxi")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = -845.0
+offset_top = -308.0
+offset_right = -804.0
+offset_bottom = -285.0
+text = "Need"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = -893.0
+offset_top = -308.0
+offset_right = -853.0
+offset_bottom = -285.0
+text = "Own"
+
+[node name="Label3" type="Label" parent="."]
+layout_mode = 0
+offset_left = -219.0
+offset_top = -308.0
+offset_right = -178.0
+offset_bottom = -285.0
+text = "Need"
+
+[node name="Label4" type="Label" parent="."]
+layout_mode = 0
+offset_left = -266.0
+offset_top = -308.0
+offset_right = -226.0
+offset_bottom = -285.0
+text = "Own"
+
+[node name="MissingUnit" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = -616.0
+offset_top = -254.0
+offset_right = -516.0
+offset_bottom = -184.0
+texture_normal = ExtResource("4_2u3m3")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-561, -328)
+zoom = Vector2(1.4, 1.4)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+z_index = 1
+layout_mode = 1
+offset_left = -618.0
+offset_top = -254.0
+offset_right = -514.0
+offset_bottom = -226.0
+localize_numeral_system = false
+alignment = 1
+
+[node name="EvolveButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = -635.0
+offset_top = -170.0
+offset_right = -494.0
+offset_bottom = -111.0
+theme = ExtResource("13_k85wq")
+disabled = true
+text = "Evolve"
+
+[node name="Red" type="Label" parent="."]
+layout_mode = 0
+offset_left = -894.0
+offset_top = -278.0
+offset_right = -854.0
+offset_bottom = -255.0
+horizontal_alignment = 1
+
+[node name="RedNeed" type="Label" parent="."]
+layout_mode = 0
+offset_left = -845.0
+offset_top = -278.0
+offset_right = -805.0
+offset_bottom = -255.0
+horizontal_alignment = 1
+
+[node name="Blue" type="Label" parent="."]
+layout_mode = 0
+offset_left = -894.0
+offset_top = -233.0
+offset_right = -854.0
+offset_bottom = -210.0
+horizontal_alignment = 1
+
+[node name="BlueNeed" type="Label" parent="."]
+layout_mode = 0
+offset_left = -845.0
+offset_top = -233.0
+offset_right = -805.0
+offset_bottom = -210.0
+horizontal_alignment = 1
+
+[node name="Green" type="Label" parent="."]
+layout_mode = 0
+offset_left = -894.0
+offset_top = -188.0
+offset_right = -854.0
+offset_bottom = -165.0
+horizontal_alignment = 1
+
+[node name="GreenNeed" type="Label" parent="."]
+layout_mode = 0
+offset_left = -845.0
+offset_top = -188.0
+offset_right = -805.0
+offset_bottom = -165.0
+horizontal_alignment = 1
+
+[node name="DarkBlue" type="Label" parent="."]
+layout_mode = 0
+offset_left = -894.0
+offset_top = -143.0
+offset_right = -854.0
+offset_bottom = -120.0
+horizontal_alignment = 1
+
+[node name="DarkBlueNeed" type="Label" parent="."]
+layout_mode = 0
+offset_left = -845.0
+offset_top = -143.0
+offset_right = -805.0
+offset_bottom = -120.0
+horizontal_alignment = 1
+
+[node name="Purple" type="Label" parent="."]
+layout_mode = 0
+offset_left = -265.0
+offset_top = -280.0
+offset_right = -225.0
+offset_bottom = -257.0
+horizontal_alignment = 1
+
+[node name="PurpleNeed" type="Label" parent="."]
+layout_mode = 0
+offset_left = -216.0
+offset_top = -280.0
+offset_right = -176.0
+offset_bottom = -257.0
+horizontal_alignment = 1
+
+[node name="Yellow" type="Label" parent="."]
+layout_mode = 0
+offset_left = -265.0
+offset_top = -235.0
+offset_right = -225.0
+offset_bottom = -212.0
+horizontal_alignment = 1
+
+[node name="YellowNeed" type="Label" parent="."]
+layout_mode = 0
+offset_left = -216.0
+offset_top = -235.0
+offset_right = -176.0
+offset_bottom = -212.0
+horizontal_alignment = 1
+
+[node name="Black" type="Label" parent="."]
+layout_mode = 0
+offset_left = -265.0
+offset_top = -190.0
+offset_right = -225.0
+offset_bottom = -167.0
+horizontal_alignment = 1
+
+[node name="BlackNeed" type="Label" parent="."]
+layout_mode = 0
+offset_left = -216.0
+offset_top = -190.0
+offset_right = -176.0
+offset_bottom = -167.0
+horizontal_alignment = 1
+
+[node name="Shine" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -265.0
+offset_top = -145.0
+offset_right = -225.0
+offset_bottom = -122.0
+horizontal_alignment = 1
+
+[node name="ShineNeed" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -216.0
+offset_top = -145.0
+offset_right = -176.0
+offset_bottom = -122.0
+horizontal_alignment = 1
+
+[node name="RedIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -945.0
+offset_top = -289.0
+offset_right = -905.0
+offset_bottom = -249.0
+texture = ExtResource("4_qnh1b")
+
+[node name="BlueIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -945.0
+offset_top = -244.0
+offset_right = -905.0
+offset_bottom = -204.0
+texture = ExtResource("3_rlosw")
+
+[node name="GreenIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -945.0
+offset_top = -199.0
+offset_right = -905.0
+offset_bottom = -159.0
+texture = ExtResource("5_cyi06")
+
+[node name="DarkBlueIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -945.0
+offset_top = -154.0
+offset_right = -905.0
+offset_bottom = -114.0
+texture = ExtResource("6_ldroi")
+
+[node name="PurpleIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -315.0
+offset_top = -287.0
+offset_right = -275.0
+offset_bottom = -247.0
+texture = ExtResource("8_0e0rl")
+
+[node name="YellowIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -315.0
+offset_top = -245.0
+offset_right = -275.0
+offset_bottom = -205.0
+texture = ExtResource("7_aq64h")
+
+[node name="BlackIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -315.0
+offset_top = -200.0
+offset_right = -275.0
+offset_bottom = -160.0
+texture = ExtResource("9_8l0nw")
+
+[node name="ShineIcon" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -315.0
+offset_top = -155.0
+offset_right = -275.0
+offset_bottom = -115.0
+texture = ExtResource("9_8l0nw")
+
+[node name="EvolveLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = -658.0
+offset_top = -425.0
+offset_right = -465.0
+offset_bottom = -376.0
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+
+[node name="OnEvolveSpecialLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = -690.0
+offset_top = -381.0
+offset_right = -433.0
+offset_bottom = -332.0
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="OnEvolveDescriptionLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = -687.0
+offset_top = -356.0
+offset_right = -434.0
+offset_bottom = -307.0
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="town" type="Button" parent="."]
+layout_mode = 0
+offset_left = -322.0
+offset_top = -551.0
+offset_right = -159.0
+offset_bottom = -489.0
+theme = ExtResource("13_k85wq")
+text = "Town"
+script = ExtResource("14_bjaw8")
+
+[node name="UnitsBG" type="NinePatchRect" parent="."]
+visible = false
+top_level = true
+z_index = 4096
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1640.0
+offset_top = -986.0
+offset_right = -1027.0
+offset_bottom = -544.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_8xbxi")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="GridContainer" type="GridContainer" parent="UnitsBG"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -6.36
+anchor_top = -2.857
+anchor_right = 0.904
+anchor_bottom = 0.358
+offset_left = 3925.08
+offset_top = 1278.22
+offset_right = -127.712
+offset_bottom = 247.838
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 10
+columns = 5
+script = ExtResource("2_6hcw5")
+
+[node name="open_unit" type="Button" parent="."]
+layout_mode = 0
+offset_left = -322.0
+offset_top = -483.0
+offset_right = -159.0
+offset_bottom = -421.0
+theme = ExtResource("13_k85wq")
+text = "Units"
+
+[connection signal="pressed" from="MissingUnit" to="." method="_on_missing_unit_pressed"]
+[connection signal="pressed" from="EvolveButton" to="." method="_on_evolve_button_pressed"]
+[connection signal="pressed" from="town" to="town" method="_on_pressed"]
+[connection signal="pressed" from="open_unit" to="." method="_on_open_unit_pressed"]

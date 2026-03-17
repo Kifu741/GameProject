@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://djeiherw1xrwn"]
+
+[ext_resource type="Script" path="res://Scripts/Characters/Enemy Spawners/skeleton_great_swordman_spawner.gd" id="1_mfcuy"]
+[ext_resource type="PackedScene" uid="uid://nmgrhmulan3a" path="res://Characters/Enemy/skeleton_great_swordman.tscn" id="2_ougcc"]
+
+[node name="skeleton_spawner" type="CharacterBody2D"]
+script = ExtResource("1_mfcuy")
+unit_scene = ExtResource("2_ougcc")

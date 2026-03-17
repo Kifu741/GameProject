@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dm2t12nqj8i31"
+path="res://.godot/imported/footstep_2.ogg-3e4eb33b9e8c38454c2782d6add0edad.oggvorbisstr"
+
+[deps]
+
+source_file="res://addons/addons/kenney rpg audio/footstep_2.ogg"
+dest_files=["res://.godot/imported/footstep_2.ogg-3e4eb33b9e8c38454c2782d6add0edad.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

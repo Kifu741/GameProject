@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bdoo2kg4k2wrh"]
+
+[ext_resource type="Script" path="res://Scripts/Characters/Ally Spawners/ice_wizard_spawner.gd" id="1_ur2ve"]
+[ext_resource type="PackedScene" uid="uid://sklm1lprnej7" path="res://Characters/Ally/ice_wizard.tscn" id="2_1otkn"]
+
+[node name="IceWizardSpawner" type="CharacterBody2D"]
+position = Vector2(-9, 4)
+script = ExtResource("1_ur2ve")
+unit_scene = ExtResource("2_1otkn")

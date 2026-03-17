@@ -1,0 +1,219 @@
+[gd_scene load_steps=18 format=3 uid="uid://8t5c3bdmb4pm"]
+
+[ext_resource type="Script" path="res://Scripts/MainScenes/main_scene.gd" id="1_a2bpi"]
+[ext_resource type="Texture2D" uid="uid://b1kaakbbtjwtf" path="res://Pictures/City/blacksmith.png" id="1_hbnl2"]
+[ext_resource type="Script" path="res://Scripts/MainScenes/city_upgrade.gd" id="2_5o6jc"]
+[ext_resource type="Script" path="res://Scripts/Buttons/to_lvl_selection.gd" id="4_0gbrl"]
+[ext_resource type="Theme" uid="uid://cux0do4tonwpn" path="res://Data/UI/CustomButton/Default.tres" id="5_4nunl"]
+[ext_resource type="Script" path="res://Scripts/Buttons/BackToMenuButton.gd" id="5_hi2fw"]
+[ext_resource type="Script" path="res://Scripts/Buttons/button_do_summon.gd" id="6_7pvjj"]
+[ext_resource type="Script" path="res://Scripts/Components/animation_component.gd" id="7_aykcb"]
+[ext_resource type="Script" path="res://Scripts/Buttons/button_do_armory.gd" id="7_gkh8e"]
+[ext_resource type="Script" path="res://Scripts/Buttons/to_item_shop.gd" id="8_t1xlb"]
+[ext_resource type="Script" path="res://Scripts/Buttons/to_hall_of_units.gd" id="9_tw7y8"]
+[ext_resource type="Script" path="res://Scripts/Buttons/button_to_evolve.gd" id="10_b6seq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4c808"]
+atlas = ExtResource("1_hbnl2")
+region = Rect2(320, 0, 160, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g3lsb"]
+atlas = ExtResource("1_hbnl2")
+region = Rect2(160, 0, 160, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uw2ba"]
+atlas = ExtResource("1_hbnl2")
+region = Rect2(0, 0, 160, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6n0qo"]
+atlas = ExtResource("1_hbnl2")
+region = Rect2(480, 0, 160, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_31r25"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4c808")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g3lsb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uw2ba")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6n0qo")
+}],
+"loop": true,
+"name": &"default",
+"speed": 1.5
+}]
+
+[node name="MainScene" type="Node2D"]
+script = ExtResource("1_a2bpi")
+
+[node name="BackGround" type="ColorRect" parent="."]
+offset_left = -495.0
+offset_top = -277.0
+offset_right = 483.0
+offset_bottom = 275.0
+color = Color(0.364706, 0.309804, 0.231373, 0.835294)
+
+[node name="Camera2D" type="Camera2D" parent="BackGround"]
+position = Vector2(492, 276)
+zoom = Vector2(1.235, 1.235)
+
+[node name="TextureButton" type="AnimatedSprite2D" parent="."]
+position = Vector2(-296.6, -163.25)
+scale = Vector2(1.745, 1.745)
+sprite_frames = SubResource("SpriteFrames_31r25")
+autoplay = "default"
+frame_progress = 0.563628
+
+[node name="Upgrade" type="Button" parent="TextureButton"]
+offset_left = -72.0
+offset_top = -39.0
+offset_right = 76.0
+offset_bottom = 47.0
+flat = true
+script = ExtResource("2_5o6jc")
+
+[node name="Dungeon" type="Button" parent="."]
+offset_left = 196.0
+offset_top = 94.0
+offset_right = 412.0
+offset_bottom = 217.0
+theme = ExtResource("5_4nunl")
+text = "Dungeon"
+script = ExtResource("4_0gbrl")
+
+[node name="AnimationComponent" type="Node" parent="Dungeon"]
+script = ExtResource("7_aykcb")
+hover_scale = Vector2(1.2, 1.1)
+time = 0.3
+transition_type = 10
+
+[node name="MainMenu" type="Button" parent="."]
+offset_left = 193.0
+offset_top = -163.0
+offset_right = 414.0
+offset_bottom = -105.0
+theme = ExtResource("5_4nunl")
+text = "Main Menu"
+script = ExtResource("5_hi2fw")
+
+[node name="AnimationComponent" type="Node" parent="MainMenu"]
+script = ExtResource("7_aykcb")
+hover_scale = Vector2(1.2, 1.1)
+time = 0.3
+transition_type = 10
+
+[node name="Summon" type="Button" parent="."]
+offset_left = -374.0
+offset_top = -27.0
+offset_right = -209.0
+offset_bottom = 31.0
+theme = ExtResource("5_4nunl")
+disabled = true
+text = "Summon"
+script = ExtResource("6_7pvjj")
+
+[node name="AnimationComponent" type="Node" parent="Summon"]
+script = ExtResource("7_aykcb")
+hover_scale = Vector2(1.2, 1.1)
+time = 0.3
+transition_type = 10
+
+[node name="Armory" type="Button" parent="."]
+offset_left = -80.0
+offset_top = -163.0
+offset_right = 79.0
+offset_bottom = -105.0
+theme = ExtResource("5_4nunl")
+disabled = true
+text = "Armory
+"
+script = ExtResource("7_gkh8e")
+
+[node name="AnimationComponent" type="Node" parent="Armory"]
+script = ExtResource("7_aykcb")
+hover_scale = Vector2(1.2, 1.1)
+time = 0.3
+transition_type = 10
+
+[node name="ItemShop" type="Button" parent="."]
+offset_left = -93.0
+offset_top = 126.0
+offset_right = 95.0
+offset_bottom = 184.0
+theme = ExtResource("5_4nunl")
+disabled = true
+text = "Item Shop"
+script = ExtResource("8_t1xlb")
+
+[node name="AnimationComponent" type="Node" parent="ItemShop"]
+script = ExtResource("7_aykcb")
+hover_scale = Vector2(1.2, 1.1)
+time = 0.3
+transition_type = 10
+
+[node name="HallOfUnits" type="Button" parent="."]
+offset_left = 185.0
+offset_top = -28.0
+offset_right = 419.0
+offset_bottom = 30.0
+theme = ExtResource("5_4nunl")
+disabled = true
+text = "Hall Of Units
+"
+script = ExtResource("9_tw7y8")
+
+[node name="AnimationComponent" type="Node" parent="HallOfUnits"]
+script = ExtResource("7_aykcb")
+hover_scale = Vector2(1.2, 1.1)
+time = 0.3
+transition_type = 10
+
+[node name="EvolveRoom" type="Button" parent="."]
+offset_left = -119.0
+offset_top = -28.0
+offset_right = 121.0
+offset_bottom = 30.0
+theme = ExtResource("5_4nunl")
+disabled = true
+text = "Evolve Room
+"
+script = ExtResource("10_b6seq")
+
+[node name="AnimationComponent" type="Node" parent="EvolveRoom"]
+script = ExtResource("7_aykcb")
+hover_scale = Vector2(1.2, 1.1)
+time = 0.3
+transition_type = 10
+
+[node name="SkillTree" type="Button" parent="."]
+offset_left = -407.0
+offset_top = 125.0
+offset_right = -167.0
+offset_bottom = 183.0
+theme = ExtResource("5_4nunl")
+disabled = true
+text = "Skill Tree
+"
+script = ExtResource("10_b6seq")
+
+[node name="AnimationComponent" type="Node" parent="SkillTree"]
+script = ExtResource("7_aykcb")
+hover_scale = Vector2(1.2, 1.1)
+time = 0.3
+transition_type = 10
+
+[connection signal="pressed" from="TextureButton/Upgrade" to="TextureButton/Upgrade" method="_on_pressed"]
+[connection signal="pressed" from="Dungeon" to="Dungeon" method="_on_pressed"]
+[connection signal="pressed" from="MainMenu" to="MainMenu" method="_on_pressed"]
+[connection signal="pressed" from="Summon" to="Summon" method="_on_pressed"]
+[connection signal="pressed" from="Armory" to="Armory" method="_on_pressed"]
+[connection signal="pressed" from="ItemShop" to="ItemShop" method="_on_pressed"]
+[connection signal="pressed" from="HallOfUnits" to="HallOfUnits" method="_on_pressed"]
+[connection signal="pressed" from="EvolveRoom" to="EvolveRoom" method="_on_pressed"]
+[connection signal="pressed" from="SkillTree" to="SkillTree" method="_on_pressed"]

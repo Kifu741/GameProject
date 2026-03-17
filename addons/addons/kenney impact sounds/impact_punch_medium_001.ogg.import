@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cbwelfwbgvdiw"
+path="res://.godot/imported/impact_punch_medium_001.ogg-6dc2d22bcf55f7c16ec84be2cafaeb30.oggvorbisstr"
+
+[deps]
+
+source_file="res://addons/addons/kenney impact sounds/impact_punch_medium_001.ogg"
+dest_files=["res://.godot/imported/impact_punch_medium_001.ogg-6dc2d22bcf55f7c16ec84be2cafaeb30.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

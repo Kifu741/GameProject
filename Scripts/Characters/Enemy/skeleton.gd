@@ -1,0 +1,326 @@
+extends Node2D
+
+@export var stats: UnitStats : set = set_stats
+@onready var collision_shape_2d: CollisionShape2D = $dmg_areax/CollisionShape2D2
+@onready var collision_shape_dmg_area: CollisionShape2D = $dmg_areax/CollisionShape2D2
+@onready var name_list: Array = []
+@onready var rdy_to_attack = true
+@onready var target: Array = []
+@onready var walk_animation: AnimatedSprite2D = $WalkAnimation
+@onready var attack_animation: AnimatedSprite2D = $AttackAnimation
+@onready var death_animation: AnimatedSprite2D = $DeathAnimation
+@onready var idle_animation: AnimatedSprite2D = $IdleAnimation
+@onready var special_animation: AnimatedSprite2D = $SpecialAnimation
+@onready var on_evolve_animation: AnimatedSprite2D = $OnEvolveAnimation
+@onready var HP0 = stats.HP * Global.danger_multiplier
+@onready var HP = HP0
+@onready var DMG = stats.Dmg * Global.danger_multiplier
+@onready var SPEED = stats.speed
+@onready var CD = stats.CD
+@onready var Buff_chance = stats.BuffChance
+@onready var debuff_duration : int = 0
+@onready var SlowEffect : float = 1
+@onready var WeakEffect : float = 1
+@onready var BurnEffect : float = 0
+@onready var Stuned = false
+@onready var Slowed = false
+@onready var animation_speed : float = 1
+@onready var buffcontainer = $BuffSlot
+@onready var enemy_buff_chance : float = 1
+@onready var health_bar: Control = $HP_Bar
+@onready var current_animation : AnimatedSprite2D = $WalkAnimation
+@onready var is_attacking: bool = false
+@onready var idle = true
+@onready var dead = false
+@onready var rarity: String = "table1" 
+@onready var actual_animation_frame: int = 0
+@onready var unStuned = false
+@export var EXP_REWARD: int = 0
+@export var block_chance: int = 10
+@onready var real_block_chance = 0
+@onready var can_block = true
+var remaining_time: float = 0
+# Seznam funkcí, které mění damage PŘED odečtením životů (např. Stone Skin, Armor Buff)
+var damage_taken_modifiers: Array[Callable] = []
+# Seznam funkcí, které reagují PO zásahu (např. Thorns, Rage gain)
+var on_hit_reactions_modifiers: Array[Callable] = []
+@onready var weight_class = stats.weight_class
+@onready var debuff_duration_mult = stats.debuff_duration_mult
+@onready var buff_duration_mult = stats.buff_duration_mult
+func set_stats(value: UnitStats) -> void: #nastavi staty
+	stats = value 
+	if value == null:
+		return
+	if not is_node_ready():
+		await ready
+@warning_ignore("unused_signal")
+
+func _ready() -> void:
+	apply_item_bonuses()
+	#BuffManager.apply_regen_I(self,HP0)
+	#SkillTreeGl.skill_tree_prock_on_spawn(self)
+	real_block_chance = block_chance / 100.0
+	var unique_material := material.duplicate()
+	$".".material = unique_material
+	health_bar.max_hp = HP0
+	health_bar.current_hp = HP0
+	Global.connect("damage_to_enemy", Callable(self, "_on_damage_dealt"))
+
+func _process(delta: float) -> void:
+	current_animation.material = material
+	walk_animation.speed_scale = animation_speed
+	attack_animation.speed_scale = animation_speed
+	idle_animation.speed_scale = animation_speed
+	if name_list.size() != 0:
+		if idle and not is_attacking and not dead:
+			change_to_idle_animation()
+			idle_animation.play()
+	elif Stuned == false and idle == true and not dead:
+		position.x += delta * SPEED #pohyb
+
+	if name_list.size() == 0 and idle == true and not dead:
+		change_to_walk_animation()
+		
+	if Stuned == true :
+		unStuned = true
+		actual_animation_frame = current_animation.frame
+		current_animation.stop()
+	elif unStuned == true:
+		unStuned = false
+		current_animation.frame = actual_animation_frame
+		current_animation.play()
+	
+	if name_list.size() > 0 and rdy_to_attack and not Stuned and not is_attacking and not dead:
+		rdy_to_attack = false
+		await attack_sequence()
+
+func attack_sequence(): #prikaz utok
+	can_block = false
+	idle = false
+	is_attacking = true
+	change_to_attack_animation()
+	attack_animation.play("utok1")
+	await attack_animation.animation_finished
+	attack_animation.play("utok2")
+	if dead == false:
+		Global.emit_signal("damage_to_ally", DMG, target, self)
+	await attack_animation.animation_finished
+	$AttackCD.start(CD)
+	idle = true
+	is_attacking = false
+	can_block = true
+
+func _on_dmg_area_body_exited(body: Node2D) -> void:
+	name_list.erase(body)
+	target.erase(body)
+
+func _on_dmg_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Ally"):
+		name_list.append(body)
+		target.append(body)
+
+func _on_damage_dealt(damage: int, target_name: Array, attacker: CharacterBody2D) -> void: #dostane hit
+	if self in target_name and dead == false:
+		if block_attack() == true:
+			idle = false
+			change_to_special_animation()
+			special_animation.play()
+			print("zablokovano", damage)
+			await special_animation.animation_finished
+			change_to_walk_animation()
+			resume_timer()
+			can_block = true
+			idle = true
+		else:
+			play_hit_flash()
+			HP -= skeleton_check(damage,attacker)
+			if HP <= 0:
+				HP = 0
+				dead = true
+				$HP_Bar.visible = false
+				change_to_death_animation()
+				
+			else:
+				health_bar.set_hp(HP,HP0)
+			
+		if attacker.is_in_group("1s"):
+			debuff_duration = 1
+		if attacker.is_in_group("2s"):
+			debuff_duration = 2
+		if attacker.is_in_group("4s"):
+			debuff_duration = 4
+		if attacker.is_in_group("8s"):
+			debuff_duration = 8
+		if attacker.is_in_group("BuffTier I"):
+			SlowEffect = BuffManager.slow_effect["I"]
+			WeakEffect = BuffManager.weak_effect["I"]
+			BurnEffect = BuffManager.burn_effect["I"]
+		if attacker.is_in_group("BuffTier II"):
+			SlowEffect = BuffManager.slow_effect["II"]
+			WeakEffect = BuffManager.weak_effect["II"]
+			BurnEffect = BuffManager.burn_effect["II"]
+		if attacker.is_in_group("BuffTier III"):
+			SlowEffect = BuffManager.slow_effect["III"]
+			WeakEffect = BuffManager.weak_effect["III"]
+			BurnEffect = BuffManager.burn_effect["III"]
+		#EFEKTY
+		enemy_buff_chance = attacker.Buff_chance
+		print(attacker.stats.BuffChance)
+		if attacker.is_in_group("slow"):
+			BuffManager.apply_slow(self,stats.speed,SlowEffect,debuff_duration,enemy_buff_chance)
+		if attacker.is_in_group("weak"):
+			BuffManager.apply_weak(self,stats.Dmg,WeakEffect,debuff_duration,enemy_buff_chance)
+		if attacker.is_in_group("burn"):
+			BuffManager.apply_burn(self,stats.HP,BurnEffect,debuff_duration,enemy_buff_chance)
+		if is_instance_valid(attacker) and attacker.is_in_group("stun"):
+			BuffManager.apply_stun(self,debuff_duration,enemy_buff_chance)
+
+func take_hit(damage: float, attacker: Node) -> float:
+	if dead: return 0.0
+	
+	# 1. OBRANNÁ LOGIKA (Dodge/Block) - Pokud projde, vracíme 0
+	if stats.dodge_chance > 0 and randf() < stats.dodge_chance:
+		Fx._spawn_text(self, "💨 DODGE!", Color.ROSY_BROWN, 1.0)
+		return 0.0
+	if block_attack() == true:
+		_perform_block_sequence()
+		return 0.0
+
+	# 2. VÝPOČET POŠKOZENÍ A APLIKACE MODIFIKÁTORŮ (HOOK 1)
+	var actual_damage = damage
+	# Tady projedeme všechny funkce ze Skill Tree (např. "Snížit dmg o 20%")
+	for modifier in damage_taken_modifiers:
+		# Zavoláme cizí funkci a předáme jí (dmg, utocnika, obet)
+		actual_damage = modifier.call(actual_damage, attacker, self)
+	# Pojistka (Armor mohl snížit dmg pod 0)
+	if actual_damage < 0: actual_damage = 0 
+	
+	# 3. APLIKACE DO HP (ZDE DOSTAL HIT)
+	play_hit_flash()
+	HP -= actual_damage
+	
+	# 4. REAKCE NA ZÁSAH (HOOK 2)
+	# Tady projedeme reakce (např. "Vrať dmg útočníkovi")
+	for reaction in on_hit_reactions_modifiers:
+		reaction.call(actual_damage, attacker, self)
+
+	# 5. SMRT NEBO UPDATE UI
+	if HP <= 0:
+		dead = true
+		change_to_death_animation()
+		$HP_Bar.visible = false
+	else:
+		health_bar.set_hp(HP, HP0)
+	
+	return actual_damage
+
+func _on_timer_timeout() -> void: #attack je znovu rdy
+	rdy_to_attack = true
+
+func _on_attack_cd_timeout() -> void:
+	rdy_to_attack = true
+	
+func change_to_idle_animation() : 
+	special_animation.visible = false
+	#on_evolve_animation.visible = false
+	attack_animation.visible = false
+	walk_animation.visible = false
+	idle_animation.visible = true
+	current_animation = $IdleAnimation
+
+func change_to_attack_animation() : 
+	special_animation.visible = false
+	#on_evolve_animation.visible = false
+	attack_animation.visible = true
+	walk_animation.visible = false
+	idle_animation.visible = false
+	current_animation = $AttackAnimation
+	
+func change_to_walk_animation():
+	special_animation.visible = false
+	#on_evolve_animation.visible = false
+	attack_animation.visible = false
+	walk_animation.visible = true
+	idle_animation.visible = false
+	current_animation = $WalkAnimation
+	
+func change_to_special_animation():
+	#on_evolve_animation.visible = false
+	attack_animation.visible = false
+	walk_animation.visible = false
+	idle_animation.visible = false
+	special_animation.visible = true
+	current_animation = $SpecialAnimation
+
+func change_to_on_evolve_animation():
+	attack_animation.visible = false
+	walk_animation.visible = false
+	idle_animation.visible = false
+	special_animation.visible = false
+	#on_evolve_animation.visible = true
+	current_animation = $OnEvolveAnimation
+
+func change_to_death_animation():
+	special_animation.visible = false
+	#on_evolve_animation.visible = false
+	buffcontainer.visible = false
+	walk_animation.visible = false
+	attack_animation.visible = false
+	idle_animation.visible = false
+	current_animation = $DeathAnimation
+	attack_animation.stop()
+	death_animation.visible = true
+	death_animation.play()
+	await death_animation.animation_finished
+	queue_free()
+	
+func play_hit_flash():
+	var mat := current_animation.material as ShaderMaterial
+	var tween := get_tree().create_tween()
+	tween.tween_property(mat, "shader_parameter/flash_amount", 0.45, 0.05)
+	tween.chain()
+	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1)
+
+func apply_item_bonuses():
+	var bonuses = ItemManager.get_item_bonus_for(stats.name)
+	HP0 = (bonuses.get("hp", 0) + 100)/100.0 * HP0
+	DMG = (bonuses.get("attack", 0) + 100)/100.0 * DMG
+	SPEED = (bonuses.get("speed", 0) + 100)/100.0 * SPEED
+	CD = (100 - bonuses.get("CD", 0))/100.0 * CD
+	Buff_chance = (bonuses.get("BuffChance", 0) + 100)/100.0 * Buff_chance
+	print("z archer dole bonusy aktivovany", bonuses)
+	print(HP0," HP ",DMG," DMG ",SPEED," SPEED ",CD," CD ",Buff_chance," buffchance")
+
+func block_attack():
+	if randf() < real_block_chance and can_block == true:
+		can_block = false
+		pause_timer()
+		return true
+	else:
+		return false
+
+func _perform_block_sequence():
+		idle = false
+		change_to_special_animation()
+		special_animation.play()
+		await special_animation.animation_finished
+		Fx._spawn_text(self,"🛡️ BLOCKED!", Color.GRAY, 1.0)
+		change_to_walk_animation()
+		resume_timer()
+		can_block = true
+		idle = true
+
+func pause_timer():
+	remaining_time = $AttackCD.time_left
+	$AttackCD.stop()
+	
+func resume_timer():
+	if remaining_time > 0:
+		$AttackCD.start(remaining_time)
+
+func skeleton_check(damage: int, attacker: CharacterBody2D):
+	if attacker.is_in_group("Divine"):
+		damage = damage * 1.2
+		return damage
+	else:
+		return damage

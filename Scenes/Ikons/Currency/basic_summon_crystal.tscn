@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3 uid="uid://2ig73lt24j5o"]
+
+[ext_resource type="Texture2D" uid="uid://dg5l0rg8yk7t1" path="res://Pictures/Resources/summon_crystals/summon_crystal_green_last.png" id="1_3f3bb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cb580"]
+atlas = ExtResource("1_3f3bb")
+region = Rect2(0, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5quic"]
+atlas = ExtResource("1_3f3bb")
+region = Rect2(40, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8k16"]
+atlas = ExtResource("1_3f3bb")
+region = Rect2(60, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3l15g"]
+atlas = ExtResource("1_3f3bb")
+region = Rect2(80, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gx16w"]
+atlas = ExtResource("1_3f3bb")
+region = Rect2(100, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m2qik"]
+atlas = ExtResource("1_3f3bb")
+region = Rect2(120, 0, 20, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dj8ny"]
+animations = [{
+"frames": [{
+"duration": 70.0,
+"texture": SubResource("AtlasTexture_cb580")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5quic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8k16")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3l15g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gx16w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m2qik")
+}],
+"loop": true,
+"name": &"default",
+"speed": 9.0
+}]
+
+[node name="Basic_summon_crystal" type="Node2D"]
+
+[node name="Animation" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_dj8ny")
+autoplay = "default"
+frame_progress = 0.875128

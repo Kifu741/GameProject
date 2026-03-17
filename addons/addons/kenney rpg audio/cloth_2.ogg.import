@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://1wdruddxmc5v"
+path="res://.godot/imported/cloth_2.ogg-b621e1dced35d1d5935c2882104c49af.oggvorbisstr"
+
+[deps]
+
+source_file="res://addons/addons/kenney rpg audio/cloth_2.ogg"
+dest_files=["res://.godot/imported/cloth_2.ogg-b621e1dced35d1d5935c2882104c49af.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

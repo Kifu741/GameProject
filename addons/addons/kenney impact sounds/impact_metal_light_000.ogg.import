@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bgkkd6a5lo31a"
+path="res://.godot/imported/impact_metal_light_000.ogg-a1524a3398fb501b4753698afb8ed89a.oggvorbisstr"
+
+[deps]
+
+source_file="res://addons/addons/kenney impact sounds/impact_metal_light_000.ogg"
+dest_files=["res://.godot/imported/impact_metal_light_000.ogg-a1524a3398fb501b4753698afb8ed89a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

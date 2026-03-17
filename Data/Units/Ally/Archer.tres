@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3 uid="uid://bp08dvicfryc0"]
+
+[ext_resource type="Script" path="res://Data/Units/unit_stats.gd" id="1_2veg3"]
+
+[resource]
+script = ExtResource("1_2veg3")
+name = "Archer"
+team = 1
+HP = 75
+Dmg = 50
+CD = 5
+speed = -8
+LVL = 1
+BuffChance = 0.1
+evolved = false
+faction = 1

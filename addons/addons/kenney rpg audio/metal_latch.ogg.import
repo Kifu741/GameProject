@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://drc1dlqqquo0x"
+path="res://.godot/imported/metal_latch.ogg-7c251b23ea4e420e73430204940fb876.oggvorbisstr"
+
+[deps]
+
+source_file="res://addons/addons/kenney rpg audio/metal_latch.ogg"
+dest_files=["res://.godot/imported/metal_latch.ogg-7c251b23ea4e420e73430204940fb876.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

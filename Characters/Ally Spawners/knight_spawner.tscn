@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://7o1mgupgm56d"]
+
+[ext_resource type="Script" path="res://Scripts/Characters/Ally Spawners/knight_spawner.gd" id="1_yjtd3"]
+[ext_resource type="PackedScene" uid="uid://cclxujopva3n4" path="res://Characters/Ally/knight.tscn" id="2_vekkw"]
+
+[node name="KnightSpawner" type="CharacterBody2D"]
+script = ExtResource("1_yjtd3")
+unit_scene = ExtResource("2_vekkw")

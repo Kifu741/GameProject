@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://eyb6n8png6ek"]
+
+[ext_resource type="Script" path="res://Scripts/Banners/floating_text.gd" id="1_y1kuf"]
+
+[node name="FloatingText" type="Marker2D"]
+top_level = true
+z_index = 4096
+gizmo_extents = 0.0
+script = ExtResource("1_y1kuf")
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.0
+offset_top = -18.5
+offset_right = 49.0
+offset_bottom = 18.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 2
+size_flags_vertical = 6
+theme_override_constants/outline_size = 7
+text = "123"
+horizontal_alignment = 1
+vertical_alignment = 1

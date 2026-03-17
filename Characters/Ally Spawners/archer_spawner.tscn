@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://ycy5bkrxa1vq"]
+
+[ext_resource type="Script" path="res://Scripts/Characters/Ally Spawners/archer_spawner.gd" id="1_b1cuj"]
+[ext_resource type="PackedScene" uid="uid://j8wxs5k610ix" path="res://Characters/Ally/archer.tscn" id="2_swjox"]
+
+[node name="ArcherSpawner" type="CharacterBody2D"]
+position = Vector2(-9, 4)
+script = ExtResource("1_b1cuj")
+unit_scene = ExtResource("2_swjox")

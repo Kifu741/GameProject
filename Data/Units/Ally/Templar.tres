@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3 uid="uid://c56erab5v6o4r"]
+
+[ext_resource type="Script" path="res://Data/Units/unit_stats.gd" id="1_y2k4d"]
+
+[resource]
+script = ExtResource("1_y2k4d")
+name = "Templar"
+team = 1
+HP = 200
+Dmg = 10
+CD = 2
+speed = -5
+LVL = 1
+BuffChance = 0.1
+evolved = false
+faction = 6

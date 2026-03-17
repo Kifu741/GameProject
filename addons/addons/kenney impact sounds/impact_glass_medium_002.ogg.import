@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d0hp8yro686qy"
+path="res://.godot/imported/impact_glass_medium_002.ogg-75c5bc4127ab52152da1501e8ccf7b22.oggvorbisstr"
+
+[deps]
+
+source_file="res://addons/addons/kenney impact sounds/impact_glass_medium_002.ogg"
+dest_files=["res://.godot/imported/impact_glass_medium_002.ogg-75c5bc4127ab52152da1501e8ccf7b22.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

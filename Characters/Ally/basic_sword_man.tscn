@@ -1,0 +1,110 @@
+[gd_scene load_steps=13 format=3 uid="uid://cgm1dg2pbo2h5"]
+
+[ext_resource type="Script" path="res://Scripts/Characters/Ally/basic_sword_man.gd" id="1_npic6"]
+[ext_resource type="Resource" uid="uid://caqmo7yiak2tq" path="res://Data/Units/Ally/BasicSwordMan.tres" id="2_wa0jn"]
+[ext_resource type="Texture2D" uid="uid://bgqijxdvjd8of" path="res://Pictures/Ally/BasicSwordMan/basicswordman.png" id="3_etyys"]
+[ext_resource type="Texture2D" uid="uid://jbnwetcfrc1s" path="res://Pictures/Ally/BasicSwordMan/basicswordman2.png" id="4_7n1vc"]
+[ext_resource type="Texture2D" uid="uid://lwbiw50524jk" path="res://Pictures/Ally/BasicSwordMan/basicswordman-pixilart (1).png" id="5_onw7l"]
+[ext_resource type="Texture2D" uid="uid://bl1cb0f21vlia" path="res://Pictures/Ally/BasicSwordMan/basicswordmanattack1-pixilart.png" id="6_jtbp6"]
+[ext_resource type="Texture2D" uid="uid://dd2fmjn50u6gy" path="res://Pictures/Ally/BasicSwordMan/basicswordmanattack2-pixilart.png" id="7_mffmg"]
+[ext_resource type="PackedScene" uid="uid://barylf3pmi1fb" path="res://Data/HP_Bar.tscn" id="8_fegcg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ff7ki"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_etyys")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7n1vc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8xwr7"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rep7p"]
+size = Vector2(22.5, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hdu8e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_onw7l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_jtbp6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_mffmg")
+}],
+"loop": false,
+"name": &"utok1",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_7n1vc")
+}],
+"loop": false,
+"name": &"utok2",
+"speed": 3.0
+}]
+
+[node name="BasicSwordMan" type="CharacterBody2D" groups=["2s", "Ally", "BuffTier I", "burn"]]
+script = ExtResource("1_npic6")
+stats = ExtResource("2_wa0jn")
+
+[node name="WalkAnimation" type="AnimatedSprite2D" parent="."]
+position = Vector2(10, -9)
+sprite_frames = SubResource("SpriteFrames_ff7ki")
+autoplay = "default"
+frame_progress = 0.601612
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(10, -9)
+shape = SubResource("RectangleShape2D_8xwr7")
+
+[node name="dmg_areax" type="Area2D" parent="."]
+monitorable = false
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="dmg_areax"]
+position = Vector2(-3.75, -9)
+shape = SubResource("RectangleShape2D_rep7p")
+
+[node name="AttackCD" type="Timer" parent="." groups=["Ally"]]
+wait_time = 2.0
+one_shot = true
+
+[node name="AttackAnimation" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(10, -9)
+sprite_frames = SubResource("SpriteFrames_hdu8e")
+animation = &"utok2"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(3, 3)
+
+[node name="HP_Bar" parent="." instance=ExtResource("8_fegcg")]
+offset_left = 6.0
+offset_top = -22.0
+offset_right = 21.0
+offset_bottom = -18.0
+major_tick_interval = 1e+07
+border_color = Color(0.577613, 0.531193, 0.547418, 1)
+
+[node name="BuffSlot" type="GridContainer" parent="."]
+offset_left = 4.0
+offset_top = -31.0
+offset_right = 25.0
+offset_bottom = -24.0
+theme_override_constants/h_separation = -3
+columns = 5
+
+[connection signal="body_entered" from="dmg_areax" to="." method="_on_dmg_areax_body_entered"]
+[connection signal="body_entered" from="dmg_areax" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="dmg_areax" to="." method="_on_dmg_areax_body_exited"]
+[connection signal="timeout" from="AttackCD" to="." method="_on_timer_timeout"]

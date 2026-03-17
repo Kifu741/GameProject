@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cl75inu4vdftt"
+path="res://.godot/imported/footstep_carpet_000.ogg-2bd9dd8d44eb5ffb8557f434c48283bb.oggvorbisstr"
+
+[deps]
+
+source_file="res://addons/addons/kenney impact sounds/footstep_carpet_000.ogg"
+dest_files=["res://.godot/imported/footstep_carpet_000.ogg-2bd9dd8d44eb5ffb8557f434c48283bb.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

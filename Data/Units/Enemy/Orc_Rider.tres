@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3 uid="uid://d1bbs6jaije8l"]
+
+[ext_resource type="Script" path="res://Data/Units/unit_stats.gd" id="1_8oilb"]
+
+[resource]
+script = ExtResource("1_8oilb")
+name = "OrcRider"
+team = 0
+HP = 550
+Dmg = 40
+CD = 2
+speed = 12
+LVL = 1
+BuffChance = 1.0
+evolved = false

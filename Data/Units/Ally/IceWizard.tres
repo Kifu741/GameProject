@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3 uid="uid://hm5hnee3h4iq"]
+
+[ext_resource type="Script" path="res://Data/Units/unit_stats.gd" id="1_hejpp"]
+
+[resource]
+script = ExtResource("1_hejpp")
+name = "IceWizard"
+team = 1
+HP = 250
+Dmg = 120
+CD = 6
+speed = -8
+LVL = 1
+BuffChance = 0.5
+evolved = false

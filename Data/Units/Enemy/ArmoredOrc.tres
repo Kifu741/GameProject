@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3 uid="uid://dnk00ob7xre3x"]
+
+[ext_resource type="Script" path="res://Data/Units/unit_stats.gd" id="1_srhca"]
+
+[resource]
+script = ExtResource("1_srhca")
+name = "ArmoredOrc"
+team = 0
+HP = 150
+Dmg = 24
+CD = 4
+speed = 6
+LVL = 1
+BuffChance = 1.0
+evolved = false

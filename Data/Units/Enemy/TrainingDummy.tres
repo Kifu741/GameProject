@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3 uid="uid://donfvmlu8mep6"]
+
+[ext_resource type="Script" path="res://Data/Units/unit_stats.gd" id="1_2bh4d"]
+
+[resource]
+script = ExtResource("1_2bh4d")
+name = "TrainingDummy"
+team = 0
+HP = 1000
+speed = 0
+CD = 10
+Dmg = 1
+LVL = 1
+cost = 1
+BuffChance = 1.0
+evolved = false

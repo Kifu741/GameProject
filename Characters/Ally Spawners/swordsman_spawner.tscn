@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://deyo07bkx68xf"]
+
+[ext_resource type="Script" path="res://Scripts/Characters/Ally Spawners/swordsman_spawner.gd" id="1_vya3o"]
+[ext_resource type="PackedScene" uid="uid://b00f12h4x4k7j" path="res://Characters/Ally/swordsman.tscn" id="2_unmch"]
+
+[node name="SwordsmanSpawner" type="CharacterBody2D"]
+position = Vector2(-9, 4)
+script = ExtResource("1_vya3o")
+unit_scene = ExtResource("2_unmch")

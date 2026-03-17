@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://db3gtqccalhki"]
+
+[ext_resource type="Shader" path="res://Data/hit_effect.gdshader" id="1_q870w"]
+
+[resource]
+shader = ExtResource("1_q870w")
+shader_parameter/flash_amount = 0.0

@@ -1,0 +1,58 @@
+[gd_scene load_steps=4 format=3 uid="uid://bs4adbfgput2i"]
+
+[ext_resource type="Theme" uid="uid://cux0do4tonwpn" path="res://Data/UI/CustomButton/Default.tres" id="1_3do51"]
+[ext_resource type="Script" path="res://Scripts/Banners/game_over_banner.gd" id="1_j08gj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xr0vf"]
+line_spacing = 5.0
+font_size = 90
+
+[node name="GameOverBanner" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -128.0
+offset_right = -88.0
+offset_bottom = 40.0
+theme = ExtResource("1_3do51")
+script = ExtResource("1_j08gj")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -133.0
+offset_top = 66.0
+offset_right = 1361.0
+offset_bottom = 524.0
+color = Color(0.196078, 0.196078, 0.0941176, 0.670588)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 245.0
+offset_right = 1306.0
+offset_bottom = 341.0
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Label" type="Label" parent="."]
+top_level = true
+layout_mode = 0
+offset_left = 187.0
+offset_top = 63.0
+offset_right = 1048.0
+offset_bottom = 187.0
+text = "1"
+label_settings = SubResource("LabelSettings_xr0vf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+top_level = true
+layout_mode = 0
+offset_left = 499.0
+offset_top = 420.0
+offset_right = 739.0
+offset_bottom = 501.0
+theme_override_font_sizes/font_size = 50
+text = "Next"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

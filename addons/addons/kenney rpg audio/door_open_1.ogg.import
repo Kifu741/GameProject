@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cqpd4myklwud8"
+path="res://.godot/imported/door_open_1.ogg-fa38ba151630571d3fba6c51334db27d.oggvorbisstr"
+
+[deps]
+
+source_file="res://addons/addons/kenney rpg audio/door_open_1.ogg"
+dest_files=["res://.godot/imported/door_open_1.ogg-fa38ba151630571d3fba6c51334db27d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

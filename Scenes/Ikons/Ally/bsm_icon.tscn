@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://cg0hxj5puulg7"]
+
+[ext_resource type="Texture2D" uid="uid://dxic4cfpv0bto" path="res://Pictures/Other/selectionbox-pixilart (3).png" id="1_3p2s4"]
+[ext_resource type="Texture2D" uid="uid://b4yuucorkwq1x" path="res://Pictures/Other/selectionbox2-pixilart.png" id="2_1p7ce"]
+[ext_resource type="Texture2D" uid="uid://bgqijxdvjd8of" path="res://Pictures/Ally/BasicSwordMan/basicswordman.png" id="3_a6qo5"]
+[ext_resource type="Script" path="res://Scripts/Icons/Ally/bsm_icon.gd" id="3_hw02j"]
+
+[node name="BSMIcon" type="TextureButton"]
+offset_right = 100.0
+offset_bottom = 70.0
+texture_normal = ExtResource("1_3p2s4")
+texture_pressed = ExtResource("2_1p7ce")
+script = ExtResource("3_hw02j")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.757
+anchor_right = 0.2
+anchor_bottom = 0.757
+offset_left = -17.0
+offset_top = -23.99
+offset_right = 2.0
+offset_bottom = -0.990002
+text = "99
+"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(61, 36)
+scale = Vector2(3.9707, 3.7472)
+texture = ExtResource("3_a6qo5")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

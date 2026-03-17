@@ -1,0 +1,104 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Game"
+run/main_scene="res://Scenes/MainScenes/main_menu.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*res://Scripts/Global/global.gd"
+XpManager="*res://Scripts/Global/XPManager.gd"
+GameSaveGl="*res://Scripts/GameSaves/GameSaveGL.gd"
+BuffManager="*res://Scripts/Global/BuffManager.gd"
+ItemManager="*res://Scripts/Global/ItemManager.gd"
+Summon="*res://Scripts/MainScenes/summon.gd"
+EnemySpawnersList="*res://Scripts/Global/enemy_spawners_list.gd"
+IkonsBg="*res://Scripts/Global/IkonsBG.gd"
+SkillTreeGl="*res://Scripts/Global/SkillTreeGL.gd"
+CombatManager="*res://Scripts/Global/DMG/CombatManager.gd"
+Fx="*res://Scripts/Global/FX.gd"
+Modifiers="*res://Scripts/Global/Modifiers.gd"
+SkillTreeStorageGl="*res://Scripts/Global/SkillTree_storageGL.gd"
+
+[display]
+
+window/stretch/mode="canvas_items"
+
+[file_customization]
+
+folder_colors={
+"res://Characters/": "orange",
+"res://Characters/Ally Spawners/": "orange",
+"res://Data/": "green",
+"res://Pictures/": "blue",
+"res://Scenes/": "pink",
+"res://Scripts/": "gray",
+"res://addons/": "purple"
+}
+
+[global]
+
+FONT=false
+
+[global_group]
+
+Ally=""
+Enemy=""
+1s=""
+"BuffTier I"=""
+2s=""
+4s=""
+8s=""
+"BuffTier II"=""
+"BuffTier III"=""
+burn=""
+slow=""
+stun=""
+weak=""
+Pyre=""
+Glacia=""
+Wilds=""
+Tech=""
+Divine=""
+Noctis=""
+Skeletons=""
+Orcs=""
+
+[gui]
+
+theme/custom_font="res://Data/UI/Font/Minecraft.ttf"
+
+[input]
+
+select={
+"deadzone": 0.5,
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":1,"canceled":false,"pressed":false,"double_click":false,"script":null)
+]
+}
+cancel_drag={
+"deadzone": 0.5,
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":2,"canceled":false,"pressed":false,"double_click":false,"script":null)
+]
+}
+esc={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194305,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

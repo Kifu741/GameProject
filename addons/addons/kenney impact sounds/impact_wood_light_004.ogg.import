@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c0m6v4lvkkmf1"
+path="res://.godot/imported/impact_wood_light_004.ogg-0a9d46b2457f9effd5fe4171a391e43e.oggvorbisstr"
+
+[deps]
+
+source_file="res://addons/addons/kenney impact sounds/impact_wood_light_004.ogg"
+dest_files=["res://.godot/imported/impact_wood_light_004.ogg-0a9d46b2457f9effd5fe4171a391e43e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

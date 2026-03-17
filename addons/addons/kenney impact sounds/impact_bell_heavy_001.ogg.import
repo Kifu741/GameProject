@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bpaspct1ej3mu"
+path="res://.godot/imported/impact_bell_heavy_001.ogg-001356cb7e25d0830b0660a08e4ebc30.oggvorbisstr"
+
+[deps]
+
+source_file="res://addons/addons/kenney impact sounds/impact_bell_heavy_001.ogg"
+dest_files=["res://.godot/imported/impact_bell_heavy_001.ogg-001356cb7e25d0830b0660a08e4ebc30.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

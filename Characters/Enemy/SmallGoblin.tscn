@@ -1,0 +1,107 @@
+[gd_scene load_steps=13 format=3 uid="uid://yye6yqxtv71a"]
+
+[ext_resource type="Script" path="res://Scripts/Characters/Enemy/small_goblin.gd" id="1_scxq7"]
+[ext_resource type="Resource" uid="uid://cd7ay04xwh6gy" path="res://Data/Units/Enemy/SmallGoblin.tres" id="2_alat8"]
+[ext_resource type="Texture2D" uid="uid://cdb6dc258gjs3" path="res://Pictures/Enemy/SmallGoblin/smallgoblin-pixilart.png" id="3_bqnci"]
+[ext_resource type="Texture2D" uid="uid://c2f452biymu5l" path="res://Pictures/Enemy/SmallGoblin/smallgoblin2-pixilart.png" id="4_7qo1v"]
+[ext_resource type="Texture2D" uid="uid://5yjqbe1ixc22" path="res://Pictures/Enemy/SmallGoblin/smallgoblin3-pixilart.png" id="5_agon8"]
+[ext_resource type="Texture2D" uid="uid://j3mqd2nffkds" path="res://Pictures/Enemy/SmallGoblin/smallgoblina2-pixilart.png" id="6_i0awi"]
+[ext_resource type="Texture2D" uid="uid://be1sim8d4qpr1" path="res://Pictures/Enemy/SmallGoblin/smallgoblina1-pixilart.png" id="7_smgip"]
+[ext_resource type="Texture2D" uid="uid://bu804npp6qqqh" path="res://Pictures/Enemy/SmallGoblin/smallgoblina4-pixilart.png" id="8_01s8s"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ybc6v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_bqnci")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7qo1v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_agon8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_egega"]
+size = Vector2(15, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m2wa1"]
+size = Vector2(9, 15)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yix06"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_i0awi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_smgip")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_01s8s")
+}],
+"loop": false,
+"name": &"default",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_smgip")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_i0awi")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[node name="SmallGoblin" type="CharacterBody2D" groups=["Enemy"]]
+script = ExtResource("1_scxq7")
+stats = ExtResource("2_alat8")
+
+[node name="WalkAnimation" type="AnimatedSprite2D" parent="."]
+position = Vector2(8, -8)
+sprite_frames = SubResource("SpriteFrames_ybc6v")
+autoplay = "default"
+frame = 2
+frame_progress = 0.489333
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(8, -8)
+shape = SubResource("RectangleShape2D_egega")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+modulate = Color(0.886275, 0, 0, 1)
+offset_left = 2.0
+offset_top = -21.0
+offset_right = 14.0
+offset_bottom = -17.0
+value = 100.0
+show_percentage = false
+metadata/_edit_use_anchors_ = true
+
+[node name="dmg_area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dmg_area"]
+position = Vector2(16, -8)
+shape = SubResource("RectangleShape2D_m2wa1")
+
+[node name="AttackCD" type="Timer" parent="."]
+
+[node name="Respawn" type="Timer" parent="."]
+
+[node name="AttackAnimation" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(8, -8)
+sprite_frames = SubResource("SpriteFrames_yix06")
+animation = &"idle"
+
+[connection signal="body_entered" from="dmg_area" to="." method="_on_dmg_area_body_entered"]
+[connection signal="body_exited" from="dmg_area" to="." method="_on_dmg_area_body_exited"]
+[connection signal="timeout" from="AttackCD" to="." method="_on_attack_cd_timeout"]
+[connection signal="timeout" from="Respawn" to="." method="_on_respawn_timeout"]

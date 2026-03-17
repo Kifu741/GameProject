@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3 uid="uid://cdg0808sr3m6"]
+
+[ext_resource type="Script" path="res://Data/Units/unit_stats.gd" id="1_6ntkp"]
+
+[resource]
+script = ExtResource("1_6ntkp")
+name = "EliteOrc"
+team = 0
+HP = 175
+Dmg = 40
+CD = 2
+speed = 8
+LVL = 1
+cost = 1
+BuffChance = 1.0
+evolved = false

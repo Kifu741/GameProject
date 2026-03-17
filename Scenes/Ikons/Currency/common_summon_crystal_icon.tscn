@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://c4355lraourc5"]
+
+[ext_resource type="Texture2D" uid="uid://552tcsvxf17w" path="res://Pictures/Other/rewardbox-pixilart.png" id="1_8jofq"]
+[ext_resource type="Texture2D" uid="uid://bnvl71w3mpu2q" path="res://Pictures/Resources/pixilart-drawing (14).png" id="2_guf8y"]
+
+[node name="CommonSummonCrystalIcon" type="Node2D"]
+modulate = Color(1, 1, 1, 0.117647)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_8jofq")
+
+[node name="Pixilart-drawing(14)" type="Sprite2D" parent="."]
+position = Vector2(2, 0)
+scale = Vector2(0.84532, 0.84532)
+texture = ExtResource("2_guf8y")

@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2f7qbqnud88r"]
+
+[ext_resource type="Texture2D" uid="uid://bqfwul2qrdvhe" path="res://Pictures/Shields/unishieldshadow-pixilart.png" id="1_ijt1l"]
+[ext_resource type="Script" path="res://Scripts/ignari_sshield.gd" id="2_pqx5q"]
+[ext_resource type="Texture2D" uid="uid://c71oknplo8vte" path="res://Pictures/UI/bordernoctis-pixilart.png" id="3_2x15j"]
+
+[node name="NOCTISshield" type="TextureButton"]
+texture_normal = ExtResource("1_ijt1l")
+script = ExtResource("2_pqx5q")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+z_index = 10
+layout_mode = 0
+offset_left = -94.0
+offset_top = -10.0
+offset_right = 47.0
+offset_bottom = 76.0
+texture = ExtResource("3_2x15j")
+
+[node name="Label" type="Label" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 8.0
+offset_right = 134.0
+offset_bottom = 83.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+text = "Noctis - ----
+Strong against:
+-------
+-------
+"
+horizontal_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

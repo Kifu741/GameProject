@@ -1,0 +1,65 @@
+[gd_scene load_steps=8 format=3 uid="uid://dfxjeojw36oqu"]
+
+[ext_resource type="Theme" uid="uid://cux0do4tonwpn" path="res://Data/UI/CustomButton/Default.tres" id="1_chyql"]
+[ext_resource type="Script" path="res://Scripts/MainScenes/level_selection.gd" id="2_dcpvp"]
+[ext_resource type="Texture2D" uid="uid://ca1d425t8b1le" path="res://Pictures/BackGrounds/DungeonBG.jpg" id="3_4nkgw"]
+[ext_resource type="Script" path="res://Scripts/Components/animation_component.gd" id="5_ijqxo"]
+[ext_resource type="Script" path="res://Scripts/Buttons/to_skeletons.gd" id="6_t15pk"]
+[ext_resource type="Script" path="res://Scripts/Buttons/to_orcs.gd" id="7_ljw6o"]
+[ext_resource type="Script" path="res://Scripts/Buttons/button_do_city.gd" id="9_rktub"]
+
+[node name="Level_Selection" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+theme = ExtResource("1_chyql")
+script = ExtResource("2_dcpvp")
+
+[node name="BackGround" type="Sprite2D" parent="."]
+position = Vector2(-1.28572, 121)
+scale = Vector2(0.515625, 0.515625)
+texture = ExtResource("3_4nkgw")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="TO_CITY" type="Button" parent="."]
+layout_mode = 0
+offset_left = -129.0
+offset_top = 203.0
+offset_right = 128.0
+offset_bottom = 290.0
+text = "Town"
+script = ExtResource("9_rktub")
+
+[node name="AnimationComponent" type="Node" parent="TO_CITY"]
+script = ExtResource("5_ijqxo")
+hover_scale = Vector2(1.1, 1.1)
+
+[node name="to_skeletons" type="Button" parent="."]
+layout_mode = 0
+offset_left = -465.0
+offset_top = -187.0
+offset_right = -212.0
+offset_bottom = -105.0
+text = "Skeletons"
+script = ExtResource("6_t15pk")
+
+[node name="AnimationComponent" type="Node" parent="to_skeletons"]
+script = ExtResource("5_ijqxo")
+hover_scale = Vector2(1.1, 1.1)
+
+[node name="to_orcs" type="Button" parent="."]
+layout_mode = 0
+offset_left = -123.0
+offset_top = -187.0
+offset_right = 130.0
+offset_bottom = -105.0
+text = "Orcs"
+script = ExtResource("7_ljw6o")
+
+[node name="AnimationComponent" type="Node" parent="to_orcs"]
+script = ExtResource("5_ijqxo")
+hover_scale = Vector2(1.1, 1.1)
+
+[connection signal="pressed" from="TO_CITY" to="TO_CITY" method="_on_pressed"]
+[connection signal="pressed" from="to_skeletons" to="to_skeletons" method="_on_pressed"]
+[connection signal="pressed" from="to_orcs" to="to_orcs" method="_on_pressed"]

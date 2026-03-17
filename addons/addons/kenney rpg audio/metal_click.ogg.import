@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://h4xoj7wostce"
+path="res://.godot/imported/metal_click.ogg-d4aaad54c60c4541ce75d07529a560a6.oggvorbisstr"
+
+[deps]
+
+source_file="res://addons/addons/kenney rpg audio/metal_click.ogg"
+dest_files=["res://.godot/imported/metal_click.ogg-d4aaad54c60c4541ce75d07529a560a6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

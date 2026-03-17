@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3 uid="uid://c535wgx5d4uum"]
+
+[ext_resource type="Script" path="res://Data/Units/unit_stats.gd" id="1_mguf4"]
+
+[resource]
+script = ExtResource("1_mguf4")
+name = "Swordsman"
+team = 1
+HP = 175
+Dmg = 20
+CD = 2
+speed = -9
+LVL = 1
+BuffChance = 0.1
+evolved = false

@@ -1,0 +1,170 @@
+[gd_scene load_steps=8 format=3 uid="uid://dg8ody556kt0h"]
+
+[ext_resource type="Theme" uid="uid://cux0do4tonwpn" path="res://Data/UI/CustomButton/Default.tres" id="1_mvtcn"]
+[ext_resource type="Script" path="res://Scripts/MainScenes/vyberpostavy.gd" id="1_xxdqh"]
+[ext_resource type="Script" path="res://Scripts/Others/gridDropr.gd" id="2_o6w4c"]
+[ext_resource type="Texture2D" uid="uid://blhkdv24ckebg" path="res://Pictures/Items/BorderUI3.png" id="3_7vxlh"]
+[ext_resource type="Texture2D" uid="uid://ca1d425t8b1le" path="res://Pictures/BackGrounds/DungeonBG.jpg" id="3_tq7tl"]
+[ext_resource type="Texture2D" uid="uid://d3a5h6pqh2vlt" path="res://Pictures/Items/MissingUnit.png" id="5_h7ugi"]
+[ext_resource type="Script" path="res://Scripts/Components/animation_component.gd" id="7_l80bo"]
+
+[node name="VyberPostavy" type="Control"]
+layout_mode = 3
+anchor_left = -1.027
+anchor_top = -1.091
+anchor_right = -0.089
+anchor_bottom = -0.179
+offset_left = 1717.1
+offset_top = 904.968
+offset_right = 761.532
+offset_bottom = 467.992
+theme = ExtResource("1_mvtcn")
+script = ExtResource("1_xxdqh")
+
+[node name="BackGround" type="Sprite2D" parent="."]
+position = Vector2(-489.996, -241)
+scale = Vector2(0.492188, 0.492188)
+texture = ExtResource("3_tq7tl")
+
+[node name="UnitsBG" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1058.5
+offset_top = -524.0
+offset_right = -450.5
+offset_bottom = -136.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_7vxlh")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="SelectedBG" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1058.5
+offset_top = -642.0
+offset_right = -450.5
+offset_bottom = -542.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_7vxlh")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="MissingUnit1" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = -971.996
+offset_top = -551.0
+offset_right = -871.996
+offset_bottom = -481.0
+texture_normal = ExtResource("5_h7ugi")
+
+[node name="MissingUnit2" type="TextureButton" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -856.996
+offset_top = -551.0
+offset_right = -756.996
+offset_bottom = -481.0
+texture_normal = ExtResource("5_h7ugi")
+
+[node name="MissingUnit3" type="TextureButton" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -741.996
+offset_top = -551.0
+offset_right = -641.996
+offset_bottom = -481.0
+texture_normal = ExtResource("5_h7ugi")
+
+[node name="MissingUnit4" type="TextureButton" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -626.996
+offset_top = -551.0
+offset_right = -526.996
+offset_bottom = -481.0
+texture_normal = ExtResource("5_h7ugi")
+
+[node name="MissingUnit5" type="TextureButton" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -511.996
+offset_top = -551.0
+offset_right = -411.996
+offset_bottom = -481.0
+texture_normal = ExtResource("5_h7ugi")
+
+[node name="GridContainer" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -6.896
+anchor_top = -3.39
+anchor_right = -1.552
+anchor_bottom = -0.149
+offset_left = -111.972
+offset_top = 92.0598
+offset_right = -110.994
+offset_bottom = 91.946
+theme_override_constants/h_separation = 15
+columns = 5
+script = ExtResource("2_o6w4c")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+offset_left = -971.996
+offset_top = -551.0
+offset_right = -232.996
+offset_bottom = -512.0
+localize_numeral_system = false
+theme_override_constants/separation = 15
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = -280.0
+offset_top = -144.0
+offset_right = -157.0
+offset_bottom = -75.0001
+text = "Back"
+
+[node name="AnimationComponent" type="Node" parent="Button2"]
+script = ExtResource("7_l80bo")
+hover_scale = Vector2(1.2, 1.1)
+time = 0.3
+transition_type = 10
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = -298.996
+offset_top = -549.0
+offset_right = -133.996
+offset_bottom = -475.0
+text = "To Level"
+
+[node name="AnimationComponent" type="Node" parent="Button"]
+script = ExtResource("7_l80bo")
+hover_scale = Vector2(1.2, 1.1)
+time = 0.3
+transition_type = 10
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-540.968, -313)
+zoom = Vector2(1.2, 1.2)
+
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://du1ujgs4cfq2f"
+path="res://.godot/imported/impact_plank_medium_002.ogg-07fcf376d6dedd841c556b10cdc23624.oggvorbisstr"
+
+[deps]
+
+source_file="res://addons/addons/kenney impact sounds/impact_plank_medium_002.ogg"
+dest_files=["res://.godot/imported/impact_plank_medium_002.ogg-07fcf376d6dedd841c556b10cdc23624.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

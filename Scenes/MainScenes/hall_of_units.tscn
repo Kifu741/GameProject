@@ -1,0 +1,314 @@
+[gd_scene load_steps=12 format=3 uid="uid://xogjpdcufhly"]
+
+[ext_resource type="Script" path="res://Scripts/MainScenes/hall_of_units.gd" id="1_pim5c"]
+[ext_resource type="Script" path="res://Scripts/Others/gridDropr.gd" id="2_bnvgd"]
+[ext_resource type="Texture2D" uid="uid://cykk0a7xmusob" path="res://Pictures/BackGrounds/ArmoryBG.png" id="2_daaue"]
+[ext_resource type="Texture2D" uid="uid://blhkdv24ckebg" path="res://Pictures/Items/BorderUI3.png" id="2_kjhcf"]
+[ext_resource type="Texture2D" uid="uid://cdyvbk5gwugwt" path="res://Pictures/MiniIcons/dmg-pixilart.png" id="3_3ym3f"]
+[ext_resource type="Texture2D" uid="uid://cwq2jirfdehb1" path="res://Pictures/MiniIcons/hp-pixilart.png" id="4_3y0bd"]
+[ext_resource type="Theme" uid="uid://cux0do4tonwpn" path="res://Data/UI/CustomButton/Default.tres" id="4_xkwdl"]
+[ext_resource type="Texture2D" uid="uid://dlah5r6jfgdal" path="res://Pictures/MiniIcons/spd-pixilart.png" id="5_1jrwp"]
+[ext_resource type="Texture2D" uid="uid://d3a5h6pqh2vlt" path="res://Pictures/Items/MissingUnit.png" id="5_7onlh"]
+[ext_resource type="Texture2D" uid="uid://o5twwglvb63l" path="res://Pictures/MiniIcons/cd-pixilart.png" id="6_hhsw3"]
+[ext_resource type="Texture2D" uid="uid://4skb8rqxma8a" path="res://Pictures/MiniIcons/bch-pixilart.png" id="7_4652s"]
+
+[node name="HallOfUnits" type="Control"]
+layout_mode = 3
+anchor_left = -0.048
+anchor_top = -0.134
+anchor_right = -0.048
+anchor_bottom = -0.134
+offset_left = -46.704
+offset_top = -29.168
+offset_right = 78.296
+offset_bottom = 124.832
+script = ExtResource("1_pim5c")
+
+[node name="ArmoryBg" type="Sprite2D" parent="."]
+position = Vector2(-758, -248)
+texture = ExtResource("2_daaue")
+
+[node name="UnitsBG" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1019.5
+offset_top = -621.0
+offset_right = -541.5
+offset_bottom = -185.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_kjhcf")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="UpgradeSlotBG" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -529.5
+offset_top = -548.0
+offset_right = -223.5
+offset_bottom = -185.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_kjhcf")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-561, -328)
+zoom = Vector2(1.4, 1.4)
+
+[node name="GridContainer" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -7.496
+anchor_top = -3.344
+anchor_right = 0.904
+anchor_bottom = 0.358
+offset_left = -3.0
+offset_top = -9.02399
+offset_right = -449.0
+offset_bottom = -317.132
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 10
+columns = 4
+script = ExtResource("2_bnvgd")
+
+[node name="MissingUnit" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = -363.0
+offset_top = -461.0
+offset_right = -263.0
+offset_bottom = -391.0
+texture_normal = ExtResource("5_7onlh")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+z_index = 1
+layout_mode = 1
+offset_left = -363.0
+offset_top = -461.0
+offset_right = -241.0
+offset_bottom = -433.0
+localize_numeral_system = false
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = -1236.0
+offset_top = -261.0
+offset_right = -986.0
+offset_bottom = -72.0
+
+[node name="Town" type="Button" parent="."]
+layout_mode = 0
+offset_left = -311.0
+offset_top = -553.0
+offset_right = -161.0
+offset_bottom = -483.0
+theme = ExtResource("4_xkwdl")
+text = "Town
+"
+
+[node name="Enemy" type="Button" parent="."]
+layout_mode = 0
+offset_left = -470.0
+offset_top = -553.0
+offset_right = -320.0
+offset_bottom = -483.0
+theme = ExtResource("4_xkwdl")
+disabled = true
+text = "Enemy
+"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = -432.0
+offset_top = -378.0
+offset_right = -334.0
+offset_bottom = -95.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 10
+text = "NAME:
+HP:
+DMG:
+SPEED:
+CD:
+BUFF CHANCE:
+RESPAWN TIME:
+RESPAWN COUNT:
+SPECIAL: 
+ON EVOLVE:
+"
+
+[node name="0" type="Label" parent="."]
+layout_mode = 0
+offset_left = -324.0
+offset_top = -377.0
+offset_right = -198.0
+offset_bottom = -354.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "--"
+horizontal_alignment = 2
+
+[node name="1" type="Label" parent="."]
+layout_mode = 0
+offset_left = -267.0
+offset_top = -351.0
+offset_right = -198.0
+offset_bottom = -328.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "--"
+horizontal_alignment = 2
+
+[node name="2" type="Label" parent="."]
+layout_mode = 0
+offset_left = -267.0
+offset_top = -325.0
+offset_right = -198.0
+offset_bottom = -302.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "--"
+horizontal_alignment = 2
+
+[node name="3" type="Label" parent="."]
+layout_mode = 0
+offset_left = -267.0
+offset_top = -299.0
+offset_right = -198.0
+offset_bottom = -276.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "--"
+horizontal_alignment = 2
+
+[node name="4" type="Label" parent="."]
+layout_mode = 0
+offset_left = -267.0
+offset_top = -273.0
+offset_right = -198.0
+offset_bottom = -250.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "--"
+horizontal_alignment = 2
+
+[node name="5" type="Label" parent="."]
+layout_mode = 0
+offset_left = -267.0
+offset_top = -248.0
+offset_right = -198.0
+offset_bottom = -225.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "--"
+horizontal_alignment = 2
+
+[node name="7" type="Label" parent="."]
+layout_mode = 0
+offset_left = -267.0
+offset_top = -195.0
+offset_right = -198.0
+offset_bottom = -172.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "--"
+horizontal_alignment = 2
+
+[node name="9" type="Label" parent="."]
+layout_mode = 0
+offset_left = -333.0
+offset_top = -169.0
+offset_right = -198.0
+offset_bottom = -146.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "--"
+horizontal_alignment = 2
+
+[node name="10" type="Label" parent="."]
+layout_mode = 0
+offset_left = -326.0
+offset_top = -143.0
+offset_right = -198.0
+offset_bottom = -120.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "--"
+horizontal_alignment = 2
+
+[node name="6" type="Label" parent="."]
+layout_mode = 0
+offset_left = -267.0
+offset_top = -222.0
+offset_right = -198.0
+offset_bottom = -199.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+text = "--"
+horizontal_alignment = 2
+
+[node name="Dmg-pixilart" type="Sprite2D" parent="."]
+position = Vector2(-445, -320)
+scale = Vector2(4, 4)
+texture = ExtResource("3_3ym3f")
+
+[node name="Dmg-pixilart2" type="Sprite2D" parent="."]
+position = Vector2(-182, -320)
+scale = Vector2(4, 4)
+texture = ExtResource("3_3ym3f")
+
+[node name="Hp-pixilart" type="Sprite2D" parent="."]
+position = Vector2(-444, -345)
+scale = Vector2(4, 4)
+texture = ExtResource("4_3y0bd")
+
+[node name="Spd-pixilart" type="Sprite2D" parent="."]
+position = Vector2(-448, -293)
+scale = Vector2(4, 4)
+texture = ExtResource("5_1jrwp")
+
+[node name="Cd-pixilart" type="Sprite2D" parent="."]
+position = Vector2(-443, -271)
+scale = Vector2(4, 4)
+texture = ExtResource("6_hhsw3")
+
+[node name="Bch-pixilart" type="Sprite2D" parent="."]
+position = Vector2(-448, -239)
+scale = Vector2(4, 4)
+texture = ExtResource("7_4652s")
+
+[node name="Hp-pixilart2" type="Sprite2D" parent="."]
+position = Vector2(-182, -345)
+scale = Vector2(4, 4)
+texture = ExtResource("4_3y0bd")
+
+[node name="Spd-pixilart2" type="Sprite2D" parent="."]
+position = Vector2(-186, -293)
+scale = Vector2(4, 4)
+texture = ExtResource("5_1jrwp")
+
+[node name="Cd-pixilart2" type="Sprite2D" parent="."]
+position = Vector2(-181, -271)
+scale = Vector2(4, 4)
+texture = ExtResource("6_hhsw3")
+
+[node name="Bch-pixilart2" type="Sprite2D" parent="."]
+position = Vector2(-186, -239)
+scale = Vector2(4, 4)
+texture = ExtResource("7_4652s")
+
+[node name="EmblemSlot1" type="Node2D" parent="."]
+position = Vector2(-450, -459)
+
+[node name="EmblemSlot2" type="Node2D" parent="."]
+position = Vector2(-253, -459)
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Town" to="." method="_on_button_3_pressed"]

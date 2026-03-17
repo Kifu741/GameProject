@@ -1,0 +1,185 @@
+[gd_scene load_steps=16 format=3 uid="uid://bfqysitcsyb0m"]
+
+[ext_resource type="Theme" uid="uid://cux0do4tonwpn" path="res://Data/UI/CustomButton/Default.tres" id="1_t000a"]
+[ext_resource type="Script" path="res://Scripts/MainScenes/skeleton_level_selection.gd" id="2_48ibg"]
+[ext_resource type="Script" path="res://Scripts/Buttons/ToLVL/Skeleton 1-10/button_to_lvl_I.gd" id="4_kcub3"]
+[ext_resource type="Script" path="res://Scripts/Components/animation_component.gd" id="5_s7841"]
+[ext_resource type="Script" path="res://Scripts/Buttons/ToLVL/Skeleton 1-10/button_to_lvl_II.gd" id="6_b8woj"]
+[ext_resource type="Script" path="res://Scripts/Buttons/ToLVL/Skeleton 1-10/button_to_lvl_III.gd" id="7_gj0gn"]
+[ext_resource type="Script" path="res://Scripts/Buttons/ToLVL/Skeleton 1-10/button_to_lvl_IV.gd" id="8_v4fxo"]
+[ext_resource type="Script" path="res://Scripts/Buttons/to_lvl_selection.gd" id="9_23gtg"]
+[ext_resource type="Script" path="res://Scripts/Buttons/ToLVL/Skeleton 1-10/button_to_lvl_V.gd" id="11_27iw8"]
+[ext_resource type="Script" path="res://Scripts/Buttons/ToLVL/Skeleton 1-10/button_to_lvl_VI.gd" id="12_o0jrk"]
+[ext_resource type="Script" path="res://Scripts/Buttons/ToLVL/Skeleton 1-10/button_to_lvl_VII.gd" id="13_wrhs3"]
+[ext_resource type="Script" path="res://Scripts/Buttons/ToLVL/Skeleton 1-10/button_to_lvl_VIII.gd" id="14_n6rb7"]
+[ext_resource type="Script" path="res://Scripts/Buttons/ToLVL/Skeleton 1-10/button_to_lvl_IX.gd" id="15_5b257"]
+[ext_resource type="Script" path="res://Scripts/Buttons/ToLVL/Skeleton 1-10/button_to_lvl_X.gd" id="16_iwwer"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xh0fo"]
+load_path = "res://.godot/imported/DungeonSkel.png-3ee428304ba3b5ac25d511fca27d3560.ctex"
+
+[node name="SkeletonLevels" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+theme = ExtResource("1_t000a")
+script = ExtResource("2_48ibg")
+
+[node name="DungeonOrc" type="Sprite2D" parent="."]
+position = Vector2(-10.5, 36)
+scale = Vector2(1.01302, 0.799107)
+texture = SubResource("CompressedTexture2D_xh0fo")
+
+[node name="LVL_I" type="Button" parent="."]
+layout_mode = 0
+offset_left = -491.0
+offset_top = -47.0
+offset_right = -306.0
+offset_bottom = 28.0
+text = "Level I"
+script = ExtResource("4_kcub3")
+
+[node name="AnimationComponent" type="Node" parent="LVL_I"]
+script = ExtResource("5_s7841")
+hover_scale = Vector2(1.1, 1.1)
+
+[node name="LVL_II" type="Button" parent="."]
+layout_mode = 0
+offset_left = -491.0
+offset_top = 60.0
+offset_right = -306.0
+offset_bottom = 135.0
+text = "Level II"
+script = ExtResource("6_b8woj")
+
+[node name="AnimationComponent" type="Node" parent="LVL_II"]
+script = ExtResource("5_s7841")
+hover_scale = Vector2(1.1, 1.1)
+
+[node name="LVL_III" type="Button" parent="."]
+layout_mode = 0
+offset_left = -291.0
+offset_top = 4.0
+offset_right = -106.0
+offset_bottom = 79.0
+text = "Level III
+"
+script = ExtResource("7_gj0gn")
+
+[node name="AnimationComponent" type="Node" parent="LVL_III"]
+script = ExtResource("5_s7841")
+hover_scale = Vector2(1.1, 1.1)
+
+[node name="LVL_IV" type="Button" parent="."]
+layout_mode = 0
+offset_left = -291.0
+offset_top = 106.0
+offset_right = -106.0
+offset_bottom = 181.0
+text = "Level IV
+"
+script = ExtResource("8_v4fxo")
+
+[node name="AnimationComponent" type="Node" parent="LVL_IV"]
+script = ExtResource("5_s7841")
+hover_scale = Vector2(1.1, 1.1)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="LVL_Selection" type="Button" parent="."]
+layout_mode = 0
+offset_left = -126.0
+offset_top = 214.0
+offset_right = 131.0
+offset_bottom = 301.0
+text = "Level Selection"
+script = ExtResource("9_23gtg")
+
+[node name="LVL_V" type="Button" parent="."]
+layout_mode = 0
+offset_left = -91.0
+offset_top = -38.0
+offset_right = 94.0
+offset_bottom = 37.0
+text = "Level V"
+script = ExtResource("11_27iw8")
+
+[node name="AnimationComponent" type="Node" parent="LVL_V"]
+script = ExtResource("5_s7841")
+hover_scale = Vector2(1.1, 1.1)
+
+[node name="LVL_VI" type="Button" parent="."]
+layout_mode = 0
+offset_left = -91.0
+offset_top = 70.0
+offset_right = 94.0
+offset_bottom = 145.0
+text = "Level VI"
+script = ExtResource("12_o0jrk")
+
+[node name="AnimationComponent" type="Node" parent="LVL_VI"]
+script = ExtResource("5_s7841")
+hover_scale = Vector2(1.1, 1.1)
+
+[node name="LVL_VII" type="Button" parent="."]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 4.0
+offset_right = 294.0
+offset_bottom = 79.0
+text = "Level VII"
+script = ExtResource("13_wrhs3")
+
+[node name="AnimationComponent" type="Node" parent="LVL_VII"]
+script = ExtResource("5_s7841")
+hover_scale = Vector2(1.1, 1.1)
+
+[node name="LVL_VIII" type="Button" parent="."]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 108.0
+offset_right = 294.0
+offset_bottom = 183.0
+text = "Level VIII"
+script = ExtResource("14_n6rb7")
+
+[node name="AnimationComponent" type="Node" parent="LVL_VIII"]
+script = ExtResource("5_s7841")
+hover_scale = Vector2(1.1, 1.1)
+
+[node name="LVL_IX" type="Button" parent="."]
+layout_mode = 0
+offset_left = 309.0
+offset_top = -38.0
+offset_right = 494.0
+offset_bottom = 37.0
+text = "Level IX"
+script = ExtResource("15_5b257")
+
+[node name="AnimationComponent" type="Node" parent="LVL_IX"]
+script = ExtResource("5_s7841")
+hover_scale = Vector2(1.1, 1.1)
+
+[node name="LVL_X" type="Button" parent="."]
+layout_mode = 0
+offset_left = 309.0
+offset_top = 70.0
+offset_right = 494.0
+offset_bottom = 145.0
+text = "Level X"
+script = ExtResource("16_iwwer")
+
+[node name="AnimationComponent" type="Node" parent="LVL_X"]
+script = ExtResource("5_s7841")
+hover_scale = Vector2(1.1, 1.1)
+
+[connection signal="button_up" from="LVL_I" to="LVL_I" method="_on_button_up"]
+[connection signal="button_up" from="LVL_II" to="LVL_II" method="_on_button_up"]
+[connection signal="button_up" from="LVL_III" to="LVL_III" method="_on_button_up"]
+[connection signal="button_up" from="LVL_IV" to="LVL_IV" method="_on_button_up"]
+[connection signal="pressed" from="LVL_Selection" to="LVL_Selection" method="_on_pressed"]
+[connection signal="button_up" from="LVL_V" to="LVL_V" method="_on_button_up"]
+[connection signal="button_up" from="LVL_VI" to="LVL_VI" method="_on_button_up"]
+[connection signal="button_up" from="LVL_VII" to="LVL_VII" method="_on_button_up"]
+[connection signal="button_up" from="LVL_VIII" to="LVL_VIII" method="_on_button_up"]
+[connection signal="button_up" from="LVL_IX" to="LVL_IX" method="_on_button_up"]
+[connection signal="button_up" from="LVL_X" to="LVL_X" method="_on_button_up"]

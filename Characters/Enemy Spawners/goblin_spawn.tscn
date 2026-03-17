@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://bvsoyuxk3vj2r"]
+
+[ext_resource type="Script" path="res://Scripts/Characters/Enemy Spawners/goblin_spawn.gd" id="1_7i2tn"]
+[ext_resource type="Texture2D" uid="uid://cqqwvij13by1b" path="res://Pictures/Enemy/Spawners/pixilart-drawing (4).png" id="2_kducc"]
+[ext_resource type="PackedScene" uid="uid://barylf3pmi1fb" path="res://Data/HP_Bar.tscn" id="3_rf0yr"]
+[ext_resource type="Texture2D" uid="uid://d0q7ymgxbol38" path="res://Pictures/Base/EnemyBase/base_skeleton_01_final.png" id="4_ecmbe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jujqd"]
+size = Vector2(62.25, 154)
+
+[node name="GoblinSpawn" type="CharacterBody2D" groups=["Enemy"]]
+script = ExtResource("1_7i2tn")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(35, -42)
+scale = Vector2(1.45313, 1.45313)
+texture = ExtResource("2_kducc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(46, -30)
+shape = SubResource("RectangleShape2D_jujqd")
+
+[node name="BuffSlot" type="GridContainer" parent="."]
+offset_left = -32.0
+offset_top = -70.0
+offset_right = 8.0
+offset_bottom = -30.0
+
+[node name="HP_Bar" parent="." instance=ExtResource("3_rf0yr")]
+offset_left = 22.0
+offset_top = -105.0
+offset_right = 72.0
+offset_bottom = -94.0
+
+[node name="BaseSkeleton01Final" type="Sprite2D" parent="."]
+position = Vector2(39, -39)
+texture = ExtResource("4_ecmbe")

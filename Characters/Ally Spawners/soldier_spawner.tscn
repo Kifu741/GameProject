@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://dp0iqndmhvupt"]
+
+[ext_resource type="Script" path="res://Scripts/Characters/Ally Spawners/soldier_spawner.gd" id="1_7cvyx"]
+[ext_resource type="PackedScene" uid="uid://cuuj7xbu0uhse" path="res://Characters/Ally/soldier.tscn" id="2_3vjxh"]
+
+[node name="SoldierSpawner" type="CharacterBody2D"]
+script = ExtResource("1_7cvyx")
+unit_scene = ExtResource("2_3vjxh")

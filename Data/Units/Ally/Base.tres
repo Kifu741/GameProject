@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3 uid="uid://devpmkiv58ksq"]
+
+[ext_resource type="Script" path="res://Data/Units/unit_stats.gd" id="1_12ava"]
+
+[resource]
+script = ExtResource("1_12ava")
+name = "Base"
+team = 1
+HP = 50
+Dmg = 0
+CD = 0
+speed = 0
+LVL = 1
+BuffChance = 0.1
+evolved = false

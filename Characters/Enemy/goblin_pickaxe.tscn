@@ -1,0 +1,64 @@
+[gd_scene load_steps=8 format=3 uid="uid://bnxpgprctxb6m"]
+
+[ext_resource type="Script" path="res://Scripts/Characters/Enemy/goblin_pickaxe.gd" id="1_2te6b"]
+[ext_resource type="Resource" uid="uid://5i2up67qpf2j" path="res://Data/Units/Enemy/GoblinPickaxe.tres" id="2_mpg3d"]
+[ext_resource type="Texture2D" uid="uid://ba0aipp6jidk5" path="res://Pictures/Enemy/GoblinPickaxe/goblinpickaxe-pixilart (4).png" id="2_wb43n"]
+[ext_resource type="Texture2D" uid="uid://dmf8d64m1lc06" path="res://Pictures/Enemy/GoblinPickaxe/goblinpickaxe2-pixilart.png" id="3_3j2pd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2h3ox"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wb43n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_3j2pd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j64pi"]
+size = Vector2(32, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4e3ix"]
+size = Vector2(15.5, 29)
+
+[node name="GoblinPickaxe" type="CharacterBody2D" groups=["Enemy"]]
+script = ExtResource("1_2te6b")
+stats = ExtResource("2_mpg3d")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+modulate = Color(1, 0, 0, 1)
+offset_left = -4.0
+offset_top = -23.0
+offset_right = 16.0
+offset_bottom = -18.0
+value = 100.0
+show_percentage = false
+
+[node name="WalkAnimation" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_2h3ox")
+autoplay = "default"
+frame_progress = 0.206099
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_j64pi")
+
+[node name="Dmg_area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dmg_area"]
+position = Vector2(20.25, -1.5)
+shape = SubResource("RectangleShape2D_4e3ix")
+
+[node name="AttackCD" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="AttackAnimation" type="AnimatedSprite2D" parent="."]
+
+[connection signal="body_entered" from="Dmg_area" to="." method="_on_dmg_area_body_entered"]
+[connection signal="body_exited" from="Dmg_area" to="." method="_on_dmg_area_body_exited"]
+[connection signal="timeout" from="AttackCD" to="." method="_on_attack_cd_timeout"]

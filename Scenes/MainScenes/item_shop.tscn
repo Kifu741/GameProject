@@ -1,0 +1,69 @@
+[gd_scene load_steps=3 format=3 uid="uid://6u05tdeu3dwy"]
+
+[ext_resource type="Script" path="res://Scripts/Buttons/button_do_city.gd" id="1_88srs"]
+[ext_resource type="Script" path="res://Scripts/MainScenes/item_shop.gd" id="1_mtqnu"]
+
+[node name="Item_Shop" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_mtqnu")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-1, -2)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -580.0
+offset_top = -328.0
+offset_right = 583.0
+offset_bottom = 329.0
+color = Color(0.564974, 0.486221, 0.34915, 1)
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 371.0
+offset_top = -294.0
+offset_right = 534.0
+offset_bottom = -232.0
+theme_override_font_sizes/font_size = 20
+text = "Back to town"
+script = ExtResource("1_88srs")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = -310.0
+offset_top = 143.0
+offset_right = -90.0
+offset_bottom = 214.0
+text = "Gamba Button
+"
+
+[node name="Button3" type="Button" parent="."]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 133.0
+offset_right = 484.0
+offset_bottom = 194.0
+text = "+1 ItemToken"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 209.0
+offset_right = 498.0
+offset_bottom = 267.0
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 244.0
+offset_top = 210.0
+offset_right = 379.0
+offset_bottom = 251.0
+text = "Item Token #"
+
+[connection signal="pressed" from="Button2" to="Button2" method="_on_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]

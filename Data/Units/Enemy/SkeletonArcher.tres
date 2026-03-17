@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3 uid="uid://be6wcxbbljtp1"]
+
+[ext_resource type="Script" path="res://Data/Units/unit_stats.gd" id="1_smeaq"]
+
+[resource]
+script = ExtResource("1_smeaq")
+name = "SkeletonArcher"
+team = 0
+HP = 50
+Dmg = 32
+CD = 4
+speed = 10
+LVL = 1
+BuffChance = 1.0
+evolved = false

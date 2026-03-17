@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://bdddkoym64pdj"]
+
+[ext_resource type="Texture2D" uid="uid://dxic4cfpv0bto" path="res://Pictures/Other/selectionbox-pixilart (3).png" id="1_ddjeo"]
+[ext_resource type="Texture2D" uid="uid://b4yuucorkwq1x" path="res://Pictures/Other/selectionbox2-pixilart.png" id="2_gruco"]
+[ext_resource type="Script" path="res://Scripts/Others/DraggableIcon.gd" id="3_4cgxg"]
+[ext_resource type="Texture2D" uid="uid://bt1mcn8juq5pg" path="res://Pictures/Other/stonewall.png" id="3_m4t6k"]
+
+[node name="TextureButton" type="TextureButton"]
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 102.0
+offset_bottom = 71.0
+texture_normal = ExtResource("1_ddjeo")
+texture_pressed = ExtResource("2_gruco")
+script = ExtResource("3_4cgxg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(76.0625, 27.5625)
+scale = Vector2(2.24219, 2.44531)
+texture = ExtResource("3_m4t6k")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.757
+anchor_right = 0.2
+anchor_bottom = 0.757
+offset_left = -14.0
+offset_top = -17.99
+offset_right = 5.0
+offset_bottom = 5.01
+text = "99
+"

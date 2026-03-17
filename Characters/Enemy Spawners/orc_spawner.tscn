@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://3qj250nede4f"]
+
+[ext_resource type="Script" path="res://Scripts/Characters/Enemy Spawners/orc_spawner.gd" id="1_1k6no"]
+[ext_resource type="PackedScene" uid="uid://bxe0yf6fgtqcv" path="res://Characters/Enemy/orc.tscn" id="2_gffer"]
+
+[node name="orc_spawner" type="CharacterBody2D"]
+script = ExtResource("1_1k6no")
+unit_scene = ExtResource("2_gffer")

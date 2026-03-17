@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://duwcfsgubkthd"]
+
+[ext_resource type="Script" path="res://Scripts/Characters/Ally Spawners/BSMSpawner.gd" id="1_edb2a"]
+[ext_resource type="PackedScene" uid="uid://cgm1dg2pbo2h5" path="res://Characters/Ally/basic_sword_man.tscn" id="2_mwuj3"]
+
+[node name="BSMSpawner" type="CharacterBody2D"]
+script = ExtResource("1_edb2a")
+unit_scene = ExtResource("2_mwuj3")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://chkdgu8rykasy"
+path="res://.godot/imported/book_flip_3.ogg-ffca1a70fa34f40d08ea69ba93167e0a.oggvorbisstr"
+
+[deps]
+
+source_file="res://addons/addons/kenney rpg audio/book_flip_3.ogg"
+dest_files=["res://.godot/imported/book_flip_3.ogg-ffca1a70fa34f40d08ea69ba93167e0a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cfcd8dlxfvd55"
+path="res://.godot/imported/chop.ogg-2060cadf9c7860d2b7f7be08a54c2b70.oggvorbisstr"
+
+[deps]
+
+source_file="res://addons/addons/kenney rpg audio/chop.ogg"
+dest_files=["res://.godot/imported/chop.ogg-2060cadf9c7860d2b7f7be08a54c2b70.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

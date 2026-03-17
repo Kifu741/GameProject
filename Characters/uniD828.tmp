@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://ct461fmisnta7"]
+
+[ext_resource type="Script" path="res://Scripts/unit.gd" id="1_tg7e8"]
+[ext_resource type="Texture2D" uid="uid://dfose0sxd8ltm" path="res://Pictures/pixil-frame-0 (1).png" id="2_vppob"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0238a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_vppob")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vhfxc"]
+radius = 8.0
+
+[node name="Spawner" type="CharacterBody2D"]
+script = ExtResource("1_tg7e8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_0238a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_vhfxc")

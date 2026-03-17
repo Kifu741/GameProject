@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bdp3myiwk5cis"
+path="res://.godot/imported/draw_knife_3.ogg-c2eee8dcb3810a61f078483a8e019c67.oggvorbisstr"
+
+[deps]
+
+source_file="res://addons/addons/kenney rpg audio/draw_knife_3.ogg"
+dest_files=["res://.godot/imported/draw_knife_3.ogg-c2eee8dcb3810a61f078483a8e019c67.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

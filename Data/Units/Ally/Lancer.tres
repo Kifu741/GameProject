@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3 uid="uid://c50uba3k2i4cu"]
+
+[ext_resource type="Script" path="res://Data/Units/unit_stats.gd" id="1_3b7vk"]
+
+[resource]
+script = ExtResource("1_3b7vk")
+name = "Lancer"
+team = 1
+HP = 125
+Dmg = 15
+CD = 1
+speed = -16
+LVL = 1
+BuffChance = 0.1
+evolved = false
+faction = 3

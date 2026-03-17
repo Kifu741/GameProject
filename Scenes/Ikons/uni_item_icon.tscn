@@ -1,0 +1,54 @@
+[gd_scene load_steps=7 format=3 uid="uid://fkx3ql3iytr4"]
+
+[ext_resource type="Script" path="res://Scripts/Icons/item_icon.gd" id="1_6ju5u"]
+[ext_resource type="Texture2D" uid="uid://cjw77gtoid2s" path="res://Pictures/Items/itemicon0-pixilart.png" id="2_qx0hp"]
+[ext_resource type="Texture2D" uid="uid://h2ssq8myq3lw" path="res://Pictures/Icons/green_icon.png" id="3_fgvyw"]
+[ext_resource type="Texture2D" uid="uid://se5lgc7g34ic" path="res://Pictures/Icons/rarity_bluev2.png" id="4_oarmr"]
+[ext_resource type="Texture2D" uid="uid://b6l5rfd1nn8fj" path="res://Pictures/Icons/rarity_purplev2.png" id="5_34qeb"]
+[ext_resource type="Texture2D" uid="uid://dvt1mwphesv2d" path="res://Pictures/Icons/rarity_orangev2.png" id="6_wvkfm"]
+
+[node name="UniItemIcon" type="TextureButton"]
+show_behind_parent = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1152.0
+offset_bottom = -648.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6ju5u")
+
+[node name="Pixilart-drawing(22)" type="Sprite2D" parent="."]
+visible = false
+show_behind_parent = true
+position = Vector2(23, 23)
+scale = Vector2(3.4, 3.4)
+texture = ExtResource("2_qx0hp")
+
+[node name="Basic" type="Sprite2D" parent="."]
+visible = false
+show_behind_parent = true
+position = Vector2(23, 23)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("3_fgvyw")
+
+[node name="Rare" type="Sprite2D" parent="."]
+visible = false
+show_behind_parent = true
+position = Vector2(23, 23)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("4_oarmr")
+
+[node name="Epic" type="Sprite2D" parent="."]
+visible = false
+show_behind_parent = true
+position = Vector2(23, 23)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("5_34qeb")
+
+[node name="Legendary" type="Sprite2D" parent="."]
+visible = false
+show_behind_parent = true
+position = Vector2(23, 23)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("6_wvkfm")

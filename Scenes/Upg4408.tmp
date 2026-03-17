@@ -1,0 +1,67 @@
+[gd_scene load_steps=3 format=3 uid="uid://ctue20i43vdh0"]
+
+[ext_resource type="Script" path="res://Scripts/upgrade.gd" id="1_rep2w"]
+[ext_resource type="Script" path="res://Scripts/gridDropr.gd" id="2_i8kc0"]
+
+[node name="UpgradeRoom" type="Control"]
+layout_mode = 3
+anchor_left = -0.048
+anchor_top = -0.134
+anchor_right = -0.048
+anchor_bottom = -0.134
+offset_left = -46.704
+offset_top = -29.168
+offset_right = 78.296
+offset_bottom = 124.832
+script = ExtResource("1_rep2w")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -1094.0
+offset_top = -592.0
+offset_right = 16.0
+offset_bottom = -5.0
+color = Color(0.65351, 0.617147, 0.558235, 1)
+
+[node name="GridContainer" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -6.36
+anchor_top = -2.857
+anchor_right = 0.904
+anchor_bottom = 0.358
+offset_left = -67.0
+offset_top = -82.022
+offset_right = -79.0
+offset_bottom = -78.132
+columns = 6
+script = ExtResource("2_i8kc0")
+
+[node name="Camera2D" type="Camera2D" parent="GridContainer"]
+position = Vector2(301, 194)
+zoom = Vector2(1.4, 1.4)
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -587.0
+offset_top = -213.0
+offset_right = -579.0
+offset_bottom = -173.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+z_index = 1
+layout_mode = 1
+offset_left = -686.0
+offset_top = -225.0
+offset_right = -563.0
+offset_bottom = -197.0
+localize_numeral_system = false
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = -308.0
+offset_top = -251.0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

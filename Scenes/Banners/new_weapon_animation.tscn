@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b008d30i7a1vt"]
+
+[node name="NewWeaponAnimation" type="Node2D"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -508.0
+offset_top = -221.0
+offset_right = 510.0
+offset_bottom = 218.0
+color = Color(0.756863, 0.431373, 0.223529, 0.596078)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = -19.0
+offset_top = -22.0
+offset_right = 21.0
+offset_bottom = 18.0
