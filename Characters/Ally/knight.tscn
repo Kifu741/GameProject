@@ -350,12 +350,11 @@ animations = [{
 "speed": 8.0
 }]
 
-[node name="Knight" type="CharacterBody2D" groups=["Ally", "Pyre"]]
+[node name="Knight" type="CharacterBody2D" groups=["Ally", "Divine", "Pyre"]]
 material = ExtResource("1_ir6ya")
 position = Vector2(-5, -2)
 script = ExtResource("1_8khul")
 stats = ExtResource("2_4t8lk")
-block_chance = 0
 
 [node name="WalkAnimation" type="AnimatedSprite2D" parent="."]
 position = Vector2(11, -6)

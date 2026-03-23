@@ -12,6 +12,24 @@ const BOOOOOM_RANGE = preload("res://Scenes/SkillTree/Skils/boooom_range.tscn")
 const ARROWPROOF_RANGE = preload("res://Scenes/SkillTree/Skils/arrowproof_range.tscn")
 const AGGAINST_ALL_ODS_RANGE = preload("res://Scenes/SkillTree/Skils/against_all_ods_range.tscn")
 
+const dmg_color = Color.WHITE
+const crit_execute = Color.DARK_RED
+const tank_class_color = Color.DIM_GRAY
+const bruiser_class_color = Color.INDIAN_RED
+const scout_class_color = Color.DARK_ORANGE
+const marksman_class_color = Color.DODGER_BLUE
+const mage_class_color = Color.WEB_PURPLE
+const support_class_color = Color.SADDLE_BROWN
+const heal_regen_lifesteal = Color.LAWN_GREEN
+const armor_reduction_modifiers = Color.SLATE_GRAY
+const armor_debuff_modifiers = Color.WEB_MAROON
+const heavy_cc = Color.REBECCA_PURPLE
+const debuff_light_cc = Color.MEDIUM_PURPLE
+const offensive_buff = Color.GHOST_WHITE
+const deffensive_buff = Color.DARK_CYAN
+const loot_meta = Color.SIENNA
+#const respawn_ultimate 
+
 # ==========================================
 # SPOUŠTĚCÍ FUNKCE (PROCK)
 # ==========================================
@@ -61,7 +79,7 @@ func request_attack_to_Combat_Manager(attacker: Node, targets: Array, damage_amo
 		skill_tree_prock_on_kill(new_attacker)
 	return new_result
 
-func grant_armor_to_unit(unit: Node, incoming_tier: int):#
+func grant_armor_to_unit(unit: Node, incoming_tier: int):
 	# 1. ZJISTÍME AKTUÁLNÍ TIER JEDNOTKY
 	var current_tier = 0
 	if Modifiers.armor_V_math in unit.damage_taken_modifiers: current_tier = 5
@@ -103,30 +121,31 @@ func grant_armor_to_unit(unit: Node, incoming_tier: int):#
 		5: Fx.show_armor(unit,"Armor V")
 	print("🛡️ Jednotka ", unit.name, " má nyní Armor Tier, ze SkillTreeGL ", final_tier)
 
-func Goliath(unit: Node):#
+#---TANK CLASS---
+func Goliath(unit: Node):
 	unit.HP = unit.HP * 1.05
 	unit.HP0 = unit.HP0 * 1.05 # +5% HP
 	unit.DMG = unit.DMG * 1.05 # +5% DMG
 	unit.CD = unit.CD * 1.05 # -5% CD
-	Fx._spawn_text(unit,"Juggernaut",Color.SLATE_GRAY,1)
+	Fx.show_skill(unit,"Goliath",tank_class_color)
 
-func Sentinel(unit: Node):#
+func Sentinel(unit: Node):
 	unit.HP = unit.HP * 1.1
 	unit.HP0 = unit.HP0 * 1.1 # +10% HP
 	unit.SPEED = unit.SPEED * 0.95 # -5% SPEED
-	Fx._spawn_text(unit,"Sentinel",Color.SLATE_GRAY,1)
+	Fx.show_skill(unit,"Sentinel",tank_class_color)
 
-func Juggernaut(unit: Node):#
+func Juggernaut(unit: Node):
 	unit.DMG = unit.DMG * 1.05 
 	unit.SPEED = unit.SPEED * 1.05
 	unit.CD = unit.CD * 1.05 # -5% CD
-	Fx._spawn_text(unit,"Juggernaut",Color.SLATE_GRAY,1)
+	Fx.show_skill(unit,"Juggernaut",tank_class_color)
 
-func Colossus_Strike(unit: Node):#
+func Colossus_Strike(unit: Node):
 	unit.DMG += (unit.HP0 * 0.01)
-	Fx._spawn_text(unit,"Colossus Strike",Color.DARK_GREEN,1)
+	Fx.show_skill(unit,"Colossus Strike", offensive_buff) 
 
-func Frost_Aura(unit: Node):#
+func Frost_Aura(unit: Node):
 	var center_node = unit.get_node_or_null("CollisionShape2D") #hledame stred jednotky
 	if center_node == null:
 		center_node = unit
@@ -138,20 +157,20 @@ func Frost_Aura(unit: Node):#
 		aura_instance.name = "FrostAura" #pojistka aby nemohla mít auru dvakrát
 		center_node.add_child(aura_instance)
 
-func Behemont_Size(unit: Node):#
+func Behemont_Size(unit: Node):
 	unit.scale *= 1.4
 	unit.HP0 *= 1.3
 	unit.HP *= 1.3
 	unit.SPEED *= 0.7
-	Fx._spawn_text(unit,"Behemont Size",Color.DARK_SLATE_BLUE,1)
+	Fx.show_skill(unit,"Behemont Size",deffensive_buff)
 
-func Iron_Will(unit: Node):#
+func Iron_Will(unit: Node):
 	#po killu
 	if randf() < 0.5:
 		BuffManager.apply_regen_I(unit,unit.HP0)
-		Fx.show_skill(unit,"Iron Will")
+		Fx.show_skill(unit,"Iron Will",heal_regen_lifesteal)
 
-func Vanguard(unit: Node):#
+func Vanguard(unit: Node):
 	var center_node = unit.get_node_or_null("CollisionShape2D") #hledame stred jednotky
 	if center_node == null:
 		center_node = unit
@@ -167,7 +186,7 @@ func Vanguard(unit: Node):#
 		center_node.add_child(vanguard_range_instance)
 		# Hned po přidání do scény zkontrolujeme buff (co když je jednotka sama už při spawnu)
 
-func Healing_Ground(unit: Node):# 
+func Healing_Ground(unit: Node):
 	var center_node = unit.get_node_or_null("CollisionShape2D") #hledame stred jednotky
 	if center_node == null:
 		center_node = unit
@@ -179,9 +198,9 @@ func Healing_Ground(unit: Node):#
 			if in_range_unit != unit:
 				BuffManager.heal(in_range_unit,unit.HP0*0.05)
 				print("Healnul jsem: ",in_range_unit," za ",unit.HP0*0.05)
-				Fx.show_heal(in_range_unit,unit.HP0*0.05)
+				Fx.show_skill(in_range_unit,unit.HP0*0.05,heal_regen_lifesteal)
 
-func Breakguard_Aura(unit: Node):#
+func Breakguard_Aura(unit: Node):
 	var center_node = unit.get_node_or_null("CollisionShape2D") #hledame stred jednotky
 	if center_node == null:
 		center_node = unit
@@ -193,11 +212,11 @@ func Breakguard_Aura(unit: Node):#
 		aura_instance.name = "BreakguardAura" #pojistka aby nemohla mít auru dvakrát
 		center_node.add_child(aura_instance)
 
-func Tenacity(unit: Node):#
+func Tenacity(unit: Node):
 	unit.debuff_duration_mult *= 0.5
-	Fx._spawn_text(unit,"Tenacity",Color.DARK_GRAY,1.0)
+	Fx.show_skill(unit,"Tenacity",deffensive_buff)
 
-func Booooooom(unit: Node):#
+func Booooooom(unit: Node):
 	var center_node = unit.get_node_or_null("CollisionShape2D") #hledame stred jednotky
 	if center_node == null:
 		center_node = unit
@@ -210,33 +229,31 @@ func Booooooom(unit: Node):#
 			#print("Explozí jsem způsobil jednotce: ",in_range_unit," za ",unit.HP0*0.15)
 			Fx.show_damage(in_range_unit,unit.HP0*0.15,true)
 
-func Spiked_Armor(unit: Node):#
+func Spiked_Armor(unit: Node):
 	unit.on_hit_reactions_modifiers.append(Modifiers.thorns_I_math)
 	Fx.show_armor(unit,"Spiked Armor")
 
-func Recovery(unit: Node):#
+func Recovery(unit: Node):
 	if unit.HP < unit.HP0/2:
 		#remove unit from recovery group
 		if unit.get_meta("recovery_prock", false):
 			print("Už se Recovery jednou procnulo")
 		else:
-			print("Healuju")
 			unit.set_meta("recovery_prock",true)
 			BuffManager.apply_regen_II(unit,unit.HP0)
-			Fx._spawn_text(unit,"Recovery",Color.GREEN_YELLOW,1.0)
+			Fx.show_skill(unit,"Recovery",heal_regen_lifesteal)
 
-func Push_Push_Push(unit: Node):#
+func Push_Push_Push(unit: Node):
 	BuffManager.apply_speed_II(unit)
 	unit.CD /= 1.5
-	print("unit CD je zrychleno na: ",unit.CD)
-	Fx.show_status(unit,"Push Push Push")
+	Fx.show_skill(unit,"Push Push Push",offensive_buff)
 	await get_tree().create_timer(8.0).timeout
 	if is_instance_valid(unit) and not unit.dead:
 		unit.CD *= 1.5
-		print("unit CD je zpět na: ",unit.CD)
 		BuffManager.apply_stun(unit,1.0,1.0)
+		Fx.show_skill(unit,"Push Push Push",heavy_cc)
 
-func Arrowproof(unit: Node):#
+func Arrowproof(unit: Node):
 	var center_node = unit.get_node_or_null("CollisionShape2D") #hledame stred jednotky
 	if center_node == null:
 		center_node = unit
@@ -246,15 +263,15 @@ func Arrowproof(unit: Node):#
 		center_node.add_child(arrowproof_range_instance)
 		unit.damage_taken_modifiers.append(Modifiers.arrow_proof_math)
 
-func Heavy_Plating(unit: Node):#
+func Heavy_Plating(unit: Node):
 	grant_armor_to_unit(unit,5)
 	unit.SPEED *= 0.9
 
-func Immovable_Object(unit: Node):#
+func Immovable_Object(unit: Node):
 	unit.weight_class = "immovable"
-	Fx.show_status(unit,"Immovable Object")
+	Fx.show_skill(unit,"Immovable Object",deffensive_buff)
 
-func Against_All_Ods(unit: Node):#
+func Against_All_Ods(unit: Node):
 	var center_node = unit.get_node_or_null("CollisionShape2D") #hledame stred jednotky
 	if center_node == null:
 		center_node = unit
@@ -263,8 +280,16 @@ func Against_All_Ods(unit: Node):#
 		arrowproof_range_instance.owner_unit = unit
 		center_node.add_child(arrowproof_range_instance)
 
-func Crippling_Strike(unit: Node):#
+func Crippling_Strike(unit: Node):
 	unit.attack_effects.append(StatusEffect.new("weak",2.0,0.9,0.1,"Crippled!"))
+	Fx.show_skill(unit,"Crippling Strike",offensive_buff)
 
-func Light_Armor(unit: Node):#
+func Light_Armor(unit: Node):
 	grant_armor_to_unit(unit,2)
+
+#---MAGE CLASS---
+
+func Archmage(unit: Node):
+	unit.SPEED *= 0.95
+	unit.DMG = unit.DMG * 1.10
+	Fx.show_skill(unit,"Archmage",mage_class_color)

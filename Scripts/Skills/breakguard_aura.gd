@@ -13,8 +13,8 @@ func _on_body_entered(body: Node2D):
 		# Aplikujeme zpomalení
 		if Modifiers.vulnerability_III_math not in body.damage_taken_modifiers:
 			body.damage_taken_modifiers.append(Modifiers.vulnerability_III_math)
-			Fx._spawn_text(body,"--Armor--",Color.DARK_RED,1)
-
+			#Fx._spawn_text(body,"--Armor--",Color.DARK_RED,1)
+			Fx.show_skill(body,"Vulnerability III",SkillTreeGl.armor_debuff_modifiers)
 func _on_body_exited(body: Node2D):
 	# Když odejde, vrátíme mu rychlost zpět!
 	if body.is_in_group("Enemy"):

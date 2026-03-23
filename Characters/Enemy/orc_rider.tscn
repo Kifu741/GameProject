@@ -350,6 +350,7 @@ animations = [{
 
 [node name="Orc_Rider" type="CharacterBody2D" groups=["Enemy", "Orcs"]]
 material = ExtResource("1_kbbov")
+position = Vector2(-19, -8)
 script = ExtResource("2_0cipx")
 stats = ExtResource("3_l62c5")
 block_chance = 30
@@ -358,8 +359,8 @@ block_chance = 30
 position = Vector2(6, -4)
 sprite_frames = SubResource("SpriteFrames_36fuc")
 autoplay = "default"
-frame = 2
-frame_progress = 0.79112
+frame = 4
+frame_progress = 0.625956
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(7.5, -8)
@@ -367,7 +368,7 @@ shape = SubResource("RectangleShape2D_egega")
 
 [node name="dmg_area" type="Area2D" parent="."]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="dmg_area"]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="dmg_area"]
 position = Vector2(23, -5.5)
 shape = SubResource("RectangleShape2D_jvky5")
 

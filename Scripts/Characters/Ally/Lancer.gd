@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var LVL = Global.get_level("Lancer") #Archer
+@onready var LVL = Global.get_level(stats.name) # Upraveno z natvrdlého "Lancer" na stats.name
 @export var stats: UnitStats : set = set_stats
 @onready var collision_shape_2d: CollisionShape2D = $dmg_areax/CollisionShape2D2
 @onready var collision_shape_dmg_area: CollisionShape2D = $dmg_areax/CollisionShape2D2
@@ -13,12 +13,14 @@ extends Node2D
 @onready var idle_animation: AnimatedSprite2D = $IdleAnimation
 @onready var special_animation: AnimatedSprite2D = $SpecialAnimation
 #@onready var on_evolve_animation: AnimatedSprite2D = $OnEvolveAnimation
+
 @onready var HP0 = stats.HP * (1 + (Global.postavy[stats.name] - 1) * 0.1)
 @onready var HP = HP0
 @onready var DMG = stats.Dmg * (1 + (Global.postavy[stats.name] - 1) * 0.1)
 @onready var SPEED = stats.speed
-@onready var AttackSpeed = stats.CD
+@onready var CD = stats.CD # SJEDNOCENO: AttackSpeed přejmenováno na CD
 @onready var Buff_chance = stats.BuffChance
+
 @onready var debuff_duration : int = 0
 @onready var SlowEffect : float = 1
 @onready var WeakEffect : float = 1
@@ -27,49 +29,73 @@ extends Node2D
 @onready var Slowed = false
 @onready var animation_speed : float = 1
 @onready var buffcontainer = $BuffSlot
-@onready var enemy_buff_chance : float = 1
 @onready var health_bar: Control = $HP_Bar
 @onready var current_animation : AnimatedSprite2D = $WalkAnimation
 @onready var is_attacking: bool = false
 @onready var idle = true
 @onready var dead = false
 @onready var rarity: String = "table1" 
-@onready var stop_charge = false
+
 @onready var actual_animation_frame: int = 0
 @onready var unStuned = false
+
+# --- NOVÉ STATY Z KNIGHTA / SKILLTREE ---
+@onready var max_targets: int = stats.max_targets
+@onready var crit_chance: float = stats.crit_chance
+@onready var crit_multiplier: float = stats.crit_multiplier
+@onready var dodge_chance: float = stats.dodge_chance
+@onready var range = stats.range
+@onready var life_steal = stats.life_steal
+@onready var on_evolve_dmg_mult = stats.on_evolve_dmg_mult
+@onready var special_dmg_mult = stats.special_dmg_mult
+@onready var knockback_power = stats.knockback_power
+@onready var weight_class = stats.weight_class
+@onready var debuff_duration_mult = stats.debuff_duration_mult
+@onready var buff_duration_mult = stats.buff_duration_mult
+
+# --- SPECIFIKA LANCERA ---
+@onready var stop_charge = false
 @onready var on_evolve_dmg: float = 1
 @onready var special_dmg: float = 1.3
 
-func set_stats(value: UnitStats) -> void: #nastavi staty
+# --- SYSTÉMOVÁ POLE PRO COMBAT MANAGER A SKILLTREE ---
+var attack_effects: Array[StatusEffect] = [] 
+var on_attack_effects: Array[Callable] = []    
+var damage_taken_modifiers: Array[Callable] = []
+var on_hit_reactions_modifiers: Array[Callable] = []
+
+func set_stats(value: UnitStats) -> void: 
 	stats = value 
 	if value == null:
 		return
 	if not is_node_ready():
 		await ready
-@warning_ignore("unused_signal")
 
+@warning_ignore("unused_signal")
 func _ready() -> void:
-	change_to_special_animation()
+	change_to_special_animation() # Lancer začíná ve svém výpadu
 	special_animation.play()
 	var unique_material := material.duplicate()
 	$".".material = unique_material
 	apply_item_bonuses()
+	range_set_up(range) # PŘIDÁNO
 	health_bar.max_hp = HP0
 	health_bar.current_hp = HP0
-	Global.connect("damage_to_ally", Callable(self, "_on_damage_dealt"))
+	SkillTreeGl.skill_tree_prock_on_spawn(self) # PŘIDÁNO
 
 func _process(delta: float) -> void:
 	current_animation.material = material
 	walk_animation.speed_scale = animation_speed
 	attack_animation.speed_scale = animation_speed
 	idle_animation.speed_scale = animation_speed
+	
 	if Global.gamemode == 0:
 		if name_list.size() != 0:
 			if idle and not is_attacking and not dead:
 				change_to_idle_animation()
 				idle_animation.play()
 		elif Stuned == false and idle == true and not dead:
-			position.x += delta * SPEED #pohyb
+			position.x += delta * SPEED
 
 	if name_list.size() == 0 and idle == true and not dead and stop_charge == true:
 		change_to_walk_animation()
@@ -85,87 +111,117 @@ func _process(delta: float) -> void:
 	
 	if name_list.size() > 0 and rdy_to_attack and not Stuned and not is_attacking and not dead:
 		rdy_to_attack = false
+		
+		# SPECIFIKUM LANCERA: První výpad
 		if stop_charge == false:
 			stop_charge = true
-			Global.emit_signal("damage_to_enemy", DMG * special_dmg, target, self)
-			$AttackCD.start(stats.CD/2)
+			
+			# Nový systém pro úvodní výpad
+			var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG * special_dmg, attack_effects)
+			process_attack_results(result)
+			
+			$AttackCD.start(CD / 2.0)
 			change_to_walk_animation()
 		else:
 			await attack_sequence()
 
+# --- STANDARTNÍ ÚTOK (Nový systém) ---
+func attack_sequence(): 
+	idle = false
+	is_attacking = true
+	change_to_attack_animation()
+	attack_animation.play("utok1")
+	await attack_animation.animation_finished
+	attack_animation.play("utok2")
+	
+	if dead == false:
+		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG, attack_effects)
+		process_attack_results(result)
+		
+	await attack_animation.animation_finished
+	$AttackCD.start(CD)
+	idle = true
+	is_attacking = false
 
-func attack_sequence(): #prikaz utok
-		idle = false
-		is_attacking = true
-		change_to_attack_animation()
-		attack_animation.play("utok1")
-		await attack_animation.animation_finished
-		attack_animation.play("utok2")
-		if dead == false:
-			Global.emit_signal("damage_to_enemy", DMG, target, self)
-		await attack_animation.animation_finished
-		$AttackCD.start(AttackSpeed)
-		idle = true
-		is_attacking = false
-			
+func process_attack_results(result: Dictionary):
+	if result.hit_count == 0:
+		return
+	if result.killed_targets.size() > 0:
+		SkillTreeGl.skill_tree_prock_on_kill(self)
+
+	for effect in on_attack_effects:
+		effect.call(result, self)
+
+# --- NOVÝ PŘÍJEM POŠKOZENÍ ---
+func take_hit(damage: float, attacker: Node) -> float:
+	if dead: return 0.0
+	
+	# 1. DODGE LOGIKA
+	if stats.dodge_chance > 0 and randf() < stats.dodge_chance:
+		Fx._spawn_text(self, "💨 DODGE!", Color.ROSY_BROWN, 1.0)
+		return 0.0
+
+	# 2. VÝPOČET POŠKOZENÍ A APLIKACE MODIFIKÁTORŮ
+	var actual_damage = damage
+	for modifier in damage_taken_modifiers:
+		actual_damage = modifier.call(actual_damage, attacker, self)
+		
+	if actual_damage < 0: actual_damage = 0 
+	
+	# 3. APLIKACE DO HP
+	play_hit_flash()
+	SkillTreeGl.skill_tree_prock_on_take_hit(self)
+	HP -= actual_damage
+	
+	# 4. REAKCE NA ZÁSAH
+	for reaction in on_hit_reactions_modifiers:
+		reaction.call(actual_damage, attacker, self)
+
+	# 5. SMRT NEBO UPDATE UI
+	if HP <= 0:
+		dead = true
+		change_to_death_animation()
+		SkillTreeGl.skill_tree_prock_on_death(self)
+		$HP_Bar.visible = false
+	else:
+		health_bar.set_hp(HP, HP0)
+	
+	return actual_damage
+
+# --- PŘIDÁNA CHYBĚJÍCÍ FUNKCE PRO NASTAVENÍ DOSAHU ---
+func range_set_up(new_range: float):
+	var checked_range = additional_for_range(new_range)
+	var col_shape_node = $dmg_areax/CollisionShape2D2
+	var shape = col_shape_node.shape
+	
+	if shape is RectangleShape2D:
+		if col_shape_node.shape.resource_local_to_scene == false:
+			col_shape_node.shape = shape.duplicate()
+			shape = col_shape_node.shape 
+			col_shape_node.shape.resource_local_to_scene = true
+		shape.size.x = abs(checked_range)
+		col_shape_node.position.x = checked_range / 2
+	else:
+		print("RANGE NENÍ RECTANGLESHAPE2D, z: ", stats.name)
+	
+func additional_for_range(new_range: float) -> float:
+	if self.is_in_group("Ally"):
+		return abs(new_range) * (-1)
+	if self.is_in_group("Enemy"):
+		return abs(new_range)
+	return new_range * 99
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Enemy"):
 		name_list.append(body)
 		target.append(body)
 
-func _on_damage_dealt(damage: int, target_name: Array, attacker: CharacterBody2D) -> void: #dostane hit
-	if self in target_name and dead == false:
-		play_hit_flash()
-		HP -= damage
-		if HP <= 0:
-			HP = 0
-			dead = true
-			$HP_Bar.visible = false
-			change_to_death_animation()
-			
-			
-		else:
-			health_bar.set_hp(HP,HP0)
-		
-		if attacker.is_in_group("1s"):
-			debuff_duration = 1
-		if attacker.is_in_group("2s"):
-			debuff_duration = 2
-		if attacker.is_in_group("4s"):
-			debuff_duration = 4
-		if attacker.is_in_group("8s"):
-			debuff_duration = 8
-		if attacker.is_in_group("BuffTier I"):
-			SlowEffect = BuffManager.slow_effect["I"]
-			WeakEffect = BuffManager.weak_effect["I"]
-			BurnEffect = BuffManager.burn_effect["I"]
-		if attacker.is_in_group("BuffTier II"):
-			SlowEffect = BuffManager.slow_effect["II"]
-			WeakEffect = BuffManager.weak_effect["II"]
-			BurnEffect = BuffManager.burn_effect["II"]
-		if attacker.is_in_group("BuffTier III"):
-			SlowEffect = BuffManager.slow_effect["III"]
-			WeakEffect = BuffManager.weak_effect["III"]
-			BurnEffect = BuffManager.burn_effect["III"]
-		#EFEKTY
-		enemy_buff_chance = attacker.Buff_chance
-		print(attacker.stats.BuffChance)
-		if attacker.is_in_group("slow"):
-			BuffManager.apply_slow(self,stats.speed,SlowEffect,debuff_duration,enemy_buff_chance)
-		if attacker.is_in_group("weak"):
-			BuffManager.apply_weak(self,stats.Dmg,WeakEffect,debuff_duration,enemy_buff_chance)
-		if attacker.is_in_group("burn"):
-			BuffManager.apply_burn(self,stats.HP,BurnEffect,debuff_duration,enemy_buff_chance)
-		if is_instance_valid(attacker) and attacker.is_in_group("stun"):
-			BuffManager.apply_stun(self,debuff_duration,enemy_buff_chance)
-
-func _on_timer_timeout() -> void: #attack je znovu rdy
-	rdy_to_attack = true
-	
 func _on_dmg_areax_body_exited(body: Node2D) -> void:
 	name_list.erase(body)
 	target.erase(body)
+
+func _on_timer_timeout() -> void: 
+	rdy_to_attack = true
 
 func _on_attack_cd_timeout() -> void:
 	rdy_to_attack = true
@@ -227,7 +283,7 @@ func change_to_death_animation():
 func play_hit_flash():
 	var mat := current_animation.material as ShaderMaterial
 	var tween := get_tree().create_tween()
-	tween.tween_property(mat, "shader_parameter/flash_amount", 0.45, 0.05) #TADY DRUHE CISLO JE DULEZITE
+	tween.tween_property(mat, "shader_parameter/flash_amount", 0.45, 0.05) 
 	tween.chain()
 	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1).set_delay(0.05)
 	
@@ -236,7 +292,7 @@ func apply_item_bonuses():
 	HP0 = (bonuses.get("HP", 0) + 100)/100.0 * HP0
 	DMG = (bonuses.get("DMG", 0) + 100)/100.0 * DMG
 	SPEED = (bonuses.get("SPD", 0) + 100)/100.0 * SPEED
-	AttackSpeed = (100 - bonuses.get("CD", 0))/100.0 * AttackSpeed
+	CD = (100 - bonuses.get("CD", 0))/100.0 * CD
 	Buff_chance = (bonuses.get("BCH", 0) + 100)/100.0 * Buff_chance
 	print("z ", stats.name," dole bonusy aktivovany", bonuses)
-	print(HP0," HP ",DMG," DMG ",SPEED," SPEED ",AttackSpeed," CD ",Buff_chance," buffchance")
+	print(HP0," HP ",DMG," DMG ",SPEED," SPEED ",CD," CD ",Buff_chance," buffchance")

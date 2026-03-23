@@ -14,7 +14,7 @@ func start(text_value: String, color: Color, size_scale: float = 1.0):
 	var distance_up = -30 
 	
 	# Náhodný rozptyl do stran
-	var random_x = randf_range(-20, 20)
+	var random_x = randf_range(-8,8)
 	var target_pos = position + Vector2(random_x, distance_up)
 
 	# --- ANIMACE ---

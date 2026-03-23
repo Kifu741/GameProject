@@ -259,6 +259,7 @@ animations = [{
 
 [node name="Skeleton" type="CharacterBody2D" groups=["Enemy", "Skeletons"]]
 material = ExtResource("1_a36be")
+position = Vector2(-17, 0)
 script = ExtResource("2_v2jql")
 stats = ExtResource("3_u7j6t")
 
@@ -277,7 +278,7 @@ shape = SubResource("RectangleShape2D_egega")
 [node name="dmg_area" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="dmg_area"]
-position = Vector2(17.5, -8)
+position = Vector2(18.5, -8)
 shape = SubResource("RectangleShape2D_m2wa1")
 
 [node name="AttackCD" type="Timer" parent="."]

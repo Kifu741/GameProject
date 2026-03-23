@@ -12,6 +12,7 @@ extends CharacterBody2D
 @onready var respawn: Timer = $Respawn
 @onready var DMG = stats.Dmg
 @onready var Buff_chance = stats.BuffChance
+@onready var dead = false
 
 func set_stats(value: UnitStats) -> void: #importuje staty
 	

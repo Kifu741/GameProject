@@ -113,7 +113,8 @@ func apply_weak(target, dmg: float, multiplier: float, duration: float,buffChanc
 				timer.start()
 		
 		if fx_text != "":
-			Fx._spawn_text(target, fx_text,Color.WEB_PURPLE,1.0)
+			Fx._spawn_text(target, fx_text,SkillTreeGl.debuff_light_cc,1.0)
+
 func apply_burn(target, base_hp: float, multiplier: float, duration: float,buffChance: float) -> void:
 	if randf() < buffChance:
 		var actual_duration = duration
@@ -156,7 +157,7 @@ func apply_burn(target, base_hp: float, multiplier: float, duration: float,buffC
 				target.health_bar.set_hp(target.HP, target.HP0)
 				await get_tree().create_timer(0.5).timeout
 
-func apply_stun(target, duration: float,buffChance: float) -> void:
+func apply_stun(target, duration: float,buffChance: float, fx_text: String = "") -> void:
 	if randf() < buffChance:
 		var actual_duration = duration
 		if target.debuff_duration_mult:

@@ -222,6 +222,7 @@ animations = [{
 
 [node name="Orc" type="CharacterBody2D" groups=["Enemy", "Orcs"]]
 material = ExtResource("1_lihp4")
+position = Vector2(-12, -2)
 script = ExtResource("1_46ban")
 stats = ExtResource("2_lwqre")
 
@@ -236,7 +237,7 @@ shape = SubResource("RectangleShape2D_egega")
 
 [node name="dmg_area" type="Area2D" parent="."]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="dmg_area"]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="dmg_area"]
 position = Vector2(19, -7.5)
 shape = SubResource("RectangleShape2D_m2wa1")
 

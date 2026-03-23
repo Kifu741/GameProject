@@ -40,13 +40,26 @@ extends Node2D
 @onready var real_block_chance = 0
 @onready var can_block = true
 var remaining_time: float = 0
+var attack_count: int = 0
+@onready var max_targets: int = stats.max_targets
+@onready var crit_chance: float = stats.crit_chance
+@onready var crit_multiplier: float = stats.crit_multiplier
+@onready var dodge_chance: float = stats.dodge_chance
+@onready var range = stats.range
+@onready var life_steal = stats.life_steal
+@onready var on_evolve_dmg_mult = stats.on_evolve_dmg_mult
+@onready var special_dmg_mult = stats.special_dmg_mult
+@onready var knockback_power = stats.knockback_power
+@onready var weight_class = stats.weight_class
+@onready var debuff_duration_mult = stats.debuff_duration_mult
+@onready var buff_duration_mult = stats.buff_duration_mult
+var attack_effects: Array[StatusEffect] = [] 
+# 2. ÚTOK (NOVÉ) - "Když já trefím někoho"
+var on_attack_effects: Array[Callable] = []    #Chain Reaction...
 # Seznam funkcí, které mění damage PŘED odečtením životů (např. Stone Skin, Armor Buff)
 var damage_taken_modifiers: Array[Callable] = []
 # Seznam funkcí, které reagují PO zásahu (např. Thorns, Rage gain)
 var on_hit_reactions_modifiers: Array[Callable] = []
-@onready var weight_class = stats.weight_class
-@onready var debuff_duration_mult = stats.debuff_duration_mult
-@onready var buff_duration_mult = stats.buff_duration_mult
 func set_stats(value: UnitStats) -> void: #nastavi staty
 	stats = value 
 	if value == null:
@@ -57,14 +70,13 @@ func set_stats(value: UnitStats) -> void: #nastavi staty
 
 func _ready() -> void:
 	apply_item_bonuses()
-	#BuffManager.apply_regen_I(self,HP0)
-	#SkillTreeGl.skill_tree_prock_on_spawn(self)
+	range_set_up(range)
+	SkillTreeGl.skill_tree_prock_on_spawn(self)
 	real_block_chance = block_chance / 100.0
 	var unique_material := material.duplicate()
 	$".".material = unique_material
 	health_bar.max_hp = HP0
 	health_bar.current_hp = HP0
-	Global.connect("damage_to_enemy", Callable(self, "_on_damage_dealt"))
 
 func _process(delta: float) -> void:
 	current_animation.material = material
@@ -103,12 +115,56 @@ func attack_sequence(): #prikaz utok
 	await attack_animation.animation_finished
 	attack_animation.play("utok2")
 	if dead == false:
-		Global.emit_signal("damage_to_ally", DMG, target, self)
+		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG, attack_effects) #zaútočí + získá z toho útoku info (kolik dmg, kolik unit dostalo hit, jestli nekdo umrel...)
+		process_attack_results(result) #do SK i, to nad tim pr
 	await attack_animation.animation_finished
 	$AttackCD.start(CD)
 	idle = true
 	is_attacking = false
 	can_block = true
+	attack_count += 1
+
+func range_set_up(new_range: float):
+	# Získáme hodnotu (např. 100 pro enemy, -100 pro ally)
+	var checked_range = additional_for_range(new_range)
+	
+	var col_shape_node = $dmg_area/CollisionShape2D
+	var shape = col_shape_node.shape
+	
+	if shape is RectangleShape2D:
+		if col_shape_node.shape.resource_local_to_scene == false:
+			col_shape_node.shape = shape.duplicate()
+			shape = col_shape_node.shape # Aktualizujeme proměnnou na nový unikátní shape
+			col_shape_node.shape.resource_local_to_scene = true
+		shape.size.x = abs(checked_range)
+		col_shape_node.position.x = checked_range / 2
+		
+		print("Range nastaven. Size: ", shape.size.x, " Pos: ", col_shape_node.position.x)
+		
+	else:
+		print("RANGE NENÍ RECTANGLESHAPE2D, z: ", stats.name)
+
+func additional_for_range(new_range: float) -> float:
+	if self.is_in_group("Ally"):
+		return abs(new_range) * (-1)
+	if self.is_in_group("Enemy"):
+		return abs(new_range)
+	else:
+		print(stats.name," z jeho kodu: Není ani v Ally ani v Enemy, nefunguje mu range")
+	return new_range * 99
+
+func process_attack_results(result: Dictionary):
+	# result obsahuje: { "total_damage": float, "hit_count": int, "killed_targets": Array }
+	# Pokud jsme nikoho netrefili, efekty nespouštíme (nebo podle potřeby)
+	if result.hit_count == 0:
+		return
+	if result.killed_targets.size() > 0:
+		SkillTreeGl.skill_tree_prock_on_kill(self)
+
+	# Projdeme všechny aktivní útočné skilly (Lifesteal, atd.)
+	for effect in on_attack_effects:
+		# Předáme jim výsledek a sebe (jako útočníka)
+		effect.call(result, self)
 
 func _on_dmg_area_body_exited(body: Node2D) -> void:
 	name_list.erase(body)
@@ -118,62 +174,6 @@ func _on_dmg_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Ally"):
 		name_list.append(body)
 		target.append(body)
-
-func _on_damage_dealt(damage: int, target_name: Array, attacker: CharacterBody2D) -> void: #dostane hit
-	if self in target_name and dead == false:
-		if block_attack() == true:
-			idle = false
-			change_to_special_animation()
-			special_animation.play()
-			print("zablokovano", damage)
-			await special_animation.animation_finished
-			change_to_walk_animation()
-			resume_timer()
-			can_block = true
-			idle = true
-		else:
-			play_hit_flash()
-			HP -= skeleton_check(damage,attacker)
-			if HP <= 0:
-				HP = 0
-				dead = true
-				$HP_Bar.visible = false
-				change_to_death_animation()
-				
-			else:
-				health_bar.set_hp(HP,HP0)
-			
-		if attacker.is_in_group("1s"):
-			debuff_duration = 1
-		if attacker.is_in_group("2s"):
-			debuff_duration = 2
-		if attacker.is_in_group("4s"):
-			debuff_duration = 4
-		if attacker.is_in_group("8s"):
-			debuff_duration = 8
-		if attacker.is_in_group("BuffTier I"):
-			SlowEffect = BuffManager.slow_effect["I"]
-			WeakEffect = BuffManager.weak_effect["I"]
-			BurnEffect = BuffManager.burn_effect["I"]
-		if attacker.is_in_group("BuffTier II"):
-			SlowEffect = BuffManager.slow_effect["II"]
-			WeakEffect = BuffManager.weak_effect["II"]
-			BurnEffect = BuffManager.burn_effect["II"]
-		if attacker.is_in_group("BuffTier III"):
-			SlowEffect = BuffManager.slow_effect["III"]
-			WeakEffect = BuffManager.weak_effect["III"]
-			BurnEffect = BuffManager.burn_effect["III"]
-		#EFEKTY
-		enemy_buff_chance = attacker.Buff_chance
-		print(attacker.stats.BuffChance)
-		if attacker.is_in_group("slow"):
-			BuffManager.apply_slow(self,stats.speed,SlowEffect,debuff_duration,enemy_buff_chance)
-		if attacker.is_in_group("weak"):
-			BuffManager.apply_weak(self,stats.Dmg,WeakEffect,debuff_duration,enemy_buff_chance)
-		if attacker.is_in_group("burn"):
-			BuffManager.apply_burn(self,stats.HP,BurnEffect,debuff_duration,enemy_buff_chance)
-		if is_instance_valid(attacker) and attacker.is_in_group("stun"):
-			BuffManager.apply_stun(self,debuff_duration,enemy_buff_chance)
 
 func take_hit(damage: float, attacker: Node) -> float:
 	if dead: return 0.0
@@ -198,6 +198,7 @@ func take_hit(damage: float, attacker: Node) -> float:
 	# 3. APLIKACE DO HP (ZDE DOSTAL HIT)
 	play_hit_flash()
 	HP -= actual_damage
+	SkillTreeGl.skill_tree_prock_on_take_hit(self)
 	
 	# 4. REAKCE NA ZÁSAH (HOOK 2)
 	# Tady projedeme reakce (např. "Vrať dmg útočníkovi")
@@ -208,6 +209,7 @@ func take_hit(damage: float, attacker: Node) -> float:
 	if HP <= 0:
 		dead = true
 		change_to_death_animation()
+		SkillTreeGl.skill_tree_prock_on_death(self)
 		$HP_Bar.visible = false
 	else:
 		health_bar.set_hp(HP, HP0)
@@ -277,18 +279,23 @@ func change_to_death_animation():
 func play_hit_flash():
 	var mat := current_animation.material as ShaderMaterial
 	var tween := get_tree().create_tween()
+	# První animace - rychlý záblesk.
+	# Není zde žádné zpoždění.
 	tween.tween_property(mat, "shader_parameter/flash_amount", 0.45, 0.05)
+	# Nyní použijeme `chain()` pro oddělení animací.
 	tween.chain()
-	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1)
+	# Druhá animace, která vrátí flash_amount na 0.
+	# Aplikujeme zpoždění pomocí metody `set_delay` PŘÍMO na této animaci.
+	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1).set_delay(0.05)
 
 func apply_item_bonuses():
 	var bonuses = ItemManager.get_item_bonus_for(stats.name)
-	HP0 = (bonuses.get("hp", 0) + 100)/100.0 * HP0
-	DMG = (bonuses.get("attack", 0) + 100)/100.0 * DMG
-	SPEED = (bonuses.get("speed", 0) + 100)/100.0 * SPEED
+	HP0 = (bonuses.get("HP", 0) + 100)/100.0 * HP0
+	DMG = (bonuses.get("DMG", 0) + 100)/100.0 * DMG
+	SPEED = (bonuses.get("SPD", 0) + 100)/100.0 * SPEED
 	CD = (100 - bonuses.get("CD", 0))/100.0 * CD
-	Buff_chance = (bonuses.get("BuffChance", 0) + 100)/100.0 * Buff_chance
-	print("z archer dole bonusy aktivovany", bonuses)
+	Buff_chance = (bonuses.get("BCH", 0) + 100)/100.0 * Buff_chance
+	print("z ", stats.name," dole bonusy aktivovany", bonuses)
 	print(HP0," HP ",DMG," DMG ",SPEED," SPEED ",CD," CD ",Buff_chance," buffchance")
 
 func block_attack():
@@ -317,10 +324,3 @@ func pause_timer():
 func resume_timer():
 	if remaining_time > 0:
 		$AttackCD.start(remaining_time)
-
-func skeleton_check(damage: int, attacker: CharacterBody2D):
-	if attacker.is_in_group("Divine"):
-		damage = damage * 1.2
-		return damage
-	else:
-		return damage

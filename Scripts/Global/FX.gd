@@ -69,12 +69,12 @@ func _process_queue(target_id: int):
 # --- KONKRÉTNÍ PŘÍKAZY PRO HRU (Zůstaly stejné) ---
 
 func show_damage(target: Node2D, amount: float, is_crit: bool = false):
-	var color = Color.WHITE
+	var color = SkillTreeGl.dmg_color
 	var size = 1.0
 	var text = str(int(amount)) 
 	
 	if is_crit:
-		color = Color(1, 0.2, 0.2) 
+		color = SkillTreeGl.crit_execute
 		size = 1.5 
 		text += "!"
 	
@@ -82,13 +82,13 @@ func show_damage(target: Node2D, amount: float, is_crit: bool = false):
 
 func show_heal(target: Node2D, amount: float):
 	var text = "+" + str(int(amount))
-	_spawn_text(target, text, Color.GREEN, 1.0)
+	_spawn_text(target, text, SkillTreeGl.heal_regen_lifesteal, 1.0)
 
-func show_skill(unit: Node2D, skill_name: String):
-	_spawn_text(unit, skill_name, Color.GOLD, 1.0)
+func show_skill(unit: Node2D, skill_name: String, color: Color): #všechny skilly ve skilltree
+	_spawn_text(unit, skill_name, color, 1.0)
 
-func show_status(unit: Node2D, status_name: String):
-	_spawn_text(unit, status_name, Color.CYAN, 1.0)
+#func show_status(unit: Node2D, status_name: String):
+	#_spawn_text(unit, status_name, Color.CYAN, 1.0)
 
 func show_armor(unit: Node2D, status_name: String):
-	_spawn_text(unit, status_name, Color.LIGHT_STEEL_BLUE, 1.0)
+	_spawn_text(unit, status_name, SkillTreeGl.armor_reduction_modifiers, 1.0)

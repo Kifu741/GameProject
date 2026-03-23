@@ -508,7 +508,7 @@ shape = SubResource("RectangleShape2D_8xwr7")
 [node name="dmg_areax" type="Area2D" parent="."]
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="dmg_areax"]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="dmg_areax"]
 position = Vector2(-8, -9.5)
 shape = SubResource("RectangleShape2D_wl1ci")
 

@@ -104,7 +104,7 @@ func reset_progress():
 		"IceWizard": 1,
 		"Swordsman": 1,
 	}
-	Global.add_character_to_owned("Soldier") 
+	Global.add_character_to_owned("Soldier")  
 	save_game()  # Okamžitě uloží resetovaný stav
 
 func _ready() -> void:

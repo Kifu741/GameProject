@@ -35,12 +35,12 @@ func _on_check_timer_timeout():
 	# 3. HLAVNÍ PODMÍNKA: Je jich tam 7 nebo víc?
 	if units_in_range.size() >= 7:
 		if spusteno == false:
-			Fx.show_skill(owner_unit,"Agains All Ods ON")
+			Fx.show_skill(owner_unit,"Agains All Ods ON", SkillTreeGl.armor_reduction_modifiers)
 			spusteno = true
 		# Spustíme/Prodloužíme Regen II!
 		BuffManager.apply_regen(owner_unit,owner_unit.HP,0.03,1,1)
 	else:
 		if spusteno == true:
-			Fx._spawn_text(owner_unit,"Against All Ods OFF", Color.DARK_RED,1)
+			Fx._spawn_text(owner_unit,"Against All Ods OFF", SkillTreeGl.armor_debuff_modifiers)
 		spusteno = false
 	

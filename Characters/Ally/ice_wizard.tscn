@@ -307,7 +307,7 @@ shape = SubResource("RectangleShape2D_8xwr7")
 [node name="dmg_areax" type="Area2D" parent="."]
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="dmg_areax"]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="dmg_areax"]
 position = Vector2(-9.5, -9.5)
 shape = SubResource("RectangleShape2D_s5bhi")
 
@@ -354,7 +354,7 @@ offset_right = 19.0
 offset_bottom = -22.0
 columns = 10
 
-[connection signal="body_entered" from="dmg_areax" to="." method="_on_dmg_areax_body_entered"]
 [connection signal="body_entered" from="dmg_areax" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="dmg_areax" to="." method="_on_dmg_areax_body_entered"]
 [connection signal="body_exited" from="dmg_areax" to="." method="_on_dmg_areax_body_exited"]
 [connection signal="timeout" from="AttackCD" to="." method="_on_timer_timeout"]

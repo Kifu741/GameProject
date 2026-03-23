@@ -1,6 +1,23 @@
 extends Node
 # V CombatManager.gd
 
+# Tabulka slabostí a odolností. 
+# Klíč 1 = Frakce obránce (kdo dostává ránu)
+# Klíč 2 = Frakce útočníka (kdo dává ránu) a hodnota násobitele
+
+const FACTION_MATCHUPS: Dictionary = {
+	"Skeletons": {
+		"Divine": 1.2,  # Skeleton dostane o 20 % víc dmg od Divine
+		#"Blunt": 1.5,   # Od palcátů dostane o 50 % víc
+		#"Poison": 0.0   # Je imunní vůči jedu (dmg * 0)
+	},
+	"Orc": {
+		"Elf": 1.2,     # Orkové dostávají víc od Elfů
+		"Beast": 0.8    # Zvířata jim dávají o 20 % menší dmg
+	}
+	# Sem si přidáš všechny své rasy a jejich vztahy!
+}
+
 # Změna: Funkce nyní vrací Dictionary (slovník s výsledky)
 func request_attack(attacker: Node, targets: Array, damage_amount: float, effects: Array = []) -> Dictionary:
 	
@@ -44,12 +61,15 @@ func request_attack(attacker: Node, targets: Array, damage_amount: float, effect
 
 	for target in targets: 
 		if is_instance_valid(target) and target.dead == false:
-			
-			# 2. ZÍSKÁNÍ SKUTEČNÉHO DMG
-			# Voláme take_hit a uložíme si, kolik to reálně ubralo
+			# --- FRAKCE LOGIKA ZAČÁTEK ---
+			var current_target_damage = final_damage
+			var faction_mult = get_faction_multiplier(attacker, target)
+			current_target_damage *= faction_mult
+			# --- FRAKCE LOGIKA KONEC ---
+			# 2. ZÍSKÁNÍ SKUTEČNÉHO DMG Voláme take_hit a uložíme si, kolik to reálně ubralo
 			var dealt_amount = 0.0
 			if target.has_method("take_hit"):
-				dealt_amount = target.take_hit(final_damage, attacker)
+				dealt_amount = target.take_hit(current_target_damage, attacker)
 			
 			# 3. ZAPISOVÁNÍ DO VÝSLEDKU
 			combat_result["total_damage"] += dealt_amount
@@ -83,9 +103,29 @@ func apply_effects(target: Node, effects: Array, attacker: Node):
 				"stun":
 					BuffManager.apply_stun(target, effect.duration, 1.0)
 				"weak":
-					BuffManager.apply_weak(target, target.stats.Dmg, effect.power, effect.duration, 1.0, effect.fx_text if "fx_text" in effect else "")
+					BuffManager.apply_weak(target, target.stats.Dmg, effect.power, effect.duration, 1.0)
 			
 			print("✅ Aplikován efekt: ", effect.type, " na ", effect.duration, "s")
+
+func get_faction_multiplier(attacker: Node, target: Node) -> float:
+	var final_multiplier: float = 1.0
+	
+	# Získáme všechny skupiny (Groups), ve kterých jednotky jsou
+	var target_groups = target.get_groups()
+	var attacker_groups = attacker.get_groups()
+	
+	# Projdeme všechny skupiny cíle (např. je to "Skeleton" a "Armored")
+	for t_group in target_groups:
+		if FACTION_MATCHUPS.has(t_group):
+			# Projdeme všechny skupiny útočníka (např. je to "Divine" a "Hero")
+			for a_group in attacker_groups:
+				if FACTION_MATCHUPS[t_group].has(a_group):
+					# Našli jsme shodu! Vynásobíme výsledek.
+					final_multiplier *= FACTION_MATCHUPS[t_group][a_group]
+					
+					# Volitelné: Print pro kontrolu, že to funguje
+					print("⚔️ Frakční bonus! ", a_group, " útočí na ", t_group, " s násobitelem ", FACTION_MATCHUPS[t_group][a_group])
+	return final_multiplier
 
 func apply_global_knockback(attacker: Node2D, target: Node2D, base_force: float, duration: float = 0.2):
 	# 1. Kontrola, jestli cíl existuje a není to třeba už mrtvola
@@ -97,9 +137,13 @@ func apply_global_knockback(attacker: Node2D, target: Node2D, base_force: float,
 	
 	# 3. Zjištění váhy cíle a výpočet násobitele
 	var multiplier: float = 1.0
-	
-	# Pokud cíl nemá proměnnou weight_class, bere se automaticky "medium" (1.0)
-	var weight = target.weight_class
+	var weight = ""
+	# Pokud cíl nemá proměnnou weight_class, bere se automaticky "immovable"
+	if target.has_meta("weight"):
+		weight = target.weight_class
+	else:
+		weight = "immovable"
+		print("Z Combat Manageru dostal: ",target," immovable status, protoze ho neměl" )
 	
 	match weight:
 		"light":

@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var LVL = Global.get_level(stats.name) #Archer
+@onready var LVL = Global.get_level(stats.name) 
 @export var stats: UnitStats : set = set_stats
 @onready var collision_shape_2d: CollisionShape2D = $dmg_areax/CollisionShape2D2
 @onready var collision_shape_dmg_area: CollisionShape2D = $dmg_areax/CollisionShape2D2
@@ -53,9 +53,9 @@ var attack_count: int = 0
 @onready var weight_class = stats.weight_class
 @onready var debuff_duration_mult = stats.debuff_duration_mult
 @onready var buff_duration_mult = stats.buff_duration_mult
-var attack_effects: Array[StatusEffect] = [] #nové??
+var attack_effects: Array[StatusEffect] = [] 
 # 2. ÚTOK (NOVÉ) - "Když já trefím někoho"
-var on_attack_effects: Array[Callable] = []    # Lifesteal, Chain Reaction...??
+var on_attack_effects: Array[Callable] = []    #Chain Reaction...
 # Seznam funkcí, které mění damage PŘED odečtením životů (např. Stone Skin, Armor Buff)
 var damage_taken_modifiers: Array[Callable] = []
 # Seznam funkcí, které reagují PO zásahu (např. Thorns, Rage gain)
@@ -74,7 +74,7 @@ func _ready() -> void:
 	range_set_up(range)
 	SkillTreeGl.skill_tree_prock_on_spawn(self)
 	
-	#attack_effects.append(StatusEffect.new("slow", 2.0, 0.3, 1.0,"")) #nové
+	#attack_effects.append(StatusEffect.new("slow", 2.0, 0.3, 1.0)) #nové
 	real_block_chance = block_chance / 100.0
 	var unique_material := material.duplicate()
 	$".".material = unique_material
@@ -180,72 +180,57 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		name_list.append(body)
 		target.append(body)
 
-func _on_damage_dealt(damage: int, target_name: Array, attacker: CharacterBody2D) -> void: #dostane hit
-	if self in target_name and dead == false:
-		if block_attack() == true:
-			idle = false
-			change_to_special_animation()
-			special_animation.play()
-			print("zablokovano", damage)
-			await special_animation.animation_finished
-			change_to_walk_animation()
-			resume_timer()
-			can_block = true
-			idle = true
-		else:
-			var actual_damage: int = damage
-	# Tady projedeme všechny funkce ze Skill Tree (např. "Snížit dmg o 20%")
-			for modifier in damage_taken_modifiers:
-# Zavoláme cizí funkci a předáme jí (dmg, utocnika, obet)
-				actual_damage = modifier.call(actual_damage, attacker, self)
-	# Pojistka (Armor mohl snížit dmg pod 0)
-			if actual_damage < 0: actual_damage = 0 
-			play_hit_flash()
-			HP -= damage
-			if HP <= 0:
-				HP = 0
-				dead = true
-				$HP_Bar.visible = false
-				SkillTreeGl.skill_tree_prock_on_death(self)
-				change_to_death_animation()
-			else:
-				health_bar.set_hp(HP,HP0)
-				SkillTreeGl.skill_tree_prock_on_take_hit(self)
-				for reaction in on_hit_reactions_modifiers:
-					reaction.call(damage, attacker, self)
+func take_hit(damage: float, attacker: Node) -> float:
+	if dead: return 0.0
+	
+	# 1. OBRANNÁ LOGIKA (Dodge/Block) - Pokud projde, vracíme 0
+	if stats.dodge_chance > 0 and randf() < stats.dodge_chance:
+		Fx._spawn_text(self, "💨 DODGE!", Color.ROSY_BROWN, 1.0)
+		return 0.0
+	if block_attack() == true:
+		_perform_block_sequence()
+		return 0.0
 
-		
-		if attacker.is_in_group("1s"):
-			debuff_duration = 1
-		if attacker.is_in_group("2s"):
-			debuff_duration = 2
-		if attacker.is_in_group("4s"):
-			debuff_duration = 4
-		if attacker.is_in_group("8s"):
-			debuff_duration = 8
-		if attacker.is_in_group("BuffTier I"):
-			SlowEffect = BuffManager.slow_effect["I"]
-			WeakEffect = BuffManager.weak_effect["I"]
-			BurnEffect = BuffManager.burn_effect["I"]
-		if attacker.is_in_group("BuffTier II"):
-			SlowEffect = BuffManager.slow_effect["II"]
-			WeakEffect = BuffManager.weak_effect["II"]
-			BurnEffect = BuffManager.burn_effect["II"]
-		if attacker.is_in_group("BuffTier III"):
-			SlowEffect = BuffManager.slow_effect["III"]
-			WeakEffect = BuffManager.weak_effect["III"]
-			BurnEffect = BuffManager.burn_effect["III"]
-		#EFEKTY
-		enemy_buff_chance = attacker.Buff_chance
-		print(attacker.stats.BuffChance)
-		if attacker.is_in_group("slow"):
-			BuffManager.apply_slow(self,stats.speed,SlowEffect,debuff_duration,enemy_buff_chance)
-		if attacker.is_in_group("weak"):
-			BuffManager.apply_weak(self,stats.Dmg,WeakEffect,debuff_duration,enemy_buff_chance)
-		if attacker.is_in_group("burn"):
-			BuffManager.apply_burn(self,stats.HP,BurnEffect,debuff_duration,enemy_buff_chance)
-		if is_instance_valid(attacker) and attacker.is_in_group("stun"):
-			BuffManager.apply_stun(self,debuff_duration,enemy_buff_chance)
+	# 2. VÝPOČET POŠKOZENÍ A APLIKACE MODIFIKÁTORŮ (HOOK 1)
+	var actual_damage = damage
+	# Tady projedeme všechny funkce ze Skill Tree (např. "Snížit dmg o 20%")
+	for modifier in damage_taken_modifiers:
+		# Zavoláme cizí funkci a předáme jí (dmg, utocnika, obet)
+		actual_damage = modifier.call(actual_damage, attacker, self)
+	# Pojistka (Armor mohl snížit dmg pod 0)
+	if actual_damage < 0: actual_damage = 0 
+	
+	# 3. APLIKACE DO HP (ZDE DOSTAL HIT)
+	play_hit_flash()
+	SkillTreeGl.skill_tree_prock_on_take_hit(self)
+	HP -= actual_damage
+	
+	# 4. REAKCE NA ZÁSAH (HOOK 2)
+	# Tady projedeme reakce (např. "Vrať dmg útočníkovi")
+	for reaction in on_hit_reactions_modifiers:
+		reaction.call(actual_damage, attacker, self)
+
+	# 5. SMRT NEBO UPDATE UI
+	if HP <= 0:
+		dead = true
+		change_to_death_animation()
+		SkillTreeGl.skill_tree_prock_on_death(self)
+		$HP_Bar.visible = false
+	else:
+		health_bar.set_hp(HP, HP0)
+	
+	return actual_damage
+
+func _perform_block_sequence():
+		idle = false
+		change_to_special_animation()
+		special_animation.play()
+		await special_animation.animation_finished
+		Fx._spawn_text(self,"🛡️ BLOCKED!", Color.GRAY, 1.0)
+		change_to_walk_animation()
+		resume_timer()
+		can_block = true
+		idle = true
 
 func _on_timer_timeout() -> void: #attack je znovu rdy
 	rdy_to_attack = true
@@ -322,7 +307,7 @@ func play_hit_flash():
 	tween.chain()
 	# Druhá animace, která vrátí flash_amount na 0.
 	# Aplikujeme zpoždění pomocí metody `set_delay` PŘÍMO na této animaci.
-	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1)#.set_delay(0.05)
+	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1).set_delay(0.05)
 
 func apply_item_bonuses():
 	var bonuses = ItemManager.get_item_bonus_for(stats.name)
@@ -349,14 +334,17 @@ func pause_timer():
 func resume_timer():
 	if remaining_time > 0:
 		$AttackCD.start(remaining_time)
-		
+
 func on_evolve() -> void: #POWER ATTACK
 	var base_evolve_dmg_mult = 1.5
-	add_to_group("2s")
-	add_to_group("BuffTier II")
-	add_to_group("burn")
-	var basic_Buff_chance = Buff_chance 
-	Buff_chance = 1
+	
+	# --- NOVÝ SYSTÉM EFEKTŮ ---
+	# Vytvoříme dočasný Burn efekt (Typ: burn, Trvání: 2s, Síla: Tier II, Šance: 100%)
+	var evolve_burn = StatusEffect.new("burn", 2.0, BuffManager.burn_effect["II"], 1.0, "Evolve Burn")
+	
+	# Přidáme ho Knightovi do jeho útoků
+	attack_effects.append(evolve_burn)
+	
 	can_block = false
 	idle = false
 	is_attacking = true
@@ -364,15 +352,20 @@ func on_evolve() -> void: #POWER ATTACK
 	on_evolve_animation.play("utok1")
 	await on_evolve_animation.animation_finished
 	on_evolve_animation.play("utok2")
+	
 	if dead == false:
-		Global.emit_signal("damage_to_enemy", DMG*on_evolve_dmg_mult*base_evolve_dmg_mult, target, self) #taky dám kolikrát chci aby byl silnější, teď 3x
+		var final_dmg = DMG * on_evolve_dmg_mult * base_evolve_dmg_mult
+		# Útok teď odešle i s tím novým Evolve Burnem
+		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, final_dmg, attack_effects)
+		process_attack_results(result)
+		
 	await on_evolve_animation.animation_finished
 	$AttackCD.start(CD)
 	idle = true
 	is_attacking = false
 	can_block = true
-	Buff_chance = basic_Buff_chance
-	remove_from_group("2s")
-	remove_from_group("BuffTier II")
-	remove_from_group("burn")
+	
+	# --- ÚKLID ---
+	# Po útoku smažeme dočasný Burn, aby ho nedával i základními útoky
+	attack_effects.erase(evolve_burn)
 	attack_count += 1

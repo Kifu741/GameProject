@@ -54,5 +54,5 @@ func arrow_proof_math(current_damage: float, attacker: Node, victim: Node):
 		var ArrowProof = aa.get_node("ArrowProof")
 		if attacker not in ArrowProof.units_in_range:
 			current_damage *= 0.5
-			Fx._spawn_text(victim,"Arrow Proof", Color.DIM_GRAY,0.7)
+			Fx.show_armor(victim,"Arrow Proof")
 	return current_damage
