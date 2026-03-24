@@ -52,17 +52,17 @@ func assign_item_to_character(item_name: String, character_name: String) -> void
 	# 1. Najdi, kdo item aktuálně vlastní, a odeber ho
 	if item_name in storaged_items:
 		storaged_items.erase(item_name)
-	for owner in owned_items.keys():
-		if item_name in owned_items[owner]:
-			owned_items[owner].erase(item_name)
+	for owner_unit in owned_items.keys():
+		if item_name in owned_items[owner_unit]:
+			owned_items[owner_unit].erase(item_name)
 	
 	# 2. Pokud postava v seznamu ještě není, vytvoř jí záznam
 	if not owned_items.has(character_name):
 		owned_items[character_name] = []
-	var items = owned_items[character_name]
+	var items_aa = owned_items[character_name]
 	
 	# 2,5. Zkontroluje jestli není překročen maximální počet itemů u jednotky
-	if items.size() >= MAX_ITEMS_PER_UNIT:
+	if items_aa.size() >= MAX_ITEMS_PER_UNIT:
 		print("Tato postava už má plný inventář.")
 		return
 	
@@ -71,24 +71,24 @@ func assign_item_to_character(item_name: String, character_name: String) -> void
 		owned_items[character_name].append(item_name)
 
 	# Vrací celkový bonus pro jednotku
-func get_item_bonus_for(name: String) -> Dictionary:
+func get_item_bonus_for(unit_name: String) -> Dictionary:
 	var result := {"HP": 0, "DMG": 0, "SPD": 0,"CD": 0,"BCH": 0}
-	if owned_items.has(name):
-		for item in owned_items[name]:
+	if owned_items.has(unit_name):
+		for item in owned_items[unit_name]:
 			var stat : Dictionary = items.get(item, {})
 			for key in stat:
 				result[key] += stat[key]
 	return result
 
 func add_all_characters():
-	for name in Global.postavy.keys():
-		if not owned_items.has(name):
-			owned_items[name] = []
+	for unit in Global.postavy.keys():
+		if not owned_items.has(unit):
+			owned_items[unit] = []
 
 func get_owner_of_item(item_name: String) -> String:
 	for character_name in owned_items.keys():
-		var items = owned_items[character_name]
-		if item_name in items:
+		var items_bb = owned_items[character_name]
+		if item_name in items_bb:
 			return character_name  # Vrátí jméno vlastníka
 	print("nikdo item nevlasstní")
 	return ""  # Pokud item nikdo nevlastní
@@ -116,8 +116,8 @@ func clear_items():
 	storaged_items.clear()
 	
 func is_item_equipped(item_name: String) -> bool:
-	for owner in ItemManager.owned_items.keys():
-		if item_name in ItemManager.owned_items[owner]:
+	for owner_unit in ItemManager.owned_items.keys():
+		if item_name in ItemManager.owned_items[owner_unit]:
 			return true
 	return false
 

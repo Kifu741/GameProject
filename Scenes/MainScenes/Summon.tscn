@@ -1,6 +1,6 @@
 [gd_scene load_steps=17 format=3 uid="uid://1hc8uh0o1bul"]
 
-[ext_resource type="Script" path="res://Scripts/MainScenes/summon.gd" id="1_ic3kx"]
+[ext_resource type="Script" path="res://Scripts/MainScenes/summon_hall.gd" id="1_b4ohy"]
 [ext_resource type="Script" path="res://Scripts/Buttons/button_do_city.gd" id="1_rd2er"]
 [ext_resource type="Texture2D" uid="uid://ea1ojbfnnrii" path="res://Pictures/BackGrounds/basicGlow.png" id="2_1bsoq"]
 [ext_resource type="Texture2D" uid="uid://cf6jsxivbtlho" path="res://Pictures/BackGrounds/Summon2.png" id="2_x1pbv"]
@@ -20,7 +20,7 @@
 font_size = 45
 
 [node name="Summon" type="Node2D"]
-script = ExtResource("1_ic3kx")
+script = ExtResource("1_b4ohy")
 
 [node name="BasicSummonBG" type="Sprite2D" parent="."]
 position = Vector2(-58, 51)

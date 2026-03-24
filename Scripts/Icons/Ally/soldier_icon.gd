@@ -28,7 +28,7 @@ func _ready():
 
 func _process(delta: float) -> void:
 	# update level textu
-	$Label.text = str(Global.get_level(unit_name))
+	$Label.text = str("lvl.", Global.get_level(unit_name))
 
 	# evoluce ikony
 	if Global.evolved_icon[unit_name] == true:

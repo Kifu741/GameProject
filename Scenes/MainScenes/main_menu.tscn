@@ -81,11 +81,14 @@ transition_type = 10
 [node name="Camera2D" type="Camera2D" parent="."]
 
 [node name="TextureButton" type="Button" parent="."]
+light_mask = 0
 layout_mode = 0
 offset_left = -305.0
 offset_top = -298.0
 offset_right = 308.0
 offset_bottom = -173.0
+mouse_filter = 2
+mouse_force_pass_scroll_events = false
 theme_override_font_sizes/font_size = 80
 action_mode = 0
 button_mask = 0

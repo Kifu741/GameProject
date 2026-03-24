@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://ctue20i43vdh0"]
+[gd_scene load_steps=13 format=3 uid="uid://ctue20i43vdh0"]
 
 [ext_resource type="Theme" uid="uid://cq221xged0b2b" path="res://Data/UI/MainTheme.tres" id="1_813ic"]
 [ext_resource type="Script" path="res://Scripts/MainScenes/upgrade.gd" id="1_sg14j"]
@@ -11,11 +11,16 @@
 [ext_resource type="Texture2D" uid="uid://d3a5h6pqh2vlt" path="res://Pictures/Items/MissingUnit.png" id="9_bfg6u"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_464sv"]
-font_size = 20
+font_size = 40
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_l2ceu"]
-font_size = 20
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_na4tk"]
+line_spacing = -3.0
+font_size = 30
+font_color = Color(0, 0, 0, 1)
 
 [node name="UpgradeRoom" type="Control"]
 layout_mode = 3
@@ -70,9 +75,29 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -476.5
-offset_top = -478.0
+offset_top = -473.0
 offset_right = -226.5
-offset_bottom = -307.0
+offset_bottom = -302.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_j6uo6")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="UpgradeSlotBG2" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -476.5
+offset_top = -556.0
+offset_right = -226.5
+offset_bottom = -479.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_j6uo6")
@@ -104,19 +129,19 @@ script = ExtResource("2_7y2d2")
 
 [node name="MissingUnit" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = -335.0
-offset_top = -329.0
-offset_right = -235.0
-offset_bottom = -259.0
+offset_left = -341.0
+offset_top = -311.0
+offset_right = -241.0
+offset_bottom = -241.0
 texture_normal = ExtResource("9_bfg6u")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 z_index = 1
 layout_mode = 1
-offset_left = -335.0
-offset_top = -329.0
-offset_right = -213.0
-offset_bottom = -301.0
+offset_left = -341.0
+offset_top = -311.0
+offset_right = -219.0
+offset_bottom = -283.0
 localize_numeral_system = false
 
 [node name="Button2" type="Button" parent="."]
@@ -136,30 +161,31 @@ anchor_left = 0.16
 anchor_top = 0.075
 anchor_right = 0.16
 anchor_bottom = 0.075
-offset_left = -375.0
-offset_top = -390.55
-offset_right = -327.0
-offset_bottom = -359.55
+offset_left = -273.0
+offset_top = -470.55
+offset_right = -194.0
+offset_bottom = -430.55
 label_settings = SubResource("LabelSettings_464sv")
 horizontal_alignment = 1
 
 [node name="Label2" type="Label" parent="."]
 modulate = Color(0, 0, 0, 1)
 layout_mode = 0
-offset_left = -222.0
-offset_top = -378.0
-offset_right = -189.0
-offset_bottom = -354.0
+offset_left = -253.0
+offset_top = -371.0
+offset_right = -174.0
+offset_bottom = -331.0
 label_settings = SubResource("LabelSettings_l2ceu")
+horizontal_alignment = 1
 
 [node name="Wood-pixilart" type="Sprite2D" parent="."]
-position = Vector2(-372, -368)
-scale = Vector2(2, 2)
+position = Vector2(-286, -352)
+scale = Vector2(3, 3)
 texture = ExtResource("4_76q6k")
 
 [node name="Wood-pixilart2" type="Sprite2D" parent="."]
-position = Vector2(-254, -368)
-scale = Vector2(2, 2)
+position = Vector2(-290, -438)
+scale = Vector2(3, 3)
 texture = ExtResource("4_76q6k")
 
 [node name="town" type="Button" parent="."]
@@ -171,6 +197,26 @@ offset_bottom = -489.0
 theme = ExtResource("6_f3vns")
 text = "Town"
 script = ExtResource("8_t4g8s")
+
+[node name="Label3" type="Label" parent="."]
+layout_mode = 0
+offset_left = -402.0
+offset_top = -467.0
+offset_right = -337.0
+offset_bottom = -402.0
+text = "You 
+own:"
+label_settings = SubResource("LabelSettings_na4tk")
+
+[node name="Label4" type="Label" parent="."]
+layout_mode = 0
+offset_left = -402.0
+offset_top = -386.0
+offset_right = -325.0
+offset_bottom = -321.0
+text = "You 
+need:"
+label_settings = SubResource("LabelSettings_na4tk")
 
 [connection signal="button_up" from="Button2" to="." method="_on_button_2_button_up"]
 [connection signal="pressed" from="town" to="town" method="_on_pressed"]

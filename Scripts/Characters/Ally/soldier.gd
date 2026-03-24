@@ -11,7 +11,7 @@ extends Node2D
 @onready var attack_animation: AnimatedSprite2D = $AttackAnimation
 @onready var death_animation: AnimatedSprite2D = $DeathAnimation
 @onready var idle_animation: AnimatedSprite2D = $IdleAnimation
-@onready var special_animation: AnimatedSprite2D = $SpecialAnimation
+#@onready var special_animation: AnimatedSprite2D = $SpecialAnimation
 @onready var on_evolve_animation: AnimatedSprite2D = $OnEvolveAnimation
 
 @onready var HP0 = stats.HP * (1 + (Global.postavy[stats.name] - 1) * 0.1)
@@ -267,7 +267,7 @@ func change_to_special_animation():
 	attack_animation.visible = false
 	walk_animation.visible = false
 	idle_animation.visible = false
-	special_animation.visible = true
+	#special_animation.visible = true
 	current_animation = $SpecialAnimation
 
 func change_to_on_evolve_animation():
@@ -297,7 +297,7 @@ func play_hit_flash():
 	var tween := get_tree().create_tween()
 	tween.tween_property(mat, "shader_parameter/flash_amount", 0.45, 0.05) 
 	tween.chain()
-	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1).set_delay(0.05)
+	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1)
 	
 func apply_item_bonuses():
 	var bonuses = ItemManager.get_item_bonus_for(stats.name)

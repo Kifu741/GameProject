@@ -1,12 +1,5 @@
 extends Node
 
-signal damage_to_enemy(damage: int, target_name: Array, attacker: CharacterBody2D)
-
-signal damage_to_ally(damage: int, target_name: Array, attacker: CharacterBody2D)
-
-#signal respawn_ally(WHO: int)
-
-#signal respawn_enemy(WHO: int)
 const WINDOWED = DisplayServer.WINDOW_MODE_WINDOWED
 const FULLSCREEN = DisplayServer.WINDOW_MODE_FULLSCREEN
 var full_screen = false
@@ -132,8 +125,8 @@ var classes_emblems = { #tank, bruiser,scout, marksman, mage, support, pridat ob
 func _ready():
 	var custom_cursor = load(cursor1)
 	Input.set_custom_mouse_cursor(custom_cursor, Input.CURSOR_ARROW)
-	connect("mouse_entered", Callable(self, "_on_Button_mouse_entered"))
-	connect("mouse_exited", Callable(self, "_on_Button_mouse_exited"))
+	#connect("mouse_entered", Callable(self, "_on_Button_mouse_entered"))
+	#connect("mouse_exited", Callable(self, "_on_Button_mouse_exited"))
 	Global.connect("vybrany_changed", Callable(self, "_on_vybrany_changed"))
 
 func _process(delta: float) -> void:

@@ -22,7 +22,6 @@ XpManager="*res://Scripts/Global/XPManager.gd"
 GameSaveGl="*res://Scripts/GameSaves/GameSaveGL.gd"
 BuffManager="*res://Scripts/Global/BuffManager.gd"
 ItemManager="*res://Scripts/Global/ItemManager.gd"
-Summon="*res://Scripts/MainScenes/summon.gd"
 EnemySpawnersList="*res://Scripts/Global/enemy_spawners_list.gd"
 IkonsBg="*res://Scripts/Global/IkonsBG.gd"
 SkillTreeGl="*res://Scripts/Global/SkillTreeGL.gd"
@@ -30,6 +29,7 @@ CombatManager="*res://Scripts/Global/DMG/CombatManager.gd"
 Fx="*res://Scripts/Global/FX.gd"
 Modifiers="*res://Scripts/Global/Modifiers.gd"
 SkillTreeStorageGl="*res://Scripts/Global/SkillTree_storageGL.gd"
+Summon="*res://Scripts/MainScenes/summon.gd"
 
 [display]
 

@@ -266,7 +266,7 @@ func play_hit_flash():
 	var tween := get_tree().create_tween()
 	tween.tween_property(mat, "shader_parameter/flash_amount", 0.45, 0.05) 
 	tween.chain()
-	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1).set_delay(0.05)
+	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1)
 	
 func apply_item_bonuses():
 	var bonuses = ItemManager.get_item_bonus_for(stats.name)

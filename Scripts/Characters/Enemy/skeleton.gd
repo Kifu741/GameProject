@@ -1,8 +1,7 @@
 extends Node2D
 
 @export var stats: UnitStats : set = set_stats
-@onready var collision_shape_2d: CollisionShape2D = $dmg_areax/CollisionShape2D2
-@onready var collision_shape_dmg_area: CollisionShape2D = $dmg_areax/CollisionShape2D2
+@onready var collision_shape_dmg_area: CollisionShape2D = $dmg_area/CollisionShape2D2
 @onready var name_list: Array = []
 @onready var rdy_to_attack = true
 @onready var target: Array = []
@@ -11,7 +10,7 @@ extends Node2D
 @onready var death_animation: AnimatedSprite2D = $DeathAnimation
 @onready var idle_animation: AnimatedSprite2D = $IdleAnimation
 @onready var special_animation: AnimatedSprite2D = $SpecialAnimation
-@onready var on_evolve_animation: AnimatedSprite2D = $OnEvolveAnimation
+#@onready var on_evolve_animation: AnimatedSprite2D = $OnEvolveAnimation
 @onready var HP0 = stats.HP * Global.danger_multiplier
 @onready var HP = HP0
 @onready var DMG = stats.Dmg * Global.danger_multiplier
@@ -128,7 +127,7 @@ func range_set_up(new_range: float):
 	# Získáme hodnotu (např. 100 pro enemy, -100 pro ally)
 	var checked_range = additional_for_range(new_range)
 	
-	var col_shape_node = $dmg_area/CollisionShape2D
+	var col_shape_node = $dmg_area/CollisionShape2D2
 	var shape = col_shape_node.shape
 	
 	if shape is RectangleShape2D:
@@ -286,7 +285,7 @@ func play_hit_flash():
 	tween.chain()
 	# Druhá animace, která vrátí flash_amount na 0.
 	# Aplikujeme zpoždění pomocí metody `set_delay` PŘÍMO na této animaci.
-	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1).set_delay(0.05)
+	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1)#.set_delay(0.05)
 
 func apply_item_bonuses():
 	var bonuses = ItemManager.get_item_bonus_for(stats.name)

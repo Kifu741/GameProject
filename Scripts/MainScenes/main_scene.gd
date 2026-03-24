@@ -7,5 +7,5 @@ func _ready() -> void:
 		$Armory.disabled = false
 	if Global.is_level_completed("3"):
 		$Summon.disabled = false
-	if Global.is_level_completed("9") or Global.is_level_completed("12"):
+	if Global.is_level_completed("6") or Global.is_level_completed("12"):
 		$EvolveRoom.disabled = false

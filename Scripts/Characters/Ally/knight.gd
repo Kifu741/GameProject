@@ -307,7 +307,7 @@ func play_hit_flash():
 	tween.chain()
 	# Druhá animace, která vrátí flash_amount na 0.
 	# Aplikujeme zpoždění pomocí metody `set_delay` PŘÍMO na této animaci.
-	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1).set_delay(0.05)
+	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1)
 
 func apply_item_bonuses():
 	var bonuses = ItemManager.get_item_bonus_for(stats.name)
