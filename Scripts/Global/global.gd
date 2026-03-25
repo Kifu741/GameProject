@@ -30,6 +30,7 @@ var level_number : int = 0
 @onready var new_unit = false
 var open_item_window = false
 var auto_spawn = true
+var is_fast_forward: bool = false
 signal lvl_changed(key: String, new_value)
 @onready  var upgrade_vybrany = []
 signal LevelDone(level: int)
@@ -600,3 +601,19 @@ func get_unit_class_name(unit_name:String):
 func get_class_icon(class_type: String):
 	if class_type in classes_emblems:
 		return classes_emblems.get(class_type)
+
+func _input(event: InputEvent) -> void:
+	# Tady kontrolujeme, jestli tester zmáčkl klávesu "F" (Fast Forward)
+	# (Ideálně si v Project -> Project Settings -> Input Map vytvoř akci "speed_up" a přiřaď k ní klávesu)
+	if event.is_action_pressed("speed_up"): 
+		toggle_speed()
+
+func toggle_speed() -> void:
+	is_fast_forward = !is_fast_forward
+	
+	if is_fast_forward:
+		Engine.time_scale = 5.0  # Hra poletí 5x rychleji!
+		print("⏩ Game Speed: 5x")
+	else:
+		Engine.time_scale = 1.0  # Návrat do normálu
+		print("▶️ Game Speed: 1x")

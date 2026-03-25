@@ -17,6 +17,7 @@ func _on_button_pressed() -> void:
 		summon_button_pressed = true
 		var chosen = Summon.get_random_character_by_rarity(Summon.get_random_rarity())
 		print(chosen)
+		Summon.last_summoned_name = chosen["name"] #posíla jmeno do banneru
 		basic_transition()
 		Global.BasicSummonCrystal -= 1
 		Global.spawn_only_once = true

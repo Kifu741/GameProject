@@ -3,6 +3,7 @@ extends Node2D
 @onready var characters_data = Global.characters_data
 @onready var owned_characters = Global.owned_characters
 @onready var random_character = get_random_character_by_rarity(get_random_rarity())
+var last_summoned_name: String =  ""
 
 func add_character_to_owned(character_name: String):
 	for character in characters_data:
