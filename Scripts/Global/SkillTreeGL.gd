@@ -41,6 +41,10 @@ func skill_tree_prock_on_spawn(unit):
 		# Pokud je jméno jednotky zapsané v poli u tohoto skillu...
 		if SkillTreeStorageGl.on_spawn_skills[skill].has(u_name):
 			call(skill, unit) # ...tak se skill okamžitě spustí!
+	#PRO TESTOVANI
+	Hexer(unit)
+	Oracle(unit)
+	
 
 func skill_tree_prock_on_death(unit):
 	var u_name = unit.stats.name
@@ -293,3 +297,14 @@ func Archmage(unit: Node):
 	unit.SPEED *= 0.95
 	unit.DMG = unit.DMG * 1.10
 	Fx.show_skill(unit,"Archmage",mage_class_color)
+
+func Hexer(unit: Node):
+	unit.SPEED *= 0.95
+	unit.DMG = unit.DMG * 1.05
+	unit.CD *= 0.95
+	Fx.show_skill(unit,"Hexer",mage_class_color)
+
+func Oracle(unit: Node):
+	unit.Buff_chance *= 1.10
+	unit.DMG = unit.DMG * 0.95
+	Fx.show_skill(unit,"Oracle",mage_class_color)
