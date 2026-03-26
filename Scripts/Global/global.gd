@@ -374,6 +374,7 @@ var level_rewards = { #MAX 1 unit, MAX 1 ITEM
 	],
 	"1": [
 		{"type": "wood", "id": "Wood", "amount": 20}, #open upgrade room
+		{"type": "summon_crystal", "id": "Basic", "amount": 15},
 	],
 	"2": [
 		{"type": "wood", "id": "Wood", "amount": 30},
@@ -427,9 +428,11 @@ var level_rewards = { #MAX 1 unit, MAX 1 ITEM
 		{"type": "evolve_stone", "id": "Red", "amount": 2},
 	],
 		"15": [
+		{"type": "wood", "id": "Wood", "amount": 20},
 		{"type": "summon_crystal", "id": "Basic", "amount": 1},
 	],
 		"16": [
+		{"type": "wood", "id": "Wood", "amount": 20},
 		{"type": "evolve_stone", "id": "Blue", "amount": 1},
 	],
 		"17": [
@@ -538,6 +541,7 @@ func add_character_to_owned(character_name: String) -> void:
 			print("⚠️ Postava", character_name, "už je ve vlastněných!")
 			return
 	
+	Summon.last_summoned_name = character_name
 	# Najdeme postavu v characters_data
 	for char_data in characters_data:
 		if char_data["name"] == character_name:

@@ -50,6 +50,8 @@ func _process_queue(target_id: int):
 		get_tree().current_scene.add_child(text_instance)
 		
 		var spawn_pos = target.global_position + Vector2(0, -50)
+		if target.name == "EnemyBase1": #kdyz utoci do enemy base
+			spawn_pos = target.global_position + Vector2(40, -60)
 		text_instance.global_position = spawn_pos
 		text_instance.start(data["text"], data["color"], data["size"])
 		

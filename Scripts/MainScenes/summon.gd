@@ -26,6 +26,11 @@ func add_character_to_owned(character_name: String):
 
 func get_random_rarity() -> int:
 	var rarity_chance = randf()
+	
+	if Global.owned_characters.size() <= 2:
+		rarity_chance = randf_range(0.51, 1.0)
+		print("Zaručená Uncommon nebo lepší")
+	
 	if rarity_chance < 0.5:
 		return 1  # Common
 	elif rarity_chance < 0.75:

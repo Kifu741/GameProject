@@ -6,14 +6,14 @@
 script = ExtResource("1_hww8w")
 name = "Knight"
 team = 1
-HP = 80
+HP = 100
 Dmg = 12
 CD = 3
 speed = -6
 LVL = 1
 BuffChance = 1.0
 evolved = false
-max_targets = 10
+max_targets = 1
 crit_chance = 0.2
 crit_multiplier = 1.5
 dodge_chance = 0.0

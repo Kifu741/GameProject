@@ -18,6 +18,21 @@ texture_normal = ExtResource("1_7wdt7")
 texture_pressed = ExtResource("2_xrgoe")
 script = ExtResource("3_kbext")
 
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.757
+anchor_right = 0.2
+anchor_bottom = 0.757
+offset_left = -6.0
+offset_top = -5.99
+offset_right = 54.0
+offset_bottom = 17.01
+theme_override_font_sizes/font_size = 20
+text = "
+"
+
 [node name="ColorRect" type="ColorRect" parent="."]
 show_behind_parent = true
 layout_mode = 0
@@ -61,20 +76,5 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 35
 horizontal_alignment = 1
-
-[node name="Label" type="Label" parent="."]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.2
-anchor_top = 0.757
-anchor_right = 0.2
-anchor_bottom = 0.757
-offset_left = -6.0
-offset_top = -5.99
-offset_right = 54.0
-offset_bottom = 17.01
-theme_override_font_sizes/font_size = 20
-text = "
-"
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

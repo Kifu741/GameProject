@@ -2,7 +2,7 @@ extends Node2D
 
 @onready var character_selection = $CharacterSelection  # Najde uzel s výběrem postav
 var level_number: int = Global.level_number  
-@onready var enemy_base = $GoblinSpawn
+@onready var enemy_base = $EnemyBase1
 @onready var my_base = $Base
 @onready var loading_screen = $LoadingScreen
 @onready var slots = [

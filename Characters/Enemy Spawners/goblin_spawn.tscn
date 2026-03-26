@@ -8,7 +8,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jujqd"]
 size = Vector2(62.25, 154)
 
-[node name="GoblinSpawn" type="CharacterBody2D" groups=["Enemy"]]
+[node name="EnemyBase1" type="CharacterBody2D" groups=["Enemy"]]
 script = ExtResource("1_7i2tn")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -26,12 +26,14 @@ offset_left = -32.0
 offset_top = -70.0
 offset_right = 8.0
 offset_bottom = -30.0
+metadata/_edit_use_anchors_ = true
 
 [node name="HP_Bar" parent="." instance=ExtResource("3_rf0yr")]
 offset_left = 22.0
 offset_top = -105.0
 offset_right = 72.0
 offset_bottom = -94.0
+metadata/_edit_use_anchors_ = true
 
 [node name="BaseSkeleton01Final" type="Sprite2D" parent="."]
 position = Vector2(39, -39)

@@ -161,6 +161,23 @@ hover_scale = Vector2(1.2, 1.1)
 time = 0.3
 transition_type = 10
 
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 751.0
+offset_top = 507.0
+offset_right = 1099.0
+offset_bottom = 630.0
+theme = ExtResource("4_3c07j")
+theme_override_font_sizes/font_size = 30
+text = "For balance test:
+GET ALL + RESET"
+
+[node name="AnimationComponent" type="Node" parent="Button2"]
+script = ExtResource("3_ccnr1")
+hover_scale = Vector2(1.2, 1.1)
+time = 0.3
+transition_type = 10
+
 [node name="MasterSound" type="HSlider" parent="."]
 layout_mode = 0
 offset_left = 577.0
@@ -188,3 +205,4 @@ value = 50.0
 [connection signal="button_up" from="FullScreenButton" to="." method="_on_full_screen_button_button_up"]
 [connection signal="button_up" from="FullScreenButton" to="FullScreenButton" method="_on_button_up"]
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

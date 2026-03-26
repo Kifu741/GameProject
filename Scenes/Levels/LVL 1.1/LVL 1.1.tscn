@@ -42,7 +42,7 @@ patch_margin_bottom = 5
 position = Vector2(0, 14)
 zoom = Vector2(3, 3)
 
-[node name="GoblinSpawn" parent="." instance=ExtResource("4_ovwgm")]
+[node name="EnemyBase1" parent="." instance=ExtResource("4_ovwgm")]
 position = Vector2(-206, 52)
 
 [node name="Base" parent="." instance=ExtResource("7_7xrbu")]

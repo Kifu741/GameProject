@@ -11,7 +11,7 @@ extends Node2D
 @onready var attack_animation: AnimatedSprite2D = $AttackAnimation
 @onready var death_animation: AnimatedSprite2D = $DeathAnimation
 @onready var idle_animation: AnimatedSprite2D = $IdleAnimation
-#@onready var special_animation: AnimatedSprite2D = $SpecialAnimation
+@onready var special_animation: AnimatedSprite2D = $SpecialAnimation
 @onready var on_evolve_animation: AnimatedSprite2D = $OnEvolveAnimation
 
 @onready var HP0 = stats.HP * (1 + (Global.postavy[stats.name] - 1) * 0.1)
@@ -239,7 +239,7 @@ func _on_attack_cd_timeout() -> void:
 	rdy_to_attack = true
 
 func change_to_idle_animation() : 
-	#special_animation.visible = false
+	special_animation.visible = false
 	on_evolve_animation.visible = false
 	attack_animation.visible = false
 	walk_animation.visible = false
@@ -247,7 +247,7 @@ func change_to_idle_animation() :
 	current_animation = $IdleAnimation
 
 func change_to_attack_animation() : 
-	#special_animation.visible = false
+	special_animation.visible = false
 	on_evolve_animation.visible = false
 	attack_animation.visible = true
 	walk_animation.visible = false
@@ -255,7 +255,7 @@ func change_to_attack_animation() :
 	current_animation = $AttackAnimation
 	
 func change_to_walk_animation():
-	#special_animation.visible = false
+	special_animation.visible = false
 	on_evolve_animation.visible = false
 	attack_animation.visible = false
 	walk_animation.visible = true
@@ -267,19 +267,19 @@ func change_to_special_animation():
 	attack_animation.visible = false
 	walk_animation.visible = false
 	idle_animation.visible = false
-	#special_animation.visible = true
+	special_animation.visible = true
 	current_animation = $SpecialAnimation
 
 func change_to_on_evolve_animation():
 	attack_animation.visible = false
 	walk_animation.visible = false
 	idle_animation.visible = false
-	#special_animation.visible = false
+	special_animation.visible = false
 	on_evolve_animation.visible = true
 	current_animation = $OnEvolveAnimation
 
 func change_to_death_animation():
-	#special_animation.visible = false
+	special_animation.visible = false
 	on_evolve_animation.visible = false
 	buffcontainer.visible = false
 	walk_animation.visible = false

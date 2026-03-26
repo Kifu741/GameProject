@@ -236,7 +236,7 @@ func _on_attack_cd_timeout() -> void:
 	rdy_to_attack = true
 	
 func change_to_idle_animation() : 
-	#special_animation.visible = false
+	special_animation.visible = false
 	#on_evolve_animation.visible = false
 	attack_animation.visible = false
 	walk_animation.visible = false
@@ -244,7 +244,7 @@ func change_to_idle_animation() :
 	current_animation = $IdleAnimation
 
 func change_to_attack_animation() : 
-	#special_animation.visible = false
+	special_animation.visible = false
 	#on_evolve_animation.visible = false
 	attack_animation.visible = true
 	walk_animation.visible = false
@@ -252,7 +252,7 @@ func change_to_attack_animation() :
 	current_animation = $AttackAnimation
 	
 func change_to_walk_animation():
-	#special_animation.visible = false
+	special_animation.visible = false
 	#on_evolve_animation.visible = false
 	attack_animation.visible = false
 	walk_animation.visible = true
@@ -271,12 +271,12 @@ func change_to_on_evolve_animation():
 	attack_animation.visible = false
 	walk_animation.visible = false
 	idle_animation.visible = false
-	#special_animation.visible = false
+	special_animation.visible = false
 	#on_evolve_animation.visible = true
 	current_animation = $OnEvolveAnimation
 
 func change_to_death_animation():
-	#special_animation.visible = false
+	special_animation.visible = false
 	#on_evolve_animation.visible = false
 	buffcontainer.visible = false
 	walk_animation.visible = false
@@ -294,7 +294,7 @@ func play_hit_flash():
 	var tween := get_tree().create_tween()
 	tween.tween_property(mat, "shader_parameter/flash_amount", 0.45, 0.05) 
 	tween.chain()
-	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1).set_delay(0.05)
+	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1)
 	
 func apply_item_bonuses():
 	var bonuses = ItemManager.get_item_bonus_for(stats.name)

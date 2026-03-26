@@ -7,12 +7,14 @@ signal base_padla()
 var dead = false
 var CD = 10
 const level_number = 1
+var weight_class = "immovable"
 
 func _ready() -> void: #při spuštění
 	health_bar.max_hp = HP0
 	health_bar.current_hp = HP0
 	
 func take_hit(damage: float, attacker: Node) -> float:
+	if Global.game_end == true: return 0.0
 	if dead: return 0.0
 	HP -= damage
 	if HP <= 0:

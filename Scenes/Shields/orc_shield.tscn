@@ -9,7 +9,6 @@ texture_normal = ExtResource("1_1plot")
 script = ExtResource("2_dmnge")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="."]
-visible = false
 z_index = 10
 layout_mode = 0
 offset_left = -94.0

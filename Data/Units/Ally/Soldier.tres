@@ -6,9 +6,9 @@
 script = ExtResource("1_ighyv")
 name = "Soldier"
 team = 1
-HP = 50
-Dmg = 14
-CD = 2
+HP = 75
+Dmg = 15
+CD = 3
 speed = -8
 LVL = 1
 BuffChance = 0.1

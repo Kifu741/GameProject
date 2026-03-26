@@ -45,8 +45,8 @@ func get_unit_stats_by_name(name: String) -> Dictionary:
 
 	var stats := {
 		"NAME": instance.stats.name.to_upper(),
-		"HP0": instance.stats.HP,
-		"DMG": instance.stats.Dmg,
+		"HP0": instance.stats.HP * (1 + (Global.postavy[instance.stats.name] - 1) * 0.1),
+		"DMG": instance.stats.Dmg * (1 + (Global.postavy[instance.stats.name] - 1) * 0.1),
 		"SPEED": abs(instance.stats.speed),
 		"AttackSpeed": instance.stats.CD,
 		"Buff_chance": instance.stats.BuffChance,
