@@ -4,28 +4,12 @@ extends Node
 @onready var Slowed : Array = []
 @onready var Weaked : Array = []
 @onready var Burning : Array = []
+
 @onready var Charging : Array = []
 @onready var Regen : Array = []
 @onready var Speeded : Array = []
 @onready var DmgBoosted : Array = []
-
-var slow_effect =  {
-	"I": 0.75,
-	"II": 0.5,
-	"III": 0.25,
-}
-
-var burn_effect =  {
-	"I": 0.01,
-	"II": 0.02,
-	"III": 0.05,
-}
-
-var weak_effect =  {
-	"I": 0.8,
-	"II": 0.6,
-	"III": 0.4,
-}
+@onready var Immunity : Array = []
 
 
 func _process(delta: float) -> void:
@@ -46,11 +30,13 @@ func _process(delta: float) -> void:
 			apply_debuff_icon(unit,"speed")
 		if unit in DmgBoosted:
 			apply_debuff_icon(unit,"DmgBoost")
+		if unit in Immunity:
+			apply_debuff_icon(unit,"immunity")
 
 func apply_slow(target, speed: float, multiplier: float, duration: float, buffChance: float) -> void:
 	if randf() < buffChance:
 		var actual_duration = duration
-		if target.debuff_duration_mult:
+		if "debuff_duration_mult" in target and target.debuff_duration_mult:
 			actual_duration *= target.debuff_duration_mult
 		if not target.has_meta("slow_timer"):
 			Slowed.append(target)
@@ -69,7 +55,6 @@ func apply_slow(target, speed: float, multiplier: float, duration: float, buffCh
 				timer.queue_free()
 				target.set_meta("slow_timer", null)
 				remove_debuff_icon(target,"slow")
-				Slowed.erase(target)
 			)
 
 			timer.start()
@@ -85,7 +70,7 @@ func apply_slow(target, speed: float, multiplier: float, duration: float, buffCh
 func apply_weak(target, dmg: float, multiplier: float, duration: float,buffChance: float, fx_text: String = "") -> void:
 	if randf() < buffChance:
 		var actual_duration = duration
-		if target.debuff_duration_mult:
+		if "debuff_duration_mult" in target and target.debuff_duration_mult:
 			actual_duration *= target.debuff_duration_mult
 		if not target.has_meta("weak_timer"):
 			Weaked.append(target)
@@ -118,7 +103,7 @@ func apply_weak(target, dmg: float, multiplier: float, duration: float,buffChanc
 func apply_burn(target, base_hp: float, multiplier: float, duration: float,buffChance: float) -> void:
 	if randf() < buffChance:
 		var actual_duration = duration
-		if target.debuff_duration_mult:
+		if "debuff_duration_mult" in target and target.debuff_duration_mult:
 			actual_duration *= target.debuff_duration_mult
 		if not target.has_meta("burn_timer"):
 			Burning.append(target)
@@ -135,7 +120,6 @@ func apply_burn(target, base_hp: float, multiplier: float, duration: float,buffC
 				timer.queue_free()
 				target.set_meta("burn_timer", null)
 				remove_debuff_icon(target,"burn")
-				Burning.erase(target)
 			)
 			timer.start()
 		else:
@@ -150,17 +134,16 @@ func apply_burn(target, base_hp: float, multiplier: float, duration: float,buffC
 			if target.HP <= 0:
 				target.HP = 0
 				target.change_to_death_animation()
-				target.queue_free()
+				# Zde odstraněno target.queue_free(), animace smrti by měla řešit smazání sama
 				return
 			else:
-				print(target.HP)
 				target.health_bar.set_hp(target.HP, target.HP0)
 				await get_tree().create_timer(0.5).timeout
 
 func apply_stun(target, duration: float,buffChance: float, fx_text: String = "") -> void:
-	if randf() < buffChance:
+	if randf() < buffChance and "Stuned" in target:
 		var actual_duration = duration
-		if target.debuff_duration_mult:
+		if "debuff_duration_mult" in target and target.debuff_duration_mult:
 			actual_duration *= target.debuff_duration_mult
 		if not target.has_meta("stun_timer"):
 			Stuned.append(target)
@@ -170,7 +153,6 @@ func apply_stun(target, duration: float,buffChance: float, fx_text: String = "")
 			timer.wait_time = actual_duration
 			target.add_child(timer)
 			target.set_meta("stun_timer", timer)
-
 			# Připoj signál
 			timer.timeout.connect(func():
 				Stuned.erase(target)
@@ -178,13 +160,45 @@ func apply_stun(target, duration: float,buffChance: float, fx_text: String = "")
 				timer.queue_free()
 				target.set_meta("stun_timer", null)
 				remove_debuff_icon(target,"stun")
-				Stuned.erase(target)
 			)
-
 			timer.start()
 			target.Stuned = true
 		else:
 			var timer: Timer = target.get_meta("stun_timer")
+			if timer.time_left < actual_duration:
+				timer.stop()
+				timer.wait_time = actual_duration
+				timer.start()
+
+func apply_immunity(target, duration: float, buffChance: float) -> void:
+	if randf() < buffChance:
+		var actual_duration = duration
+		# Zkontrolujeme, jestli jednotka má buff_duration_mult
+		if "buff_duration_mult" in target and target.buff_duration_mult:
+			actual_duration *= target.buff_duration_mult
+			
+		if not target.has_meta("immunity_timer"):
+			Immunity.append(target)
+			var timer := Timer.new()
+			timer.name = "ImmunityTimer"
+			timer.one_shot = true
+			timer.wait_time = actual_duration
+			target.add_child(timer)
+			target.set_meta("immunity_timer", timer)
+			
+			# Připoj signál pro konec imunity
+			timer.timeout.connect(func():
+				Immunity.erase(target)
+				timer.queue_free()
+				target.set_meta("immunity_timer", null)
+				remove_debuff_icon(target,"immunity")
+			)
+			timer.start()
+			
+			#Fx vyřešeno v Combat Manageru
+		else:
+			# Obnova času, pokud už imunitu má
+			var timer: Timer = target.get_meta("immunity_timer")
 			if timer.time_left < actual_duration:
 				timer.stop()
 				timer.wait_time = actual_duration
@@ -199,7 +213,7 @@ func end_charging(target) -> void:
 func apply_regen(target, base_hp: float, multiplier: float, duration: float, buffChance: float) -> void:
 	if randf() < buffChance:
 		var actual_duration = duration
-		if target.buff_duration_mult:
+		if "buff_duration_mult" in target and target.buff_duration_mult:
 			actual_duration *= target.buff_duration_mult
 		if not target.has_meta("regen_timer"):
 			Regen.append(target)
@@ -216,7 +230,6 @@ func apply_regen(target, base_hp: float, multiplier: float, duration: float, buf
 				timer.queue_free()
 				target.set_meta("regen_timer", null)
 				remove_debuff_icon(target,"regen")
-				Regen.erase(target)
 			)
 			timer.start()
 		else:
@@ -232,19 +245,16 @@ func apply_regen(target, base_hp: float, multiplier: float, duration: float, buf
 				return
 			if target.HP > base_hp:
 				target.HP = base_hp
-				print(target.HP, "HP if")
-				print(target.HP0," HP0 if")
 			else:
-				print(target.HP, "HP else")
-				print(target.HP0," HP0 else")
 				target.health_bar.set_hp(target.HP,target.HP0)
 				target.HP += (base_hp * multiplier)
+				if target.dead == false: Fx.show_heal(target,base_hp * multiplier)
 				await get_tree().create_timer(0.5).timeout
 
 func apply_speed(target, speed: float, multiplier: float, duration: float,buffChance: float) -> void:
 	if randf() < buffChance:
 		var actual_duration = duration
-		if target.buff_duration_mult:
+		if "buff_duration_mult" in target and target.buff_duration_mult:
 			actual_duration *= target.buff_duration_mult
 		if not target.has_meta("speed_timer"):
 			Speeded.append(target)
@@ -257,13 +267,12 @@ func apply_speed(target, speed: float, multiplier: float, duration: float,buffCh
 
 			# Připoj signál
 			timer.timeout.connect(func():
-				Slowed.erase(target)
+				Speeded.erase(target) # OPRAVENO: Původně tu bylo Slowed.erase()
 				target.SPEED = speed
 				target.animation_speed = 1
 				timer.queue_free()
 				target.set_meta("speed_timer", null)
 				remove_debuff_icon(target,"speed")
-				Speeded.erase(target)
 			)
 
 			timer.start()
@@ -279,7 +288,7 @@ func apply_speed(target, speed: float, multiplier: float, duration: float,buffCh
 func apply_DmgBoost(target, dmg: float, multiplier: float, duration: float,buffChance: float) -> void:
 	if randf() < buffChance:
 		var actual_duration = duration
-		if target.buff_duration_mult:
+		if "buff_duration_mult" in target and target.buff_duration_mult:
 			actual_duration *= target.buff_duration_mult
 		if not target.has_meta("DmgBoost_timer"):
 			DmgBoosted.append(target)
@@ -329,6 +338,8 @@ func apply_debuff_icon(target: Node, debuff_type: String) -> void:
 			icon_texture = preload("res://Pictures/Buffs/speedbuff-pixilart.png")
 		"DmgBoost":
 			icon_texture = preload("res://Pictures/Buffs/strenght-pixilart.png")
+		"immunity": # <-- NOVÁ CESTA PRO IMUNITU (Uprav si cestu k obrázku)
+			icon_texture = preload("res://Pictures/Buffs/chargeicon-pixilart.png")
 		_:
 			print("Neznámý debuff:", debuff_type)
 			return
@@ -339,17 +350,15 @@ func apply_debuff_icon(target: Node, debuff_type: String) -> void:
 	icon.custom_minimum_size = Vector2(6,6)
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.expand_mode = TextureRect.EXPAND_FIT_WIDTH 
-	icon.name = debuff_type  # Např. "icon_slow"
-	# Najdeme GridContainer pro ikonky na jednotce
+	icon.name = debuff_type  
 	var icon_container = target.get_node("BuffSlot")
 	if not icon_container.has_node(debuff_type):
 		icon_container.add_child(icon)
-	# Spustíme časovač, který po "duration" ikonku smaže
 
 func remove_debuff_icon(target: Node, debuff_type: String) -> void:
 	var icon_container = target.get_node("BuffSlot")
-	var icon = icon_container.get_node(debuff_type)
-	if icon_container.has_node(debuff_type):
+	var icon = icon_container.get_node_or_null(debuff_type) # Použito get_node_or_null pro prevenci pádu
+	if icon:
 		icon.queue_free()
 
 func apply_regen_I(target, base_hp: float) -> void:
@@ -371,7 +380,16 @@ func heal(target: Node,amount: int):
 	target.health_bar.set_hp(target.HP,target.HP0)
 	Fx.show_heal(target,amount)
 
-func apply_speed_II(unit: Node): #použivám v Push_Push_Push
-	var speed_mult = 3 #SPEED * mult
+func apply_speed_II(unit: Node): 
+	var speed_mult = 3 
 	var speed_duration = 8
 	apply_speed(unit,unit.SPEED,speed_mult, speed_duration,1)
+
+func get_debuff_count(unit: Node) -> int:
+	var count: int = 0
+	var current_debuffs = [Stuned, Slowed, Weaked, Burning]
+	for debuff_list in current_debuffs:
+		if unit in debuff_list:
+			count += 1
+	print("BF: ", count)
+	return count

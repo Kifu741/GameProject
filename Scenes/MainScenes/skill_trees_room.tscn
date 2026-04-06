@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://2kovq0egub2m"]
+[gd_scene load_steps=36 format=3 uid="uid://2kovq0egub2m"]
 
 [ext_resource type="Script" path="res://Scripts/MainScenes/skill_trees_room.gd" id="1_68csx"]
 [ext_resource type="Texture2D" uid="uid://cykk0a7xmusob" path="res://Pictures/BackGrounds/ArmoryBG.png" id="2_pbpg4"]
@@ -9,11 +9,52 @@
 [ext_resource type="Script" path="res://Scenes/SkillTree/Class/right.gd" id="6_ys5pk"]
 [ext_resource type="Texture2D" uid="uid://dvt1mwphesv2d" path="res://Pictures/Icons/rarity_orangev2.png" id="7_a5ee4"]
 [ext_resource type="Texture2D" uid="uid://se5lgc7g34ic" path="res://Pictures/Icons/rarity_bluev2.png" id="7_ga44u"]
+[ext_resource type="Texture2D" uid="uid://2onnn2oj5ef" path="res://Pictures/Icons/SkillTreeIcons/Mage/mysticShock.png" id="7_krap8"]
 [ext_resource type="Texture2D" uid="uid://h2ssq8myq3lw" path="res://Pictures/Icons/green_icon.png" id="7_yxysc"]
 [ext_resource type="Texture2D" uid="uid://b6l5rfd1nn8fj" path="res://Pictures/Icons/rarity_purplev2.png" id="9_42qi6"]
+[ext_resource type="Texture2D" uid="uid://c6b47rmh53uqx" path="res://Pictures/Icons/SkillTreeIcons/Mage/hasteForm.png" id="9_g7ltd"]
+[ext_resource type="Texture2D" uid="uid://cbohbevp6fp10" path="res://Pictures/Icons/SkillTreeIcons/Mage/archMage.png" id="9_lgsut"]
 [ext_resource type="Script" path="res://Scripts/Icons/IconSkript.gd" id="9_u168j"]
-[ext_resource type="Texture2D" uid="uid://cdb56bsy7h23p" path="res://Pictures/Icons/SkillTreeIcons/Mage/ikona-mage01.png" id="10_4ljj1"]
+[ext_resource type="Texture2D" uid="uid://cns36mqyjv86e" path="res://Pictures/Icons/SkillTreeIcons/Mage/hexer.png" id="10_736ts"]
+[ext_resource type="Texture2D" uid="uid://dvu60nofocoiu" path="res://Pictures/Icons/SkillTreeIcons/Mage/arcaneeExpansion.png" id="10_ahyx8"]
 [ext_resource type="Script" path="res://Scenes/SkillTree/Fraction/left.gd" id="10_bi3gx"]
+[ext_resource type="Texture2D" uid="uid://b60072llv5or6" path="res://Pictures/Icons/SkillTreeIcons/Mage/oracle.png" id="11_duff4"]
+[ext_resource type="Texture2D" uid="uid://gnffjln17m67" path="res://Pictures/Icons/SkillTreeIcons/Mage/battleMage.png" id="11_w1uo0"]
+[ext_resource type="Texture2D" uid="uid://2srmvfsp3cpo" path="res://Pictures/Icons/SkillTreeIcons/Mage/chainReaction.png" id="12_pufss"]
+[ext_resource type="Texture2D" uid="uid://b7xxqp1xur4ix" path="res://Pictures/Icons/SkillTreeIcons/Mage/soulEater.png" id="13_blvet"]
+[ext_resource type="Texture2D" uid="uid://bur3y3cxrl8mk" path="res://Pictures/Icons/SkillTreeIcons/Mage/doombringer.png" id="14_13j3u"]
+[ext_resource type="Texture2D" uid="uid://dpf7jy3u2ifxl" path="res://Pictures/Icons/SkillTreeIcons/Mage/plagueCloud.png" id="15_g5xm2"]
+[ext_resource type="Texture2D" uid="uid://dvxyy4c3whaym" path="res://Pictures/Icons/SkillTreeIcons/Mage/withering.png" id="16_y3uby"]
+[ext_resource type="Texture2D" uid="uid://vutckt43wkkn" path="res://Pictures/Icons/SkillTreeIcons/Mage/freezingFocus.png" id="17_7dblu"]
+[ext_resource type="Texture2D" uid="uid://dnp4eqxpl0w32" path="res://Pictures/Icons/SkillTreeIcons/Mage/spellColapse.png" id="18_rf041"]
+[ext_resource type="Texture2D" uid="uid://1jxh0ixof3af" path="res://Pictures/Icons/SkillTreeIcons/Mage/firstCast.png" id="19_2c7cf"]
+[ext_resource type="Texture2D" uid="uid://dm3dkhg8kmrpx" path="res://Pictures/Icons/SkillTreeIcons/Mage/curseOfShattering.png" id="20_d6ndh"]
+[ext_resource type="Texture2D" uid="uid://cxs7mpqxeiso3" path="res://Pictures/Icons/SkillTreeIcons/Mage/manaStorm.png" id="21_7f6gu"]
+[ext_resource type="Texture2D" uid="uid://77remwyjbbtx" path="res://Pictures/Icons/SkillTreeIcons/Mage/sufferingFeedsMe.png" id="22_y7v2j"]
+[ext_resource type="Texture2D" uid="uid://wey5do04u31n" path="res://Pictures/Icons/SkillTreeIcons/Mage/burningFocus.png" id="23_puirr"]
+[ext_resource type="Texture2D" uid="uid://dlmi8owsvufvg" path="res://Pictures/Icons/SkillTreeIcons/Mage/phaseShift.png" id="27_f7yle"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qb3lr"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 14.0
+bg_color = Color(0.168627, 0.168627, 0.168627, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.996078, 0.952941, 0.752941, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="Theme" id="Theme_k634m"]
+TooltipPanel/colors/title_color = Color(1, 0, 0, 1)
+TooltipPanel/colors/title_outline_modulate = Color(0, 1, 0, 1)
+TooltipPanel/styles/panel = SubResource("StyleBoxFlat_qb3lr")
 
 [node name="SkillTreesRoom" type="Control"]
 layout_mode = 3
@@ -25,6 +66,7 @@ offset_left = -46.704
 offset_top = -29.168
 offset_right = 78.296
 offset_bottom = 124.832
+theme = SubResource("Theme_k634m")
 script = ExtResource("1_68csx")
 
 [node name="ArmoryBg" type="Sprite2D" parent="."]
@@ -82,6 +124,7 @@ text = "Town
 "
 
 [node name="SkilTreeBG" type="NinePatchRect" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -109,262 +152,341 @@ offset_right = 78.0
 offset_bottom = 432.0
 theme = ExtResource("6_w3p5q")
 
-[node name="Tank" type="Control" parent="SkilTreeBG"]
+[node name="Mage" type="Control" parent="SkilTreeBG"]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("6_ys5pk")
 
-[node name="HH" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="HH" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 407.75
 offset_top = 189.0
 offset_right = 425.75
 offset_bottom = 207.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2b9d1]Mystic Shock[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]Attacks have a 10% chance to Stun for 1s[/color][/font_size]"
+texture_normal = ExtResource("7_krap8")
+texture_pressed = ExtResource("7_krap8")
+texture_disabled = ExtResource("7_krap8")
 script = ExtResource("9_u168j")
 
-[node name="LL" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="LL" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 721.75
 offset_top = 189.0
 offset_right = 739.75
 offset_bottom = 207.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2b9d1]Scholar[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]Every 3 Levels, gain +1 to all stats[/color][/font_size]"
+texture_normal = ExtResource("9_g7ltd")
 script = ExtResource("9_u168j")
 
-[node name="JJ" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="JJ" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 564.75
 offset_top = 189.0
 offset_right = 582.75
 offset_bottom = 207.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2b9d1]Arcane Expansion[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]+ 30% AoE and Character Size
++ 10% HP[/color][/font_size]"
+texture_normal = ExtResource("10_ahyx8")
+texture_pressed = ExtResource("10_ahyx8")
+texture_disabled = ExtResource("10_ahyx8")
 script = ExtResource("9_u168j")
 
-[node name="KK" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="KK" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 643.75
 offset_top = 189.0
 offset_right = 661.75
 offset_bottom = 207.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2b9d1]Haste Form[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]- 30% AoE and Character Size
++ 30% Cooldown Reduction
++ 15% SPD[/color][/font_size]"
+texture_normal = ExtResource("9_g7ltd")
+texture_pressed = ExtResource("9_g7ltd")
+texture_disabled = ExtResource("9_g7ltd")
 script = ExtResource("9_u168j")
 
-[node name="RR" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="RR" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 487.5
 offset_top = 20.0
 offset_right = 505.5
 offset_bottom = 38.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=25 freq=3.5][color=#e5c05c]~| Battle Mage |~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]For every 10% of missing health, gain +10% DMG. 
+At half health, gain +25% Cooldown Reduction[/color][/font_size]"
+texture_normal = ExtResource("11_w1uo0")
+texture_pressed = ExtResource("11_w1uo0")
+texture_disabled = ExtResource("11_w1uo0")
 script = ExtResource("9_u168j")
 
-[node name="QQ" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="QQ" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 409.75
 offset_top = 20.0
 offset_right = 427.75
 offset_bottom = 38.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=25 freq=3.5][color=#e5c05c]~| Chain Reaction |~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]If a spell kills an enemy,
+another nearby enemy takes DMG equal to 30% of the overkill[/color][/font_size]"
+texture_normal = ExtResource("12_pufss")
+texture_pressed = ExtResource("12_pufss")
+texture_disabled = ExtResource("12_pufss")
 script = ExtResource("9_u168j")
 
-[node name="UU" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="UU" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 723.75
 offset_top = 20.0
 offset_right = 741.75
 offset_bottom = 38.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=25 freq=3.5][color=#e5c05c]~| Soul Leech |~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]Heals the mage for 30% of DMG dealt[/color][/font_size]"
+texture_normal = ExtResource("13_blvet")
+texture_pressed = ExtResource("13_blvet")
+texture_disabled = ExtResource("13_blvet")
 script = ExtResource("9_u168j")
 
-[node name="SS" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="SS" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 566.75
 offset_top = 20.0
 offset_right = 584.75
 offset_bottom = 38.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=25 freq=3.5][color=#e5c05c]~| Doombringer |~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]Debuffs last 200% longer[/color][/font_size]"
+texture_normal = ExtResource("14_13j3u")
+texture_pressed = ExtResource("14_13j3u")
+texture_disabled = ExtResource("14_13j3u")
 script = ExtResource("9_u168j")
 
-[node name="TT" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="TT" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 645.75
 offset_top = 20.0
 offset_right = 663.75
 offset_bottom = 38.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=25 freq=3.5][color=#e5c05c]~| Plague Cloud |~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]Creates a zone under an enemy for 5s.
+Enemies inside take 10% of the mage's DMG every second[/color][/font_size]"
+texture_normal = ExtResource("15_g5xm2")
+texture_pressed = ExtResource("15_g5xm2")
+texture_disabled = ExtResource("15_g5xm2")
 script = ExtResource("9_u168j")
 
-[node name="MM" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="MM" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 448.75
 offset_top = 103.0
 offset_right = 466.75
 offset_bottom = 121.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#9b7bb5]~ Curse Catalyst ~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]If an enemy takes DMG while under a debuff, they gain +20% Buffchance[/color][/font_size]"
+texture_normal = ExtResource("16_y3uby")
+texture_pressed = ExtResource("16_y3uby")
+texture_disabled = ExtResource("16_y3uby")
 script = ExtResource("9_u168j")
 
-[node name="DD" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="DD" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 449.0
 offset_top = 274.0
 offset_right = 474.0
 offset_bottom = 299.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2d1a2]Freezing Focus[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]+ 20% DMG against slowed enemies[/color][/font_size]"
+texture_normal = ExtResource("17_7dblu")
+texture_pressed = ExtResource("17_7dblu")
+texture_disabled = ExtResource("17_7dblu")
 script = ExtResource("9_u168j")
 
-[node name="NN" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="NN" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 528.0
 offset_top = 103.0
 offset_right = 546.0
 offset_bottom = 121.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#9b7bb5]~ Spell Collapse ~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]Explodes upon death for 75% DMG[/color][/font_size]"
+texture_normal = ExtResource("18_rf041")
+texture_pressed = ExtResource("18_rf041")
+texture_disabled = ExtResource("18_rf041")
 script = ExtResource("9_u168j")
 
-[node name="EE" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="EE" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 528.0
 offset_top = 274.0
 offset_right = 546.0
 offset_bottom = 292.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2d1a2]First Cast[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]+ 60% DMG on the first attack[/color][/font_size]"
+texture_normal = ExtResource("19_2c7cf")
+texture_pressed = ExtResource("19_2c7cf")
+texture_disabled = ExtResource("19_2c7cf")
 script = ExtResource("9_u168j")
 
-[node name="OO" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="OO" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 607.0
 offset_top = 103.0
 offset_right = 625.0
 offset_bottom = 121.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#9b7bb5]~ Curse of Shattering ~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]Affected enemies take 15% more DMG until the end of battle 
+(Vulnerability III)[/color][/font_size]"
+texture_normal = ExtResource("20_d6ndh")
+texture_pressed = ExtResource("20_d6ndh")
+texture_disabled = ExtResource("20_d6ndh")
 script = ExtResource("9_u168j")
 
-[node name="FF" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="FF" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 607.0
 offset_top = 274.0
 offset_right = 625.0
 offset_bottom = 292.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2d1a2]Mana Storm[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]For each unlocked mage:
++ 2% HP
++ 2% DMG
++ 2% Attack Speed
++ 2% SPD[/color][/font_size]"
+texture_normal = ExtResource("21_7f6gu")
+texture_pressed = ExtResource("21_7f6gu")
+texture_disabled = ExtResource("21_7f6gu")
 script = ExtResource("9_u168j")
 
-[node name="PP" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="PP" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 686.0
 offset_top = 103.0
 offset_right = 704.0
 offset_bottom = 121.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#9b7bb5]~ Suffering Feeds Me ~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]+ 20% DMG against an enemy for each debuff they have[/color][/font_size]"
+texture_normal = ExtResource("22_y7v2j")
+texture_pressed = ExtResource("22_y7v2j")
+texture_disabled = ExtResource("22_y7v2j")
 script = ExtResource("9_u168j")
 
-[node name="GG" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="GG" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 686.0
 offset_top = 274.0
 offset_right = 704.0
 offset_bottom = 292.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2d1a2]Burning Focus[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]+ 20% DMG against burning enemies[/color][/font_size]"
+texture_normal = ExtResource("23_puirr")
+texture_pressed = ExtResource("23_puirr")
+texture_disabled = ExtResource("23_puirr")
 script = ExtResource("9_u168j")
 
-[node name="AA" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="AA" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 485.5
 offset_top = 359.0
 offset_right = 503.5
 offset_bottom = 377.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#f2f2f2]Archmage[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]+ 10% DMG
+- 5% SPD[/color][/font_size]"
+texture_normal = ExtResource("9_lgsut")
+texture_pressed = ExtResource("9_lgsut")
+texture_disabled = ExtResource("9_lgsut")
 script = ExtResource("9_u168j")
 
-[node name="BB" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="BB" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 564.75
 offset_top = 359.0
 offset_right = 582.75
 offset_bottom = 377.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#f2f2f2]Hexer[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]+ 5% DMG
++ 5% CD
+- 5% SPD[/color][/font_size]"
+texture_normal = ExtResource("10_736ts")
+texture_pressed = ExtResource("10_736ts")
+texture_disabled = ExtResource("10_736ts")
 script = ExtResource("9_u168j")
 
-[node name="CC" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="CC" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 643.75
 offset_top = 359.0
 offset_right = 661.75
 offset_bottom = 377.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#f2f2f2]Oracle[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]+ 10% Buff Chance
+- 5% DMG[/color][/font_size]"
+texture_normal = ExtResource("11_duff4")
+texture_pressed = ExtResource("11_duff4")
+texture_disabled = ExtResource("11_duff4")
 script = ExtResource("9_u168j")
 
-[node name="II" type="TextureButton" parent="SkilTreeBG/Tank"]
+[node name="II" type="TextureButton" parent="SkilTreeBG/Mage"]
 layout_mode = 0
 offset_left = 485.5
 offset_top = 189.0
 offset_right = 503.5
 offset_bottom = 207.0
 scale = Vector2(2.138, 2.138)
-texture_normal = ExtResource("10_4ljj1")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("10_4ljj1")
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2b9d1]Phase Shift[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]When health drops below 50% :
+Blocks all further damage for 2s
+Then dashes backward[/color][/font_size]"
+texture_normal = ExtResource("27_f7yle")
+texture_pressed = ExtResource("27_f7yle")
+texture_disabled = ExtResource("27_f7yle")
 script = ExtResource("9_u168j")
 
 [node name="Bruiser" type="Control" parent="SkilTreeBG"]
@@ -1081,14 +1203,14 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="Mage" type="Control" parent="SkilTreeBG"]
+[node name="Tank" type="Control" parent="SkilTreeBG"]
 visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("6_ys5pk")
 
-[node name="II" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="II" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 485.5
 offset_top = 189.0
@@ -1099,7 +1221,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="HH" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="HH" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 407.75
 offset_top = 189.0
@@ -1110,7 +1232,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="LL" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="LL" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 721.75
 offset_top = 189.0
@@ -1121,7 +1243,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="JJ" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="JJ" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 564.75
 offset_top = 189.0
@@ -1132,7 +1254,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="KK" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="KK" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 643.75
 offset_top = 189.0
@@ -1143,7 +1265,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="RR" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="RR" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 487.5
 offset_top = 20.0
@@ -1154,7 +1276,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="QQ" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="QQ" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 409.75
 offset_top = 20.0
@@ -1165,7 +1287,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="UU" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="UU" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 723.75
 offset_top = 20.0
@@ -1176,7 +1298,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="SS" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="SS" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 566.75
 offset_top = 20.0
@@ -1187,7 +1309,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="TT" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="TT" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 645.75
 offset_top = 20.0
@@ -1198,7 +1320,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="MM" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="MM" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 448.75
 offset_top = 103.0
@@ -1209,7 +1331,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="DD" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="DD" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 448.75
 offset_top = 274.0
@@ -1220,7 +1342,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="NN" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="NN" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 528.0
 offset_top = 103.0
@@ -1231,7 +1353,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="EE" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="EE" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 528.0
 offset_top = 274.0
@@ -1242,7 +1364,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="OO" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="OO" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 607.0
 offset_top = 103.0
@@ -1253,7 +1375,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="FF" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="FF" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 607.0
 offset_top = 274.0
@@ -1264,7 +1386,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="PP" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="PP" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 686.0
 offset_top = 103.0
@@ -1275,7 +1397,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="GG" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="GG" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 686.0
 offset_top = 274.0
@@ -1286,7 +1408,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="AA" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="AA" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 485.5
 offset_top = 359.0
@@ -1297,7 +1419,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="BB" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="BB" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 564.75
 offset_top = 359.0
@@ -1308,7 +1430,7 @@ texture_normal = ExtResource("7_ga44u")
 texture_pressed = ExtResource("7_a5ee4")
 texture_disabled = ExtResource("7_yxysc")
 
-[node name="CC" type="TextureButton" parent="SkilTreeBG/Mage"]
+[node name="CC" type="TextureButton" parent="SkilTreeBG/Tank"]
 layout_mode = 0
 offset_left = 643.75
 offset_top = 359.0
@@ -1843,7 +1965,7 @@ offset_bottom = -164.0
 localize_numeral_system = false
 
 [node name="EmblemSlot1" type="Node2D" parent="."]
-position = Vector2(-936, -183)
+position = Vector2(-842, -364)
 
 [node name="EmblemSlot2" type="Node2D" parent="."]
 position = Vector2(-244, -196)

@@ -7,6 +7,14 @@ extends CharacterBody2D
 signal my_camp_gone()
 var dead = false
 var weight_class = "immovable"
+var debuff_duration_mult = 0.0
+var attack_effects: Array[StatusEffect] = [] 
+# 2. ÚTOK (NOVÉ) - "Když já trefím někoho"
+var on_attack_effects: Array[Callable] = []    #Chain Reaction...
+# Seznam funkcí, které mění damage PŘED odečtením životů (např. Stone Skin, Armor Buff)
+var damage_taken_modifiers: Array[Callable] = []
+# Seznam funkcí, které reagují PO zásahu (např. Thorns, Rage gain)
+var on_hit_reactions_modifiers: Array[Callable] = []
 
 func _ready() -> void: #při spuštění
 	health_bar.max_hp = HP0

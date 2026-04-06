@@ -81,3 +81,36 @@ func reset_selection():
 	is_tier_selected(1)
 	
 	print("🔄 Výběr byl resetován.")
+
+func restore_unlocked_skills(saved_icons: Array):
+	# 1. Nejdřív všechno vyresetujeme, abychom měli úplně čistý stůl
+	reset_selection()
+	
+	# 2. PROCHÁZÍME TIERY HEZKY POPŘADĚ (T1, T2, T3, T4, T5)
+	for i in range(all_groups.size()):
+		var current_group = all_groups[i]
+		var tier_number = i + 1
+		
+		# 3. Podíváme se na všechna tlačítka v tomto tieru
+		for btn in current_group:
+			# Pokud je jméno tohoto tlačítka v našem uloženém seznamu (např. ["AA", "FF"...])
+			if btn.name in saved_icons:
+				# NAŠLI JSME HO!
+				# Nasimulujeme kliknutí a funkce hezky zamkne tento tier a odemkne DALŠÍ
+				_on_button_pressed(btn, current_group, tier_number)
+				
+				# Důležité: V jednom tieru může být vybraný jen jeden skill.
+				# Takže jakmile ho najdeme a klikneme, přerušíme tento tier a jdeme na další.
+				break
+	
+	print("✨ Dovednosti úspěšně obnoveny ve správném pořadí: ", choosen_icons)
+
+# Tuto funkci zavoláš zvenku (z hlavního menu), když hráč vybere nějakou postavu
+func load_unit_tree(unit_name: String):
+	print("📂 Načítám skill tree pro jednotku: ", unit_name)
+	
+	# 1. Požádáme náš Storage (tlumočníka), aby nám našel a přeložil skilly této jednotky na AA, BB, CC...
+	var saved_codes = SkillTreeStorageGl.get_unlocked_codes_for_ui(unit_name)
+	
+	# 2. Nyní ty kódy pošleme rovnou do tvé funkce, která fyzicky odemkne tlačítka
+	restore_unlocked_skills(saved_codes)

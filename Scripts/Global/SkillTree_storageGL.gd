@@ -22,23 +22,48 @@ var on_spawn_skills: Dictionary = {
 	"Against_All_Ods": [],
 	"Crippling_Strike": [],
 	"Light_Armor": [],
+	#MAGE
+	"Archmage": [],
+	"Hexer": [],
+	"Oracle": [],
+	"Freezing_Focus": [],
+	"First_Cast": [],
+	"Mana_Storm": [],
+	"Burning_Focus": [],
+	"Mystic_Shock": [],
+	"Arcane_Expansion": [],
+	"Haste_Form": [],
+	"Scholar": [],
+	"Curse_Of_Shattering": [],
+	"Suffering_Feeds_Me": [],
+	"Chain_Reaction": [],
+	"Battle_Mage": [],
+	"Doombringer": [],
+	"Plague_Cloud": [],
+	"Soul_Leech": [],
 }
 
 var on_death_skills: Dictionary = {
 	#TANK
 	"Healing_Ground": [],
 	"Booooooom": [],
+	#MAGE
+	"Spell_Collapse": [],
 }
 
 var on_request_attack_skills: Dictionary = {
 #TANK
 	"XXXXXX": [],
 	"XXXXXXXXXXX": [],
+#MAGE
 }
 
 var on_take_hit_skills: Dictionary = {
 	#TANK
 	"Recovery": [],
+	#MAGE
+	"Phase_Shift": [],
+	"Curse_Catalyst": [],
 }
 
 var on_kill_skills: Dictionary = {
@@ -72,7 +97,29 @@ var tank_skill_map: Dictionary = { #překladový slovník z AA --> Goliath
 var scout_skill_map: Dictionary = {}
 var bruiser_skill_map: Dictionary = {}
 var marksman_skill_map: Dictionary = {}
-var mage_skill_map: Dictionary = {}
+var mage_skill_map: Dictionary = {
+	"AA": "Archmage",
+	"BB": "Hexer",
+	"CC": "Oracle",
+	"DD": "Freezing_Focus",
+	"EE": "First_Cast",
+	"FF": "Mana_Storm",
+	"GG": "Burning_Focus",
+	"HH": "Mystic_Shock",
+	"II": "Phase_Shift",
+	"JJ": "Arcane_Expansion",
+	"KK": "Haste_Form",
+	"LL": "Scholar",
+	"MM": "Curse_Catalyst",
+	"NN": "Spell_Collapse",
+	"OO": "Curse_Of_Shattering",
+	"PP": "Suffering_Feeds_Me",
+	"QQ": "Chain_Reaction",
+	"RR": "Battle_Mage",
+	"SS": "Doombringer",
+	"TT": "Plague_Cloud",
+	"UU": "Soul_Leech",
+	}
 var support_skill_map: Dictionary = {}
 
 func unlock_skill_for_unit(unit_name: String, skill_name: String):
@@ -231,3 +278,83 @@ func Support_skills(unit_name: String, incoming_list: Array):
 			unlock_skill_for_unit(unit_name, real_skill_name) #Rovnou to odemkneme!
 		else:
 			print("⚠️ Pozor, kód '", code, "' neexistuje v support_skill_map!")
+
+
+# --- PŘIDEJ DO: SkillTreeStorage.gd ---
+
+func get_unlocked_codes_for_ui(unit_name: String) -> Array:
+	var unlocked_real_skills = []
+	var ui_codes = []
+	
+	# 1. KROK: Posbíráme všechny skutečné skilly (Goliath, atd.), které už jednotka má
+	# Dáme všechny tvé slovníky do jednoho pole, ať to nemusíme vypisovat 5x
+	var all_skill_dicts = [on_spawn_skills, on_death_skills, on_request_attack_skills, on_take_hit_skills, on_kill_skills]
+	
+	for dict in all_skill_dicts:
+		for skill_name in dict.keys():
+			# Pokud má tento skill v sobě zapsanou naši jednotku, zapamatujeme si ho
+			if dict[skill_name].has(unit_name):
+				unlocked_real_skills.append(skill_name)
+				
+	# 2. KROK: Zjistíme, do jaké classy jednotka patří (abychom věděli, který slovník použít)
+	var unit_class = Global.ally_classes[unit_name]
+	var target_map = {}
+	
+	match unit_class:
+		"Tank": target_map = tank_skill_map
+		"Scout": target_map = scout_skill_map
+		"Bruiser": target_map = bruiser_skill_map
+		"Marksman": target_map = marksman_skill_map
+		"Mage": target_map = mage_skill_map
+		"Support": target_map = support_skill_map
+		
+	# 3. KROK: Přeložíme skutečná jména zpět na UI kódy (Goliath -> AA)
+	for real_skill in unlocked_real_skills:
+		for code in target_map.keys():
+			if target_map[code] == real_skill:
+				ui_codes.append(code)
+				break # Našli jsme kód pro tento skill, jdeme na další
+				
+	return ui_codes
+# --- SYSTÉM UKLÁDÁNÍ (SAVE / LOAD) ---
+
+# Tuto funkci zavoláš, když se hra ukládá. Vytvoří jeden velký balíček dat.
+func get_save_data() -> Dictionary:
+	var save_dict = {
+		"on_spawn": on_spawn_skills,
+		"on_death": on_death_skills,
+		"on_request_attack": on_request_attack_skills,
+		"on_take_hit": on_take_hit_skills,
+		"on_kill": on_kill_skills
+	}
+	return save_dict
+
+
+# Tuto funkci zavoláš po zapnutí hry (při načítání). Vrátí slovníky do původního stavu.
+func load_save_data(saved_data: Dictionary):
+	if saved_data.has("on_spawn"):
+		on_spawn_skills = saved_data["on_spawn"]
+	if saved_data.has("on_death"):
+		on_death_skills = saved_data["on_death"]
+	if saved_data.has("on_request_attack"):
+		on_request_attack_skills = saved_data["on_request_attack"]
+	if saved_data.has("on_take_hit"):
+		on_take_hit_skills = saved_data["on_take_hit"]
+	if saved_data.has("on_kill"):
+		on_kill_skills = saved_data["on_kill"]
+		
+	print("✅ Skilly byly úspěšně načteny z uložené hry!")
+	
+# PŘIDEJ DO: SkillTreeStorage.gd
+func reset_skills():
+	for key in on_spawn_skills.keys():
+		on_spawn_skills[key] = []
+	for key in on_death_skills.keys():
+		on_death_skills[key] = []
+	for key in on_request_attack_skills.keys():
+		on_request_attack_skills[key] = []
+	for key in on_take_hit_skills.keys():
+		on_take_hit_skills[key] = []
+	for key in on_kill_skills.keys():
+		on_kill_skills[key] = []
+	print("🔄 Všechny skilly byly vyresetovány!")

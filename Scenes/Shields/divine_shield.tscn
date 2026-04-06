@@ -1,36 +1,13 @@
-[gd_scene load_steps=4 format=3 uid="uid://dus4vg6n3orxw"]
+[gd_scene load_steps=2 format=3 uid="uid://dus4vg6n3orxw"]
 
 [ext_resource type="Texture2D" uid="uid://dxyw277833m3x" path="res://Pictures/Shields/unishieldholy-pixilart.png" id="1_1k5br"]
-[ext_resource type="Script" path="res://Scripts/ignari_sshield.gd" id="2_aupiy"]
-[ext_resource type="Texture2D" uid="uid://benvcve10tyvx" path="res://Pictures/UI/borderdivine-pixilart.png" id="3_a0yef"]
 
 [node name="DIVINEshield" type="TextureButton"]
-texture_normal = ExtResource("1_1k5br")
-script = ExtResource("2_aupiy")
-
-[node name="NinePatchRect" type="NinePatchRect" parent="."]
-z_index = 10
-layout_mode = 0
-offset_left = -94.0
-offset_top = -10.0
-offset_right = 47.0
-offset_bottom = 76.0
-texture = ExtResource("3_a0yef")
-
-[node name="Label" type="Label" parent="NinePatchRect"]
-layout_mode = 0
-offset_left = 7.0
-offset_top = 8.0
-offset_right = 134.0
-offset_bottom = 100.0
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-text = "Divine - Buffs
+tooltip_text = "Divine - Buffs
 Strong against:
 Skeletons 
-20%HP 20%DMG
-
-"
-horizontal_alignment = 1
+20%HP 20%DMG"
+texture_normal = ExtResource("1_1k5br")
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

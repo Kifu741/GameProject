@@ -10,7 +10,7 @@ func _ready():
 	timer.wait_time = 0.7   # prodleva 0,7 sekunda
 	timer.one_shot = true
 	add_child(timer)
-	timer.timeout.connect(_on_show_popup)
+	#timer.timeout.connect(_on_show_popup)
 
 func _on_mouse_entered() -> void:
 	timer.start()  # začne odpočet pro zobrazení

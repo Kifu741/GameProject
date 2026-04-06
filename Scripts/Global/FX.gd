@@ -94,3 +94,14 @@ func show_skill(unit: Node2D, skill_name: String, color: Color): #všechny skill
 
 func show_armor(unit: Node2D, status_name: String):
 	_spawn_text(unit, status_name, SkillTreeGl.armor_reduction_modifiers, 1.0)
+
+func show_dodge(target: Node2D):
+	# Zobrazí nápis DODGE. Dal jsem trochu větší velikost (1.2), ať to vynikne.
+	# Barvu si můžeš změnit na nějakou svou z SkillTreeGl, tady je neutrální světle šedá.
+	_spawn_text(target, "DODGE!", Color.LIGHT_GRAY, 1.0)
+
+func show_block(target: Node2D):
+# Znovu to samé pro štít
+	var text_s_emoji = "[img=16x16]res://Pictures/Icons/shield_icon.png[/img] BLOCKED!"
+	
+	_spawn_text(target, text_s_emoji, Color.SILVER, 1.0)

@@ -110,12 +110,11 @@ func _process(delta: float) -> void:
 	
 	if name_list.size() > 0 and rdy_to_attack and not Stuned and not is_attacking and not dead:
 		rdy_to_attack = false
-		if attack_count == 2: # Zautočí silně každý 3. útok
+		if attack_count % 3 == 0: # Zautočí silně každý 3. útok
 			await on_evolve()
-			attack_count = 0
 		else:
 			await attack_sequence()
-			attack_count += 1
+		attack_count += 1
 
 # --- STANDARTNÍ ÚTOK (Nový systém) ---
 func attack_sequence(): 
@@ -168,7 +167,7 @@ func take_hit(damage: float, attacker: Node) -> float:
 	
 	# 1. DODGE LOGIKA (Bez bloku)
 	if stats.dodge_chance > 0 and randf() < stats.dodge_chance:
-		Fx._spawn_text(self, "💨 DODGE!", Color.ROSY_BROWN, 1.0)
+		Fx.show_dodge(self)
 		return 0.0
 
 	# 2. VÝPOČET POŠKOZENÍ A APLIKACE MODIFIKÁTORŮ

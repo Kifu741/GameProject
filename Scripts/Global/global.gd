@@ -374,7 +374,6 @@ var level_rewards = { #MAX 1 unit, MAX 1 ITEM
 	],
 	"1": [
 		{"type": "wood", "id": "Wood", "amount": 20}, #open upgrade room
-		{"type": "summon_crystal", "id": "Basic", "amount": 15},
 	],
 	"2": [
 		{"type": "wood", "id": "Wood", "amount": 30},
@@ -621,3 +620,16 @@ func toggle_speed() -> void:
 	else:
 		Engine.time_scale = 1.0  # Návrat do normálu
 		print("▶️ Game Speed: 1x")
+
+func get_unlocked_mage_count() -> int:
+	var mage_count: int = 0
+	
+	# Projdeme všechny postavy, které už hráč vlastní
+	for character in owned_characters:
+		var char_name = character.get("name", "")
+		
+		# Podíváme se do slovníku tříd, jestli postava existuje a je to Mage
+		if ally_classes.has(char_name) and ally_classes[char_name] == "Mage":
+			mage_count += 1
+			
+	return mage_count

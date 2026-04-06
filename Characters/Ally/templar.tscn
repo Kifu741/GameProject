@@ -440,7 +440,7 @@ offset_right = 21.0
 offset_bottom = -22.0
 columns = 10
 
-[connection signal="body_entered" from="dmg_areax" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="dmg_areax" to="." method="_on_dmg_areax_body_entered"]
+[connection signal="body_entered" from="dmg_areax" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="dmg_areax" to="." method="_on_dmg_areax_body_exited"]
 [connection signal="timeout" from="AttackCD" to="." method="_on_timer_timeout"]

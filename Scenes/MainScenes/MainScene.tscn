@@ -197,7 +197,6 @@ offset_top = 125.0
 offset_right = -167.0
 offset_bottom = 183.0
 theme = ExtResource("5_4nunl")
-disabled = true
 text = "Skill Tree
 "
 script = ExtResource("10_b6seq")

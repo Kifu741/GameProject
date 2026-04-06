@@ -111,12 +111,11 @@ func _process(delta: float) -> void:
 	if name_list.size() > 0 and rdy_to_attack and not Stuned and not is_attacking and not dead:
 		rdy_to_attack = false
 		
-		if attack_count == 2 and Global.evolved_icon[stats.name] == true:
+		if attack_count % 3 == 0 and Global.evolved_icon[stats.name] == true:
 			await on_evolve()
-			attack_count = 0
 		else:
 			await attack_sequence()
-			attack_count += 1
+		attack_count += 1
 
 func attack_sequence(): 
 	idle = false
@@ -165,7 +164,7 @@ func take_hit(damage: float, attacker: Node) -> float:
 	if dead: return 0.0
 	
 	if stats.dodge_chance > 0 and randf() < stats.dodge_chance:
-		Fx._spawn_text(self, "💨 DODGE!", Color.ROSY_BROWN, 1.0)
+		Fx.show_dodge(self)
 		return 0.0
 
 	var actual_damage = damage

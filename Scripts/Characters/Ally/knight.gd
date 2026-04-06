@@ -115,6 +115,7 @@ func _process(delta: float) -> void:
 			await  on_evolve()
 		else:
 			await attack_sequence()
+		attack_count += 1
 
 func attack_sequence(): #prikaz utok
 	can_block = false
@@ -132,8 +133,7 @@ func attack_sequence(): #prikaz utok
 	idle = true
 	is_attacking = false
 	can_block = true
-	attack_count += 1
-	
+
 func range_set_up(new_range: float):
 	# Získáme hodnotu (např. 100 pro enemy, -100 pro ally)
 	var checked_range = additional_for_range(new_range)
@@ -185,7 +185,7 @@ func take_hit(damage: float, attacker: Node) -> float:
 	
 	# 1. OBRANNÁ LOGIKA (Dodge/Block) - Pokud projde, vracíme 0
 	if stats.dodge_chance > 0 and randf() < stats.dodge_chance:
-		Fx._spawn_text(self, "💨 DODGE!", Color.ROSY_BROWN, 1.0)
+		Fx.show_dodge(self)
 		return 0.0
 	if block_attack() == true:
 		_perform_block_sequence()
@@ -226,7 +226,7 @@ func _perform_block_sequence():
 		change_to_special_animation()
 		special_animation.play()
 		await special_animation.animation_finished
-		Fx._spawn_text(self,"🛡️ BLOCKED!", Color.GRAY, 1.0)
+		Fx.show_block(self)
 		change_to_walk_animation()
 		resume_timer()
 		can_block = true
@@ -368,4 +368,3 @@ func on_evolve() -> void: #POWER ATTACK
 	# --- ÚKLID ---
 	# Po útoku smažeme dočasný Burn, aby ho nedával i základními útoky
 	attack_effects.erase(evolve_burn)
-	attack_count += 1

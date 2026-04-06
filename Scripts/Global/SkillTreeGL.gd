@@ -11,6 +11,7 @@ const BREAKGUARD_AURA = preload("res://Scenes/SkillTree/Skils/breakguard_aura.ts
 const BOOOOOM_RANGE = preload("res://Scenes/SkillTree/Skils/boooom_range.tscn")
 const ARROWPROOF_RANGE = preload("res://Scenes/SkillTree/Skils/arrowproof_range.tscn")
 const AGGAINST_ALL_ODS_RANGE = preload("res://Scenes/SkillTree/Skils/against_all_ods_range.tscn")
+const SPELL_COLLAPSE = preload("res://Scenes/SkillTree/Skils/spell_collapse_range.tscn")
 
 const dmg_color = Color.WHITE
 const crit_execute = Color.DARK_RED
@@ -41,10 +42,6 @@ func skill_tree_prock_on_spawn(unit):
 		# Pokud je jméno jednotky zapsané v poli u tohoto skillu...
 		if SkillTreeStorageGl.on_spawn_skills[skill].has(u_name):
 			call(skill, unit) # ...tak se skill okamžitě spustí!
-	#PRO TESTOVANI
-	Hexer(unit)
-	Oracle(unit)
-	
 
 func skill_tree_prock_on_death(unit):
 	var u_name = unit.stats.name
@@ -76,6 +73,8 @@ func request_attack_to_Combat_Manager(attacker: Node, targets: Array, damage_amo
 	var new_damage = damage_amount #bez uprav
 	var new_effects = effects #bez uprav
 	#prostor na úpravy útoků skrze SkillTree
+	if attacker.is_in_group("First_Cast") and attacker.attack_count == 0:
+		new_damage *= 1.6
 	var new_result = CombatManager.request_attack(new_attacker,new_targets,new_damage,new_effects) #závěr funkce, posílá dál do CombatManageru
 	#life steal funkce zde
 	#sem if pokud udela jednotka kill, tedy: if kill v new_result, pak zavolej funkci ze 
@@ -124,6 +123,53 @@ func grant_armor_to_unit(unit: Node, incoming_tier: int):
 		4: Fx.show_armor(unit,"Armor IV")
 		5: Fx.show_armor(unit,"Armor V")
 	print("🛡️ Jednotka ", unit.name, " má nyní Armor Tier, ze SkillTreeGL ", final_tier)
+
+func spawn_damage_zone(spawn_pos: Vector2, dps: float, duration: float, attacker: Node) -> void:
+	# 1. Vytvoříme samotnou zónu (Area2D)
+	var zone = Area2D.new()
+	zone.global_position = spawn_pos
+	
+	# 2. Dáme jí tvar kruhu (poloměr 60 pixelů - uprav si podle potřeby)
+	var shape_node = CollisionShape2D.new()
+	var circle = CircleShape2D.new()
+	circle.radius = 60.0 
+	shape_node.shape = circle
+	zone.add_child(shape_node)
+	
+	# 3. Časovač pro "tikání" poškození každou vteřinu
+	var tick_timer = Timer.new()
+	tick_timer.wait_time = 1.0
+	tick_timer.autostart = true
+	zone.add_child(tick_timer)
+	
+	# 4. Časovač pro životnost zóny (za 5s zmizí)
+	var death_timer = Timer.new()
+	death_timer.wait_time = duration
+	death_timer.one_shot = true
+	death_timer.autostart = true
+	zone.add_child(death_timer)
+	
+	# 5. Přidáme zónu do hry (do hlavní scény)
+	get_tree().current_scene.add_child(zone)
+	
+	# --- LOGIKA TIKÁNÍ (Co se stane každou vteřinu) ---
+	tick_timer.timeout.connect(func():
+		# Najdeme všechno, co v zóně zrovna stojí
+		var overlapping_bodies = zone.get_overlapping_bodies()
+		
+		for body in overlapping_bodies:
+			# Zkontrolujeme, jestli je to živá jednotka a umí dostat ránu
+			if is_instance_valid(body) and not body.get("dead") and body.has_method("take_hit") and body.is_in_group("Enemy"):
+				body.take_hit(dps,attacker)
+				Fx.show_damage(body,dps,false)
+				#CombatManager.request_attack(attacker,[body],dps,[])
+					# Fx._spawn_text(body, "Zone DMG", Color.PURPLE, 0.8) # Volitelný efekt
+	)
+	
+	# --- LOGIKA SMRTI (Zóna zmizí) ---
+	death_timer.timeout.connect(func():
+		zone.queue_free()
+	)
 
 #---TANK CLASS---
 func Goliath(unit: Node):
@@ -308,3 +354,228 @@ func Oracle(unit: Node):
 	unit.Buff_chance *= 1.10
 	unit.DMG = unit.DMG * 0.95
 	Fx.show_skill(unit,"Oracle",mage_class_color)
+
+func Burning_Focus(unit: Node):
+	unit.add_to_group("Burning_Focus")
+	Fx.show_skill(unit,"Burning Focus",offensive_buff)
+
+func Freezing_Focus(unit: Node):
+	unit.add_to_group("Freezing_Focus")
+	Fx.show_skill(unit,"Freezing Focus",offensive_buff)
+
+func First_Cast(unit: Node):
+	unit.add_to_group("First_Cast")
+	Fx.show_skill(unit,"First Cast",offensive_buff)
+
+func Mystic_Shock(unit: Node):
+	unit.attack_effects.append(StatusEffect.new("stun", 1,1,0.1*(1+unit.Buff_chance),"Mystic Shock"))
+	Fx.show_skill(unit,"Mystic Shock",heavy_cc)
+
+func Arcane_Expansion(unit: Node):
+	unit.scale *= 1.3
+	unit.HP0 *= 1.10
+	unit.HP *= 1.10
+	Fx.show_skill(unit,"Arcana Expansion",deffensive_buff)
+
+func Haste_Form(unit: Node):
+	unit.scale *= 0.7
+	unit.CD *= 0.7
+	unit.SPEED *= 0.85
+	Fx.show_skill(unit,"Haste Form",offensive_buff)
+
+func Suffering_Feeds_Me(unit: Node):
+	unit.add_to_group("Suffering_Feeds_Me")
+	Fx.show_skill(unit,"Suffering Feeds Me",debuff_light_cc)
+
+func Phase_Shift(unit: Node):
+	if unit.HP < unit.HP0/2:
+		if unit.get_meta("phase_shift_prock", false):
+			print("Už se Phase Shift jednou procnulo")
+		else:
+			unit.set_meta("phase_shift_prock", true)
+			BuffManager.apply_immunity(unit, 2, 1)
+			var immunity_timer = unit.get_meta("immunity_timer", null)
+			#Pokud se imunita úspěšně aplikovala, počkáme na její konec
+			if immunity_timer != null:
+				await immunity_timer.timeout 
+			#Kód se sem dostane AŽ PO skončení imunity (za ~2 vteřiny)
+			# Musíme se ujistit, že jednotka mezitím neumřela (např. na starý Burn nebo jed)
+			if is_instance_valid(unit) and "dead" in unit and not unit.dead:
+				#Odskok dozadu
+				var skok_vzdalenost = 70 # Uprav si podle toho, jak daleko má skočit
+				if unit.is_in_group("Ally"):
+					unit.position.x += skok_vzdalenost  # Spojenci uskočí doprava
+				elif unit.is_in_group("Enemy"):
+					unit.position.x -= skok_vzdalenost  # Nepřátelé uskočí doleva
+				Fx.show_skill(unit, "Phase Shift", deffensive_buff)
+
+func Curse_Catalyst(unit: Node):
+	if BuffManager.get_debuff_count(unit) > 0:
+		if unit.Buff_chance < 0.8:
+			unit.Buff_chance += 0.2
+			if unit.dead == false: Fx.show_skill(unit,"Curse Catalyst",debuff_light_cc)
+		else:
+			unit.Buff_chance = 1
+
+func Spell_Collapse(unit: Node):
+	var center_node = unit.get_node_or_null("CollisionShape2D") #hledame stred jednotky
+	if center_node == null:
+		center_node = unit
+	else:
+		var aura_instance = SPELL_COLLAPSE.instantiate()  #pojistka aby nemohla mít auru dvakrát
+		center_node.add_child(aura_instance)
+		await get_tree().create_timer(0.05).timeout
+		for in_range_unit in aura_instance.units_in_range:
+			Fx.show_skill(unit,"Spell Collapse",crit_execute)
+			CombatManager.request_attack(unit,[in_range_unit],unit.DMG*0.75,[])
+
+func Curse_Of_Shattering(unit: Node):
+	unit.add_to_group("Curse_Of_Shattering")
+	#Fx v Combat Manageru
+
+func Soul_Leech(unit: Node):
+	unit.life_steal += 30
+	Fx.show_skill(unit,"Soul Leech",deffensive_buff)
+
+func Plague_Cloud(unit: Node):
+	unit.add_to_group("Plague_Cloud")
+	Fx.show_skill(unit,"Plague Cloud",debuff_light_cc)
+
+func Battle_Mage(unit: Node):
+	# 1. Rovnou jednotce vytvoříme meta proměnné
+	unit.set_meta("last_battle_mage_dmg", 0.0)
+	unit.set_meta("battle_mage_cd_active", false)
+	# NOVÁ META: Pamatuje si, kolik bonusových stacků zrovna má
+	unit.set_meta("battle_mage_stacks", 0) 
+	
+	# Vytvoříme hlídače, který zkontroluje HP 2x za vteřinu (0.5s)
+	var watcher = Timer.new()
+	watcher.wait_time = 0.5
+	watcher.autostart = true
+	unit.add_child(watcher)
+	
+	watcher.timeout.connect(func():
+		# Kontrola, zda jednotka nezemřela (abychom neupravovali mrtvolu)
+		if not is_instance_valid(unit) or unit.get("dead"):
+			watcher.queue_free() # Smažeme hlídače
+			return
+			
+		# --- LOGIKA POŠKOZENÍ (+10% za 10% chybějícího HP) ---
+		var missing_hp_percent = 1.0 - (unit.HP / unit.HP0)
+		var stacks = int(missing_hp_percent / 0.1) # Kolik desítek % chybí
+		
+		# --- NOVÁ LOGIKA PRO FX TEXT ---
+		var stare_stacky = unit.get_meta("battle_mage_stacks", 0)
+		
+		# Pokud se počet stacků změnil (dostal ránu a klesl pod další 10% hranici)
+		if stacks != stare_stacky:
+			# Pokud má VÍCE stacků než předtím (aby to nespamovalo, když ho někdo vyléčí)
+			if stacks > stare_stacky:
+				# Tady zavoláš svůj oblíbený FX efekt. Můžeš ukázat i přesné procento!
+				var text_bonusu = "Battle Mage +" + str(stacks * 10) + "%"
+				# Fx._spawn_text(unit, text_bonusu, Color.RED, 1.0)
+				Fx.show_skill(unit, text_bonusu, offensive_buff) # Zvol si ten svůj
+				
+			# Aktualizujeme meta proměnnou, ať to nepíše každého půl sekundy
+			unit.set_meta("battle_mage_stacks", stacks)
+		# -------------------------------
+		
+		# Vytáhneme si ten STARÝ bonus z meta proměnné
+		var stary_bonus = unit.get_meta("last_battle_mage_dmg", 0.0)
+		
+		# Nejdřív odečteme ten starý bonus (vrátíme DMG do čistého základu)
+		unit.DMG -= stary_bonus
+		
+		# Spočítáme NOVÝ bonus z toho čistého základu
+		var novy_bonus = unit.DMG * (stacks * 0.10)
+		# Přičteme ho k poškození a uložíme ho do meta proměnné pro příště!
+		unit.DMG += novy_bonus
+		unit.set_meta("last_battle_mage_dmg", novy_bonus)
+
+		
+		# --- LOGIKA COOLDOWNU (+25% rychlosti při 50% HP) ---
+		# Zjistíme z meta, jestli už je bonus aktivní
+		var je_cd_aktivni = unit.get_meta("battle_mage_cd_active", false)
+		
+		if unit.HP <= (unit.HP0 / 2.0):
+			# Pokud kleslo HP pod polovinu a bonus ještě NENÍ aktivní
+			if not je_cd_aktivni:
+				unit.set_meta("battle_mage_cd_active", true)
+				
+				# TADY UPRAV PODLE SVÉ PROMĚNNÉ PRO RYCHLOST ÚTOKU
+				# unit.attack_speed *= 1.25 
+				print(unit.DMG," DMG ", unit.name)
+				
+				# I sem můžeš hodit FX text, když zapne tuhle fázi!
+				# Fx.show_skill(unit, "RAGE!", offensive_buff)
+		else:
+			# Pokud se jednotka vyléčila nad 50% a bonus JE aktivní
+			if je_cd_aktivni:
+				unit.set_meta("battle_mage_cd_active", false)
+				# VRÁTÍME ZPĚT DO NORMÁLU
+				# unit.attack_speed /= 1.25 
+	)
+
+func Chain_Reaction(unit: Node):
+	# Napíchneme se na její útoky
+	var chain_callable = Callable(self, "_on_unit_attacked_chain_reaction")
+	if not unit.on_attack_effects.has(chain_callable):
+		unit.on_attack_effects.append(chain_callable)
+
+func _on_unit_attacked_chain_reaction(result: Dictionary, attacker: Node) -> void:
+	# Pokud útok nikoho nezabil, rovnou končíme
+	if not result.has("killed_targets") or result["killed_targets"].is_empty():
+		return
+		
+	# POJISTKA PROTI NEKONEČNÉ SMYČCE (zabrání pádu hry!)
+	# Zkontrolujeme, jestli tohle už náhodou není ten odražený útok
+	if attacker.get_meta("is_chaining", false) == true:
+		return 
+		
+	# --- NAJDEME NOVÝ CÍL ---
+	# Tady předpokládám, že chceš trefit nepřátele (uprav si podle toho, na koho jednotka útočí)
+	var all_enemies = get_tree().get_nodes_in_group("Enemy")
+	var valid_targets = []
+	
+	for e in all_enemies:
+		# Vyfiltrujeme mrtvoly a ty, které jsme právě teď zabili
+		if is_instance_valid(e) and not e.get("dead") and not e in result["killed_targets"]:
+			valid_targets.append(e)
+			
+	# --- PROVEDEME CHAIN REACTION ---
+	if valid_targets.size() > 0:
+		var new_target = valid_targets.pick_random() # Vezme náhodného přeživšího
+		
+		# Spočítáme si 50% poškození (bereme základní DMG útočníka)
+		var chain_dmg = attacker.DMG * 0.30
+		
+		# Vizuální efekt
+		Fx.show_skill(attacker, "CHAIN REACTION!", offensive_buff)
+		
+		# ZAPNEME POJISTKU: Řekneme jednotce, že teď dělá Chain útok
+		attacker.set_meta("is_chaining", true)
+		
+		# Provedeme útok! 
+		CombatManager.request_attack(attacker, [new_target], chain_dmg, [])
+		
+		# VYPNEME POJISTKU: Aby její další normální útoky zase mohly chainovat
+		attacker.set_meta("is_chaining", false)
+
+func Doombringer(unit: Node):
+	unit.debuff_duration_mult *= 2.0
+	Fx.show_skill(unit,"Doombringer",debuff_light_cc)
+
+func Scholar(unit: Node):
+	unit.HP0 += unit.stats.HP * 0.1 * int(Global.postavy[unit.stats.name] / 3)
+	unit.DMG += unit.stats.DMG * 0.1 * int(Global.postavy[unit.stats.name] / 3)
+	Fx.show_skill(unit,"Scholar",mage_class_color)
+
+func Mana_Storm(unit: Node):
+	var unlocked_mage_count: int = Global.get_unlocked_mage_count()
+	unit.HP0 *= 1 +(0.02 * unlocked_mage_count) 
+	unit.HP *= 1 +(0.02 * unlocked_mage_count) 
+	unit.DMG *= 1 +(0.02 * unlocked_mage_count) 
+	unit.SPEED *= 1 +(0.02 * unlocked_mage_count) 
+	unit.CD /= 1 +(0.02 * unlocked_mage_count) 
+	var text = "Mana Storm: " + str(unlocked_mage_count) + "x"
+	Fx.show_skill(unit,text,deffensive_buff)

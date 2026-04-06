@@ -11,16 +11,14 @@
 [ext_resource type="Texture2D" uid="uid://d3a5h6pqh2vlt" path="res://Pictures/Items/MissingUnit.png" id="9_bfg6u"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_464sv"]
-font_size = 40
-font_color = Color(0, 0, 0, 1)
+font_size = 30
 
 [sub_resource type="LabelSettings" id="LabelSettings_l2ceu"]
-font_size = 40
+font_size = 30
 
 [sub_resource type="LabelSettings" id="LabelSettings_na4tk"]
-line_spacing = -3.0
-font_size = 30
-font_color = Color(0, 0, 0, 1)
+line_spacing = -10.0
+font_size = 23
 
 [node name="UpgradeRoom" type="Control"]
 layout_mode = 3
@@ -161,30 +159,29 @@ anchor_left = 0.16
 anchor_top = 0.075
 anchor_right = 0.16
 anchor_bottom = 0.075
-offset_left = -273.0
-offset_top = -470.55
-offset_right = -194.0
-offset_bottom = -430.55
+offset_left = -351.0
+offset_top = -479.55
+offset_right = -272.0
+offset_bottom = -417.05
 label_settings = SubResource("LabelSettings_464sv")
 horizontal_alignment = 1
 
 [node name="Label2" type="Label" parent="."]
-modulate = Color(0, 0, 0, 1)
 layout_mode = 0
-offset_left = -253.0
-offset_top = -371.0
-offset_right = -174.0
-offset_bottom = -331.0
+offset_left = -331.0
+offset_top = -383.0
+offset_right = -252.0
+offset_bottom = -320.5
 label_settings = SubResource("LabelSettings_l2ceu")
 horizontal_alignment = 1
 
 [node name="Wood-pixilart" type="Sprite2D" parent="."]
-position = Vector2(-286, -352)
+position = Vector2(-208, -355)
 scale = Vector2(3, 3)
 texture = ExtResource("4_76q6k")
 
 [node name="Wood-pixilart2" type="Sprite2D" parent="."]
-position = Vector2(-290, -438)
+position = Vector2(-208, -439)
 scale = Vector2(3, 3)
 texture = ExtResource("4_76q6k")
 
@@ -200,20 +197,21 @@ script = ExtResource("8_t4g8s")
 
 [node name="Label3" type="Label" parent="."]
 layout_mode = 0
-offset_left = -402.0
-offset_top = -467.0
-offset_right = -337.0
-offset_bottom = -402.0
-text = "You 
+offset_left = -400.0
+offset_top = -476.0
+offset_right = -346.0
+offset_bottom = -385.0
+text = "You
 own:"
 label_settings = SubResource("LabelSettings_na4tk")
 
 [node name="Label4" type="Label" parent="."]
 layout_mode = 0
-offset_left = -402.0
-offset_top = -386.0
-offset_right = -325.0
-offset_bottom = -321.0
+offset_left = -400.0
+offset_top = -393.0
+offset_right = -323.0
+offset_bottom = -328.0
+theme_override_colors/font_outline_color = Color(0, 0.741176, 0.737255, 1)
 text = "You 
 need:"
 label_settings = SubResource("LabelSettings_na4tk")

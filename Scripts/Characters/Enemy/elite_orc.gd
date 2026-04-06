@@ -43,9 +43,9 @@ extends Node2D
 @onready var actual_animation_frame: int = 0
 @onready var unStuned = false
 
+
 # --- SPECIFIKA ELITE ORCA ---
 var attack_count: int = 0 # Počítání Multi hitu
-var LS_attack_counter: int = 0 # Počítání Lifestealu
 @export var LifeSteal: int = 100
 @onready var real_LS: float = 0
 
@@ -115,16 +115,13 @@ func _process(delta: float) -> void:
 		rdy_to_attack = false
 		
 		# SPECIFIKUM ELITE ORCA: Lifesteal a Multi Hit cyklus
-		if LS_attack_counter == 2 and Global.evolved_icon[stats.name] == true: 
+		if attack_count % 3 == 0 and Global.evolved_icon[stats.name] == true: 
 			await life_steal_attack()
-			LS_attack_counter = 0
-		elif attack_count == 3: 
+		elif attack_count % 4 == 0: 
 			await multi_hit()
-			attack_count = 0
 		else:
 			await attack_sequence()
-			attack_count += 1
-			LS_attack_counter += 1
+		attack_count += 1
 
 # --- STANDARTNÍ ÚTOK (Nový systém) ---
 func attack_sequence(): 
@@ -217,7 +214,7 @@ func take_hit(damage: float, attacker: Node) -> float:
 	
 	# 1. DODGE LOGIKA (Bez bloku)
 	if stats.dodge_chance > 0 and randf() < stats.dodge_chance:
-		Fx._spawn_text(self, "💨 DODGE!", Color.ROSY_BROWN, 1.0)
+		Fx.show_dodge(self)
 		return 0.0
 
 	# 2. VÝPOČET POŠKOZENÍ A APLIKACE MODIFIKÁTORŮ
@@ -343,7 +340,7 @@ func play_hit_flash():
 	var tween := get_tree().create_tween()
 	tween.tween_property(mat, "shader_parameter/flash_amount", 0.45, 0.05) 
 	tween.chain()
-	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1).
+	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.1)
 	
 func apply_item_bonuses():
 	var bonuses = ItemManager.get_item_bonus_for(stats.name)

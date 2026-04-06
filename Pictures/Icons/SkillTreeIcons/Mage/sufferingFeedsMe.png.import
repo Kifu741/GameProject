@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdb56bsy7h23p"
-path="res://.godot/imported/ikona-mage01.png-cf44d1b57c4e72867ff480bc1896c83e.ctex"
+uid="uid://77remwyjbbtx"
+path="res://.godot/imported/sufferingFeedsMe.png-ab3b50d64a210d50a4a21f1a3264d899.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Pictures/Icons/SkillTreeIcons/Mage/ikona-mage01.png"
-dest_files=["res://.godot/imported/ikona-mage01.png-cf44d1b57c4e72867ff480bc1896c83e.ctex"]
+source_file="res://Pictures/Icons/SkillTreeIcons/Mage/sufferingFeedsMe.png"
+dest_files=["res://.godot/imported/sufferingFeedsMe.png-ab3b50d64a210d50a4a21f1a3264d899.ctex"]
 
 [params]
 

@@ -66,6 +66,29 @@ func request_attack(attacker: Node, targets: Array, damage_amount: float, effect
 			var faction_mult = get_faction_multiplier(attacker, target)
 			current_target_damage *= faction_mult
 			# --- FRAKCE LOGIKA KONEC ---
+			
+			# --- SKILL TREE LOGIKA ZAČÁTEK---
+			if attacker.is_in_group("Burning_Focus") and target in BuffManager.Burning:
+				current_target_damage *= 1.20
+			if attacker.is_in_group("Freezing_Focus") and target in BuffManager.Slowed:
+				current_target_damage *= 1.20
+			if attacker.is_in_group("Suffering_Feeds_Me"):
+				current_target_damage *= (1 + 0.2*BuffManager.get_debuff_count(target))
+			if attacker.is_in_group("Curse_Of_Shattering"):
+				if not target.damage_taken_modifiers.has(Modifiers.vulnerability_III_math):
+					target.damage_taken_modifiers.append(Modifiers.vulnerability_III_math)
+					Fx.show_skill(target,"Curse Of Shattering",SkillTreeGl.armor_debuff_modifiers)
+			if attacker.is_in_group("Plague_Cloud"):
+				SkillTreeGl.spawn_damage_zone(target.global_position,attacker.DMG/10,5,attacker)
+			# --- SKILL TREE LOGIKA KONEC---
+			
+			#Imunita z BuffManageru
+			if target in BuffManager.Immunity:
+				current_target_damage *= 0
+				if randf() < 0.001:
+					Fx._spawn_text(target, "Gwen Is Immune!", Color.GOLDENROD, 1.0)
+				else:
+					Fx._spawn_text(target, "IMMUNITY!", Color.GOLDENROD, 1.0)
 			# 2. ZÍSKÁNÍ SKUTEČNÉHO DMG Voláme take_hit a uložíme si, kolik to reálně ubralo
 			var dealt_amount = 0.0
 			if target.has_method("take_hit"):
@@ -75,6 +98,18 @@ func request_attack(attacker: Node, targets: Array, damage_amount: float, effect
 			combat_result["total_damage"] += dealt_amount
 			combat_result["hit_count"] += 1
 			
+			# --- LIFESTEAL LOGIKA ZAČÁTEK ---
+			# Zkontrolujeme, zda útočník přežil svůj vlastní útok (např. neumřel na trny/reflect)
+			if is_instance_valid(attacker) and not attacker.get("dead"):
+				# Zkontrolujeme, zda má útočník 'stats' a v nich 'lifesteal'
+				if "life_steal" in attacker:
+					var lsteal_amount = attacker.life_steal / 100
+					# Pokud má lifesteal větší než 0 a reálně dal nějaký damage
+					if lsteal_amount > 0.0 and dealt_amount > 0.0:
+						var healed_hp = dealt_amount * lsteal_amount
+						print("AAC")
+						# Voláme tvoji existující heal funkci z BuffManageru!
+						BuffManager.heal(attacker, int(healed_hp)) # int() to zaokrouhlí na celá čísla, pokud to heal vyžaduje
 			# Pokud cíl zemřel, přidáme ho na seznam "trofejí"
 			if target.dead: 
 				combat_result["killed_targets"].append(target)
@@ -97,15 +132,20 @@ func apply_effects(target: Node, effects: Array, attacker: Node):
 		if randf() <= effect.chance:
 			match effect.type:
 				"slow":
-					BuffManager.apply_slow(target, target.stats.speed, effect.power, effect.duration, 1.0)
+		# Zkontrolujeme, zda má cíl 'stats', zda 'stats' nejsou prázdné a zda v nich je 'speed'
+					if "stats" in target and target.stats != null and "speed" in target.stats:
+						BuffManager.apply_slow(target, target.stats.speed, effect.power, effect.duration, 1.0)
 				"burn":
-					BuffManager.apply_burn(target, target.stats.HP, effect.power, effect.duration, 1.0)
+					if "stats" in target and target.stats != null and "HP" in target.stats:
+						BuffManager.apply_burn(target, target.stats.HP, effect.power, effect.duration, 1.0)
 				"stun":
-					BuffManager.apply_stun(target, effect.duration, 1.0)
+		# U stunu nepotřebujeme staty, stačí nám ověřit, že samotný target pořád platí a existuje
+					if is_instance_valid(target):
+						BuffManager.apply_stun(target, effect.duration, 1.0)
 				"weak":
-					BuffManager.apply_weak(target, target.stats.Dmg, effect.power, effect.duration, 1.0)
-			
-			print("✅ Aplikován efekt: ", effect.type, " na ", effect.duration, "s")
+					if "stats" in target and target.stats != null and "Dmg" in target.stats:
+						BuffManager.apply_weak(target, target.stats.Dmg, effect.power, effect.duration, 1.0)
+						print("✅ Aplikován efekt: ", effect.type, " na ", effect.duration, "s")
 
 func get_faction_multiplier(attacker: Node, target: Node) -> float:
 	var final_multiplier: float = 1.0
@@ -139,12 +179,12 @@ func apply_global_knockback(attacker: Node2D, target: Node2D, base_force: float,
 	var multiplier: float = 1.0
 	var weight = ""
 	# Pokud cíl nemá proměnnou weight_class, bere se automaticky "immovable"
-	if target.has_meta("weight"):
+# Zeptáme se, jestli má jednotka v sobě PROMĚNNOU "weight_class"
+	if "weight_class" in target:
 		weight = target.weight_class
 	else:
 		weight = "immovable"
-		print("Z Combat Manageru dostal: ",target," immovable status, protoze ho neměl" )
-	
+		print("Z Combat Manageru dostal: ", target.name, " immovable status, protoze ho neměl")
 	match weight:
 		"light":
 			multiplier = 1.5   # Lehká jednotka odletí o 50 % dál

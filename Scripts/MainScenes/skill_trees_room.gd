@@ -127,12 +127,14 @@ func _process(delta):
 	if vybrany_zmena == true:
 		print("+")
 		visible_skill_tree_class(Global.ally_classes[vybrany])
+		$SkilTreeBG/Mage.load_unit_tree(vybrany)
 		vybrany_zmena =  false
 	
 
 func _on_button_3_pressed() -> void:
 	Global.in_upgrade = false
 	get_tree().change_scene_to_file("res://Scenes/MainScenes/MainScene.tscn")
+	GameSaveGl.save_game()
 
 func move_icon_to_slot(clicked_icon: TextureButton) -> void:
 	if selected_container.get_child_count() == 0:
@@ -189,7 +191,10 @@ func _on_button_pressed() -> void: #spusti se cervenym tlacitkem kdyz se zavira 
 		sending_array.append(vybrany)
 		SkillTreeStorageGl.incoming_list = sending_array
 		print(sending_array, " sending_array")
-	$SkilTreeBG/Tank.reset_selection()
+	reset_all_skills()
+	emblem_slot1.visible = false
+	emblem_slot2.visible = false
+	
 
 func get_clear_name(icon_name_array:Array):
 	var clear_array = []
@@ -205,3 +210,14 @@ func visible_skill_tree_class(Class:String):
 		get_node("SkilTreeBG/" + class1).visible = false
 	get_node("SkilTreeBG/" + Class).visible = true
 	print("ted je videt jen:",Class)
+	emblem_slot1.visible = true
+	emblem_slot2.visible = true
+
+func reset_all_skills():
+	$SkilTreeBG/Tank.reset_selection()
+	$SkilTreeBG/Mage.reset_selection()
+	$SkilTreeBG/Scout.reset_selection()
+	$SkilTreeBG/Support.reset_selection()
+	$SkilTreeBG/Marksman.reset_selection()
+	$SkilTreeBG/Bruiser.reset_selection()
+	

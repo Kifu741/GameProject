@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bpldk5f6wivsl"]
+
+[ext_resource type="Script" path="res://Scripts/Skills/spell_collapse_range.gd" id="1_v68ox"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gh37o"]
+radius = 30.0
+height = 70.0
+
+[node name="Spell_collapse_range" type="Area2D"]
+script = ExtResource("1_v68ox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_gh37o")

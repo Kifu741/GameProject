@@ -179,7 +179,7 @@ func take_hit(damage: float, attacker: Node) -> float:
 	
 	# 1. OBRANNÁ LOGIKA (Dodge/Block) - Pokud projde, vracíme 0
 	if stats.dodge_chance > 0 and randf() < stats.dodge_chance:
-		Fx._spawn_text(self, "💨 DODGE!", Color.ROSY_BROWN, 1.0)
+		Fx.show_dodge(self)
 		return 0.0
 	if block_attack() == true:
 		_perform_block_sequence()
@@ -266,10 +266,10 @@ func change_to_death_animation():
 	#on_evolve_animation.visible = false
 	buffcontainer.visible = false
 	walk_animation.visible = false
+	attack_animation.stop()
 	attack_animation.visible = false
 	idle_animation.visible = false
 	current_animation = $DeathAnimation
-	attack_animation.stop()
 	death_animation.visible = true
 	death_animation.play()
 	await death_animation.animation_finished
@@ -310,7 +310,7 @@ func _perform_block_sequence():
 		change_to_special_animation()
 		special_animation.play()
 		await special_animation.animation_finished
-		Fx._spawn_text(self,"🛡️ BLOCKED!", Color.GRAY, 1.0)
+		Fx.show_block(self)
 		change_to_walk_animation()
 		resume_timer()
 		can_block = true

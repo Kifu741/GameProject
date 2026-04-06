@@ -37,9 +37,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -548.0
+offset_left = -578.0
 offset_top = -103.0
-offset_right = -55.0
+offset_right = -108.0
 offset_bottom = 316.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -57,8 +57,8 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -35.0
-offset_top = 10.0
+offset_left = -81.0
+offset_top = 16.0
 offset_right = 209.0
 offset_bottom = 316.0
 grow_horizontal = 2
@@ -86,11 +86,11 @@ anchor_left = -6.36
 anchor_top = -2.857
 anchor_right = 0.904
 anchor_bottom = 0.358
-offset_left = -524.0
-offset_top = -84.0
-offset_right = -72.0
-offset_bottom = 410.0
-theme_override_constants/h_separation = 15
+offset_left = -561.0
+offset_top = -85.0
+offset_right = -109.0
+offset_bottom = 409.0
+theme_override_constants/h_separation = 12
 theme_override_constants/v_separation = 10
 columns = 4
 script = ExtResource("2_s0l17")
@@ -98,10 +98,10 @@ script = ExtResource("2_s0l17")
 [node name="SelectedContainer" type="HBoxContainer" parent="."]
 z_index = 1
 layout_mode = 0
-offset_left = 42.0
-offset_top = 27.0
-offset_right = 141.0
-offset_bottom = 97.0
+offset_left = 14.0
+offset_top = 29.0
+offset_right = 113.0
+offset_bottom = 99.0
 localize_numeral_system = false
 mouse_filter = 2
 
@@ -112,167 +112,169 @@ zoom = Vector2(1.4, 1.4)
 [node name="Button" type="Button" parent="."]
 layout_mode = 0
 offset_left = 43.0
-offset_top = -43.0
+offset_top = -44.0
 offset_right = 206.0
-offset_bottom = 5.0
+offset_bottom = 14.0
 text = "Items"
 
 [node name="MissingUnit" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 43.0
-offset_top = 27.0
-offset_right = 143.0
-offset_bottom = 97.0
+offset_left = 14.0
+offset_top = 29.0
+offset_right = 114.0
+offset_bottom = 99.0
 texture_normal = ExtResource("17_stbw8")
 
 [node name="MissingItem1" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 6.00001
-offset_top = 108.0
-offset_right = 24.0
-offset_bottom = 126.0
+offset_left = -65.0
+offset_top = 31.0
+offset_right = -47.0
+offset_bottom = 49.0
 scale = Vector2(3.4, 3.4)
 texture_normal = ExtResource("18_817cw")
 
 [node name="MissingItem2" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 116.0
-offset_top = 108.0
-offset_right = 134.0
-offset_bottom = 126.0
+offset_left = 130.0
+offset_top = 31.0
+offset_right = 148.0
+offset_bottom = 49.0
 scale = Vector2(3.4, 3.4)
 texture_normal = ExtResource("18_817cw")
 
 [node name="ItemSlot1" type="GridContainer" parent="."]
 layout_mode = 0
-offset_left = 14.0
-offset_top = 116.0
-offset_right = 53.0
-offset_bottom = 157.0
+offset_left = -57.0
+offset_top = 39.0
+offset_right = -18.0
+offset_bottom = 80.0
 mouse_filter = 2
 
 [node name="ItemSlot2" type="GridContainer" parent="."]
 layout_mode = 0
-offset_left = 124.0
-offset_top = 116.0
-offset_right = 164.0
-offset_bottom = 155.0
+offset_left = 138.0
+offset_top = 39.0
+offset_right = 178.0
+offset_bottom = 78.0
 mouse_filter = 2
 
 [node name="Label1" type="Label" parent="."]
 layout_mode = 0
-offset_left = 5.0
-offset_top = 177.0
-offset_right = 130.0
-offset_bottom = 253.0
+offset_left = -31.0
+offset_top = 96.0
+offset_right = 94.0
+offset_bottom = 172.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 17
 theme_override_constants/outline_size = 2
 
 [node name="Label2" type="Label" parent="."]
 layout_mode = 0
-offset_left = 117.0
-offset_top = 176.0
-offset_right = 157.0
-offset_bottom = 199.0
+offset_left = 105.0
+offset_top = 116.0
+offset_right = 145.0
+offset_bottom = 141.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 17
 theme_override_constants/outline_size = 2
 
 [node name="Bch-pixilart" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = -26.0
-offset_top = 280.0
-offset_right = -18.0
-offset_bottom = 288.0
+offset_left = -68.0
+offset_top = 215.0
+offset_right = -60.0
+offset_bottom = 223.0
 scale = Vector2(4, 4)
 texture_normal = ExtResource("7_lxkrt")
 texture_disabled = ExtResource("8_hmuq5")
 
 [node name="Cd-pixilart" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = -22.0
-offset_top = 249.0
-offset_right = -14.0
-offset_bottom = 257.0
+offset_left = -64.0
+offset_top = 184.0
+offset_right = -56.0
+offset_bottom = 192.0
 scale = Vector2(4, 4)
 texture_normal = ExtResource("8_eovlg")
 texture_disabled = ExtResource("10_3ilrj")
 
 [node name="Dmg-pixilart" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = -22.0
-offset_top = 171.0
-offset_right = -14.0
-offset_bottom = 179.0
+offset_left = -64.0
+offset_top = 106.0
+offset_right = -56.0
+offset_bottom = 114.0
 scale = Vector2(4, 4)
 texture_normal = ExtResource("9_3bigm")
 texture_disabled = ExtResource("10_jo627")
 
 [node name="Hp-pixilart" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = -22.0
-offset_top = 201.0
-offset_right = -14.0
-offset_bottom = 209.0
+offset_left = -64.0
+offset_top = 136.0
+offset_right = -56.0
+offset_bottom = 144.0
 scale = Vector2(4, 4)
 texture_normal = ExtResource("10_kbw5l")
 texture_disabled = ExtResource("14_nystp")
 
 [node name="Spd-pixilart" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = -27.0
-offset_top = 225.0
-offset_right = -19.0
-offset_bottom = 233.0
+offset_left = -69.0
+offset_top = 160.0
+offset_right = -61.0
+offset_bottom = 168.0
 scale = Vector2(4, 4)
 texture_normal = ExtResource("11_xfnnx")
 texture_disabled = ExtResource("16_6nlwb")
 
 [node name="Bch-pixilart2" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 85.0
-offset_top = 280.0
-offset_right = 93.0
-offset_bottom = 288.0
+offset_left = 66.0
+offset_top = 216.0
+offset_right = 74.0
+offset_bottom = 224.0
 scale = Vector2(4, 4)
 texture_normal = ExtResource("7_lxkrt")
 texture_disabled = ExtResource("8_hmuq5")
 
 [node name="Cd-pixilart2" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 89.0
-offset_top = 249.0
-offset_right = 97.0
-offset_bottom = 257.0
+offset_left = 70.0
+offset_top = 185.0
+offset_right = 78.0
+offset_bottom = 193.0
 scale = Vector2(4, 4)
 texture_normal = ExtResource("8_eovlg")
 texture_disabled = ExtResource("10_3ilrj")
 
 [node name="Dmg-pixilart2" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 89.0
-offset_top = 171.0
-offset_right = 97.0
-offset_bottom = 179.0
+offset_left = 70.0
+offset_top = 107.0
+offset_right = 78.0
+offset_bottom = 115.0
 scale = Vector2(4, 4)
 texture_normal = ExtResource("9_3bigm")
 texture_disabled = ExtResource("10_jo627")
 
 [node name="Hp-pixilart2" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 89.0
-offset_top = 201.0
-offset_right = 97.0
-offset_bottom = 209.0
+offset_left = 70.0
+offset_top = 137.0
+offset_right = 78.0
+offset_bottom = 145.0
 scale = Vector2(4, 4)
 texture_normal = ExtResource("10_kbw5l")
 texture_disabled = ExtResource("14_nystp")
 
 [node name="Spd-pixilart2" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 84.0
-offset_top = 225.0
-offset_right = 92.0
-offset_bottom = 233.0
+offset_left = 65.0
+offset_top = 161.0
+offset_right = 73.0
+offset_bottom = 169.0
 scale = Vector2(4, 4)
 texture_normal = ExtResource("11_xfnnx")
 texture_disabled = ExtResource("16_6nlwb")

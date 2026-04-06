@@ -6,17 +6,29 @@
 [ext_resource type="Texture2D" uid="uid://b53tpo671ac8a" path="res://Pictures/Buttons/PressedM.png" id="3_p2yo0"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5ihbx"]
+content_margin_left = 12.0
+content_margin_right = 15.0
+content_margin_bottom = 8.0
 texture = ExtResource("1_1j16k")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ap7nq"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h1ay2"]
+content_margin_left = 12.0
+content_margin_right = 15.0
+content_margin_bottom = 8.0
 texture = ExtResource("1_bu2nd")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_03x5d"]
+content_margin_left = 12.0
+content_margin_right = 15.0
+content_margin_bottom = 8.0
 texture = ExtResource("2_1dllc")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rx1mu"]
+content_margin_left = 12.0
+content_margin_right = 15.0
+content_margin_bottom = 8.0
 texture = ExtResource("3_p2yo0")
 
 [resource]

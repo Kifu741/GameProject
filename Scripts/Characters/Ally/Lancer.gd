@@ -35,6 +35,7 @@ extends Node2D
 @onready var idle = true
 @onready var dead = false
 @onready var rarity: String = "table1" 
+@onready var attack_count: int = 0
 
 @onready var actual_animation_frame: int = 0
 @onready var unStuned = false
@@ -137,6 +138,7 @@ func attack_sequence():
 	if dead == false:
 		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG, attack_effects)
 		process_attack_results(result)
+		attack_count += 1
 		
 	await attack_animation.animation_finished
 	$AttackCD.start(CD)
@@ -158,7 +160,7 @@ func take_hit(damage: float, attacker: Node) -> float:
 	
 	# 1. DODGE LOGIKA
 	if stats.dodge_chance > 0 and randf() < stats.dodge_chance:
-		Fx._spawn_text(self, "💨 DODGE!", Color.ROSY_BROWN, 1.0)
+		Fx.show_dodge(self)
 		return 0.0
 
 	# 2. VÝPOČET POŠKOZENÍ A APLIKACE MODIFIKÁTORŮ

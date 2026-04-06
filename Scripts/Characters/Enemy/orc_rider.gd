@@ -4,7 +4,7 @@ extends Node2D
 
 # --- OPRAVENÉ CESTY K UZLŮM PRO NEPŘÍTELE ---
 @onready var collision_shape_2d: CollisionShape2D = $dmg_area/CollisionShape2D
-@onready var collision_shape_dmg_area: CollisionShape2D = $dmg_area/CollisionShape2D
+@onready var collision_shape_dmg_area: CollisionShape2D = $dmg_area/CollisionShape2D2
 
 @onready var name_list: Array = []
 @onready var rdy_to_attack = true
@@ -118,12 +118,11 @@ func _process(delta: float) -> void:
 	if name_list.size() > 0 and rdy_to_attack and not Stuned and not is_attacking and not dead:
 		rdy_to_attack = false
 		
-		if attack_count == 2 and Global.evolved_icon[stats.name] == true:
+		if attack_count % 4 == 0 and Global.evolved_icon[stats.name] == true:
 			await on_evolve()
-			attack_count = 0
 		else:
 			await attack_sequence()
-			attack_count += 1
+		attack_count += 1
 
 # --- STANDARTNÍ ÚTOK (Nový systém) ---
 func attack_sequence(): 
@@ -180,7 +179,7 @@ func take_hit(damage: float, attacker: Node) -> float:
 	
 	# 1. DODGE & BLOK LOGIKA
 	if stats.dodge_chance > 0 and randf() < stats.dodge_chance:
-		Fx._spawn_text(self, "💨 DODGE!", Color.ROSY_BROWN, 1.0)
+		Fx.show_dodge(self)
 		return 0.0
 	if block_attack() == true:
 		_perform_block_sequence()
@@ -227,7 +226,7 @@ func _perform_block_sequence():
 	change_to_special_animation()
 	special_animation.play()
 	await special_animation.animation_finished
-	Fx._spawn_text(self,"🛡️ BLOCKED!", Color.GRAY, 1.0)
+	Fx.show_block(self)
 	change_to_walk_animation()
 	resume_timer()
 	can_block = true

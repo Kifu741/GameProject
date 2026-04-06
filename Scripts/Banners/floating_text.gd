@@ -1,9 +1,9 @@
 extends Marker2D
 
 func start(text_value: String, color: Color, size_scale: float = 1.0):
-	$Label.text = text_value
-	$Label.modulate = color
-	
+	$RichTextLabel.text = text_value
+	$RichTextLabel.modulate = color
+	$RichTextLabel.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	# Startovní pozice (stále nízko, jak jsi chtěl)
 	position.y += 40
 	position.x += 10

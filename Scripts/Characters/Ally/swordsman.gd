@@ -110,20 +110,13 @@ func _process(delta: float) -> void:
 	
 	if name_list.size() > 0 and rdy_to_attack and not Stuned and not is_attacking and not dead:
 		rdy_to_attack = false
-		if attack_count >= 2: 
-			if attack_count == 3:
-				await evolved_multi_hit()
-				attack_count = 0
-
-			if attack_count == 2:
-				await multi_hit()
-				if Global.evolved_icon[stats.name] == false:
-					attack_count = 0
-				else:
-					attack_count += 1
+		if attack_count % 4 == 0:
+			await evolved_multi_hit()
+		elif attack_count % 3 == 0:
+			await multi_hit()
 		else:
 			await attack_sequence()
-			attack_count += 1
+		attack_count += 1
 
 # --- STANDARTNÍ ÚTOK (Nový systém) ---
 func attack_sequence(): 
@@ -231,7 +224,7 @@ func take_hit(damage: float, attacker: Node) -> float:
 	
 	# 1. DODGE LOGIKA (Swordsman nemá blok, o to víc může spoléhat na úhyb)
 	if stats.dodge_chance > 0 and randf() < stats.dodge_chance:
-		Fx._spawn_text(self, "💨 DODGE!", Color.ROSY_BROWN, 1.0)
+		Fx.show_dodge(self)
 		return 0.0
 
 	# 2. VÝPOČET POŠKOZENÍ A APLIKACE MODIFIKÁTORŮ

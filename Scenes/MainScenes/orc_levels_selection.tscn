@@ -146,9 +146,9 @@ hover_scale = Vector2(1.1, 1.1)
 
 [node name="LVL_IX" type="Button" parent="."]
 layout_mode = 0
-offset_left = 309.0
+offset_left = 329.0
 offset_top = -38.0
-offset_right = 494.0
+offset_right = 514.0
 offset_bottom = 37.0
 text = "Level IX"
 script = ExtResource("15_ic26d")
@@ -159,9 +159,9 @@ hover_scale = Vector2(1.1, 1.1)
 
 [node name="LVL_X" type="Button" parent="."]
 layout_mode = 0
-offset_left = 309.0
+offset_left = 329.0
 offset_top = 70.0
-offset_right = 494.0
+offset_right = 514.0
 offset_bottom = 145.0
 text = "Level X"
 script = ExtResource("16_bktx8")

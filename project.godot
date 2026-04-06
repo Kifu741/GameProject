@@ -55,17 +55,6 @@ FONT=false
 
 Ally=""
 Enemy=""
-1s=""
-"BuffTier I"=""
-2s=""
-4s=""
-8s=""
-"BuffTier II"=""
-"BuffTier III"=""
-burn=""
-slow=""
-stun=""
-weak=""
 Pyre=""
 Glacia=""
 Wilds=""
@@ -74,10 +63,16 @@ Divine=""
 Noctis=""
 Skeletons=""
 Orcs=""
+Burning_Focus="deal +20% to burning enemies"
+Freezing_Focus="dmg proti slow enemy +20%"
+First_Cast="deal more DMG on first attack"
+Suffering_Feeds_Me="attack deal + 10% for enemy debuff on target"
+Curse_Of_Shattering="add vurnability modifier to target"
+Plague_Cloud="spawne dsp cloud pod enemy na 5 s"
 
 [gui]
 
-theme/custom_font="res://Data/UI/Font/Minecraft.ttf"
+theme/custom_font="res://Data/UI/Font/text_font/WhitePeaberry.fnt"
 
 [input]
 
@@ -107,3 +102,4 @@ speed_up={
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+viewport/hdr_2d=true

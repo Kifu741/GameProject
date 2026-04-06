@@ -119,8 +119,13 @@ func _process(delta):
 		$Button2.text = "LEVEL UP"
 		if Global.Wood >= Wood_needed and Wood_needed != 0 and vybrany != "":
 			$Button2.disabled = false
+			if $Label2.modulate == Color.RED:
+				$Label2.modulate = Color.WHITE
 		else: 
 			$Button2.disabled = true
+			if Global.Wood < Wood_needed and $Label2.modulate != Color.RED:
+				$Label2.modulate = Color.RED
+				print("cervena")
 	
 	$Label.text = str(Global.Wood)
 	$Label2.text = str(Wood_needed)

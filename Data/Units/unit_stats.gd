@@ -26,13 +26,13 @@ const Team_Colors := {
 @export var crit_multiplier: float = 1.5
 @export_range(0.0, 1.0) var dodge_chance: float = 0.00
 @export var range : float = 1.0
-@export var life_steal: float = 0.0
+@export var life_steal: float = 0.0 #v combat manageru /100
 @export var on_evolve_dmg_mult: float = 1.0
 @export var special_dmg_mult: float = 1.0
 @export var knockback_power: float = 0.0
 @export_enum("light", "medium", "heavy", "immovable") var weight_class: String = "medium"
-@export var debuff_duration_mult: float = 1.0
-@export var buff_duration_mult: float = 1.0
+@export var debuff_duration_mult: float = 0.0
+@export var buff_duration_mult: float = 0.0
 
 func _to_string() -> String:
 	return name

@@ -96,13 +96,13 @@ offset_right = 90.0
 offset_bottom = 85.0
 
 [node name="Button" type="Button" parent="."]
-offset_left = 169.0
-offset_top = -92.0
-offset_right = 190.0
-offset_bottom = -75.0
+offset_left = 150.0
+offset_top = -91.0
+offset_right = 188.0
+offset_bottom = -59.0
 theme = ExtResource("8_l8dyg")
 theme_override_font_sizes/font_size = 15
-text = "x"
+text = "X"
 
 [node name="LeaveMenu" type="NinePatchRect" parent="."]
 visible = false

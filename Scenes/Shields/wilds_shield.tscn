@@ -1,36 +1,15 @@
-[gd_scene load_steps=4 format=3 uid="uid://dv0454pvec6ja"]
+[gd_scene load_steps=2 format=3 uid="uid://dv0454pvec6ja"]
 
 [ext_resource type="Texture2D" uid="uid://dam35p7p3n84" path="res://Pictures/Shields/unishield-pixilart (2).png" id="1_lrinv"]
-[ext_resource type="Script" path="res://Scripts/ignari_sshield.gd" id="2_prcsf"]
-[ext_resource type="Texture2D" uid="uid://cutbi1oo5f5xm" path="res://Pictures/UI/borderwild-pixilart.png" id="3_nlk6v"]
 
 [node name="SYLVANORshield" type="TextureButton"]
-texture_normal = ExtResource("1_lrinv")
-script = ExtResource("2_prcsf")
-
-[node name="NinePatchRect" type="NinePatchRect" parent="."]
-z_index = 10
-layout_mode = 0
-offset_left = -94.0
-offset_top = -10.0
-offset_right = 47.0
-offset_bottom = 76.0
-texture = ExtResource("3_nlk6v")
-
-[node name="Label" type="Label" parent="NinePatchRect"]
-layout_mode = 0
-offset_left = 7.0
-offset_top = 8.0
-offset_right = 134.0
-offset_bottom = 83.0
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-text = "Wilds - Regen
+tooltip_text = "Wilds - Regen
 Strong against:
 Werewolfs 
 30% DMG
 
 "
-horizontal_alignment = 1
+texture_normal = ExtResource("1_lrinv")
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

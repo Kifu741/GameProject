@@ -26,6 +26,7 @@ func save_game():
 		"MusicAudio": Global.sound_music,
 		"SFXAudio": Global.sound_sfx,
 		"FullScreen": Global.full_screen,
+		"skill_tree": SkillTreeStorageGl.get_save_data(),
 	}
 	var file = FileAccess.open("user://savegame.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(save_data1, "\t"))  # Krásně formátovaný JSON
@@ -66,6 +67,8 @@ func load_game():
 			Global.sound_music = save_data2.get("MusicAudio",50)
 			Global.sound_sfx = save_data2.get("SFXAudio",50)
 			Global.full_screen = save_data2.get("FullScreen",false)
+			if save_data2.has("skill_tree"):
+				SkillTreeStorageGl.load_save_data(save_data2["skill_tree"])
 			print("✅ Progres byl načten:")
 		else:
 			print("❌ Chyba při načítání JSON souboru!")
@@ -93,6 +96,7 @@ func reset_progress():
 	reset_evolve_stones()
 	reset_evolve_icons()
 	Global.owned_characters = []
+	SkillTreeStorageGl.reset_skills()
 	print("🔄 Progres byl resetován!")
 	Global.postavy = {
 		"BasicSwordman": 1,
