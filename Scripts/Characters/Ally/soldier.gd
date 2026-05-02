@@ -49,6 +49,9 @@ extends Node2D
 @onready var weight_class = stats.weight_class
 @onready var debuff_duration_mult = stats.debuff_duration_mult
 @onready var buff_duration_mult = stats.buff_duration_mult
+@onready var skill_bar_max = stats.skill_bar_max 
+@onready var skill_bar_start_count = stats.skill_bar_start_count
+@onready var spell_shield_count = stats.spell_shield_count
 
 # --- SPECIFIKA SOLDIERA ---
 var first_attack = true
@@ -78,6 +81,9 @@ func _ready() -> void:
 	health_bar.max_hp = HP0
 	health_bar.current_hp = HP0
 	SkillTreeGl.skill_tree_prock_on_spawn(self)
+	$HP_Bar/Skill_Bar.set_max_charges(skill_bar_max)
+	for i in range(skill_bar_start_count):
+		$HP_Bar/Skill_Bar.add_charge()
 	#attack_effects.append(StatusEffect.new("slow", 10.0, 0.3, 1.0))
 	#attack_effects.append(StatusEffect.new("stun", 10.0, 0.3, 1.0))
 	# ODSTRANĚNO: Global.connect("damage_to_ally"...) - už to chytá CombatManager
@@ -109,12 +115,10 @@ func _process(delta: float) -> void:
 	
 	if (name_list.size() > 0 or (range_targets.size() > 0 and Global.evolved_icon[stats.name] and first_attack == true)) and rdy_to_attack and not Stuned and not is_attacking and not dead:
 		rdy_to_attack = false
-		if first_attack == true and Global.evolved_icon[stats.name] == true:
-			first_attack = false
+		if $HP_Bar/Skill_Bar.current_charges >= skill_bar_max and Global.evolved_icon[stats.name] == true:
 			await on_evolve_attack()
 		else:
 			await attack_sequence()
-
 # --- STANDARTNÍ ÚTOK (Nový systém) ---
 func attack_sequence(): 
 	idle = false
@@ -127,6 +131,7 @@ func attack_sequence():
 	if dead == false:
 		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG, attack_effects)
 		process_attack_results(result)
+		$HP_Bar/Skill_Bar.add_charge()
 		attack_count += 1
 	await attack_animation.animation_finished
 	$AttackCD.start(CD)
@@ -146,6 +151,7 @@ func on_evolve_attack():
 		# Tady útočíme na range_targets a používáme on_evolve_dmg násobitel
 		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, range_targets, DMG * on_evolve_dmg, attack_effects)
 		process_attack_results(result)
+		$HP_Bar/Skill_Bar.use_skill() 
 		
 	await on_evolve_animation.animation_finished
 	$AttackCD.start(CD)
@@ -155,9 +161,6 @@ func on_evolve_attack():
 func process_attack_results(result: Dictionary):
 	if result.hit_count == 0:
 		return
-	if result.killed_targets.size() > 0:
-		SkillTreeGl.skill_tree_prock_on_kill(self)
-
 	for effect in on_attack_effects:
 		effect.call(result, self)
 

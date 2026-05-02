@@ -43,6 +43,9 @@ extends Node2D
 @onready var rarity: String = "table1" 
 @onready var actual_animation_frame: int = 0
 @onready var unStuned = false
+@onready var skill_bar_max = stats.skill_bar_max 
+@onready var skill_bar_start_count = stats.skill_bar_start_count
+@onready var spell_shield_count = stats.spell_shield_count
 
 # --- SPECIFIKA ARMORED SKELETONA ---
 var attack_count: int = 0 
@@ -82,6 +85,9 @@ func _ready() -> void:
 	SkillTreeGl.skill_tree_prock_on_spawn(self)
 	health_bar.max_hp = HP0
 	health_bar.current_hp = HP0
+	$HP_Bar/Skill_Bar.set_max_charges(skill_bar_max)
+	for i in range(skill_bar_start_count):
+		$HP_Bar/Skill_Bar.add_charge()
 
 func _process(delta: float) -> void:
 	current_animation.material = material
@@ -109,13 +115,11 @@ func _process(delta: float) -> void:
 		current_animation.play()
 	
 	if name_list.size() > 0 and rdy_to_attack and not Stuned and not is_attacking and not dead:
-		rdy_to_attack = false
-		
-		if attack_count % 3 == 0 and Global.evolved_icon[stats.name] == true:
+		rdy_to_attack = false 
+		if $HP_Bar/Skill_Bar.current_charges >= skill_bar_max:
 			await on_evolve()
 		else:
 			await attack_sequence()
-		attack_count += 1
 
 func attack_sequence(): 
 	idle = false
@@ -128,6 +132,8 @@ func attack_sequence():
 	if dead == false:
 		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG, attack_effects)
 		process_attack_results(result)
+		$HP_Bar/Skill_Bar.add_charge()
+		attack_count += 1
 		
 	await attack_animation.animation_finished
 	$AttackCD.start(CD)
@@ -145,6 +151,7 @@ func on_evolve() -> void:
 	if dead == false:
 		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG * 3.0, attack_effects)
 		process_attack_results(result)
+		$HP_Bar/Skill_Bar.use_skill()
 		
 	await on_evolve_animation.animation_finished
 	$AttackCD.start(CD)
@@ -154,9 +161,6 @@ func on_evolve() -> void:
 func process_attack_results(result: Dictionary):
 	if result.hit_count == 0:
 		return
-	if result.killed_targets.size() > 0:
-		SkillTreeGl.skill_tree_prock_on_kill(self)
-
 	for effect in on_attack_effects:
 		effect.call(result, self)
 

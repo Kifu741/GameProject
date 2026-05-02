@@ -54,12 +54,15 @@ var attack_count: int = 0
 @onready var debuff_duration_mult = stats.debuff_duration_mult
 @onready var buff_duration_mult = stats.buff_duration_mult
 var attack_effects: Array[StatusEffect] = [] 
+@onready var spell_shield_count = stats.spell_shield_count
 # 2. ÚTOK (NOVÉ) - "Když já trefím někoho"
 var on_attack_effects: Array[Callable] = []    #Chain Reaction...
 # Seznam funkcí, které mění damage PŘED odečtením životů (např. Stone Skin, Armor Buff)
 var damage_taken_modifiers: Array[Callable] = []
 # Seznam funkcí, které reagují PO zásahu (např. Thorns, Rage gain)
 var on_hit_reactions_modifiers: Array[Callable] = []
+@onready var skill_bar_max = stats.skill_bar_max #pecka
+@onready var skill_bar_start_count = stats.skill_bar_start_count #pecka
 
 func set_stats(value: UnitStats) -> void: #nastavi staty
 	stats = value 
@@ -73,7 +76,9 @@ func _ready() -> void:
 	apply_item_bonuses()
 	range_set_up(range)
 	SkillTreeGl.skill_tree_prock_on_spawn(self)
-	
+	$HP_Bar/Skill_Bar.set_max_charges(skill_bar_max) #pecka
+	for i in range(skill_bar_start_count):
+		$HP_Bar/Skill_Bar.add_charge() #pecka
 	#attack_effects.append(StatusEffect.new("slow", 2.0, 0.3, 1.0)) #nové
 	real_block_chance = block_chance / 100.0
 	var unique_material := material.duplicate()
@@ -84,6 +89,7 @@ func _ready() -> void:
 	print("Stat check I z: ",stats.name,". ", HP0," HP0 ", HP, " HP ",DMG," DMG ",SPEED," SPEED ",CD," CD ",)
 	print("Stat check II z: ",stats.name,". ",max_targets," max_targets ",crit_chance," crit_chance ",crit_multiplier," mult_crit ",dodge_chance," dodge_chance")
 	print("Stat check III z: ",stats.name,". ",range," range ",life_steal," life_steal ",on_evolve_dmg_mult," on_evolve_dmg_mult ",special_dmg_mult," special_dmg_mult")
+
 func _process(delta: float) -> void:
 	current_animation.material = material
 	walk_animation.speed_scale = animation_speed
@@ -110,12 +116,11 @@ func _process(delta: float) -> void:
 		current_animation.play()
 	
 	if name_list.size() > 0 and rdy_to_attack and not Stuned and not is_attacking and not dead:
-		rdy_to_attack = false
-		if attack_count % 3 == 0 and Global.evolved_icon[stats.name] == true: #tady nastavit jak často má silně zautočit,teď 1 za 3 utoky
-			await  on_evolve()
+		rdy_to_attack = false #pecka
+		if $HP_Bar/Skill_Bar.current_charges >= skill_bar_max and Global.evolved_icon[stats.name] == true:
+			await on_evolve()
 		else:
-			await attack_sequence()
-		attack_count += 1
+			await attack_sequence() #pecka
 
 func attack_sequence(): #prikaz utok
 	can_block = false
@@ -128,6 +133,8 @@ func attack_sequence(): #prikaz utok
 	if dead == false:
 		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG, attack_effects) #zaútočí + získá z toho útoku info (kolik dmg, kolik unit dostalo hit, jestli nekdo umrel...)
 		process_attack_results(result) #do SK i, to nad tim pr
+		$HP_Bar/Skill_Bar.add_charge() #pecka
+		attack_count += 1 #pecka
 	await attack_animation.animation_finished
 	$AttackCD.start(CD)
 	idle = true
@@ -168,9 +175,6 @@ func process_attack_results(result: Dictionary):
 	# Pokud jsme nikoho netrefili, efekty nespouštíme (nebo podle potřeby)
 	if result.hit_count == 0:
 		return
-	if result.killed_targets.size() > 0:
-		SkillTreeGl.skill_tree_prock_on_kill(self)
-
 	# Projdeme všechny aktivní útočné skilly (Lifesteal, atd.)
 	for effect in on_attack_effects:
 		# Předáme jim výsledek a sebe (jako útočníka)
@@ -340,8 +344,7 @@ func on_evolve() -> void: #POWER ATTACK
 	
 	# --- NOVÝ SYSTÉM EFEKTŮ ---
 	# Vytvoříme dočasný Burn efekt (Typ: burn, Trvání: 2s, Síla: Tier II, Šance: 100%)
-	var evolve_burn = StatusEffect.new("burn", 2.0, BuffManager.burn_effect["II"], 1.0, "Evolve Burn")
-	
+	var evolve_burn = StatusEffect.new("burn", 2.0, 0.05, 1.0, "Evolve Burn")
 	# Přidáme ho Knightovi do jeho útoků
 	attack_effects.append(evolve_burn)
 	
@@ -358,6 +361,7 @@ func on_evolve() -> void: #POWER ATTACK
 		# Útok teď odešle i s tím novým Evolve Burnem
 		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, final_dmg, attack_effects)
 		process_attack_results(result)
+		$HP_Bar/Skill_Bar.use_skill() #pecka
 		
 	await on_evolve_animation.animation_finished
 	$AttackCD.start(CD)

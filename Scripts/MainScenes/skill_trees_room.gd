@@ -127,7 +127,18 @@ func _process(delta):
 	if vybrany_zmena == true:
 		print("+")
 		visible_skill_tree_class(Global.ally_classes[vybrany])
-		$SkilTreeBG/Mage.load_unit_tree(vybrany)
+		if Global.ally_classes[vybrany] == "Tank":
+			$SkilTreeBG/Tank.load_unit_tree(vybrany)
+		if Global.ally_classes[vybrany] == "Mage":
+			$SkilTreeBG/Mage.load_unit_tree(vybrany)
+		if Global.ally_classes[vybrany] == "Marksman":
+			$SkilTreeBG/Marksman.load_unit_tree(vybrany)
+		if Global.ally_classes[vybrany] == "Support":
+			$SkilTreeBG/Support.load_unit_tree(vybrany)
+		if Global.ally_classes[vybrany] == "Bruiser":
+			$SkilTreeBG/Bruiser.load_unit_tree(vybrany)
+		if Global.ally_classes[vybrany] == "Scout":
+			$SkilTreeBG/Scout.load_unit_tree(vybrany)
 		vybrany_zmena =  false
 	
 

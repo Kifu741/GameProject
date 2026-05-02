@@ -72,7 +72,7 @@ func _process_queue(target_id: int):
 
 func show_damage(target: Node2D, amount: float, is_crit: bool = false):
 	var color = SkillTreeGl.dmg_color
-	var size = 1.0
+	var size = 1.2
 	var text = str(int(amount)) 
 	
 	if is_crit:
@@ -87,7 +87,7 @@ func show_heal(target: Node2D, amount: float):
 	_spawn_text(target, text, SkillTreeGl.heal_regen_lifesteal, 1.0)
 
 func show_skill(unit: Node2D, skill_name: String, color: Color): #všechny skilly ve skilltree
-	_spawn_text(unit, skill_name, color, 1.0)
+	_spawn_text(unit, skill_name, color, 1.2)
 
 #func show_status(unit: Node2D, status_name: String):
 	#_spawn_text(unit, status_name, Color.CYAN, 1.0)

@@ -33,6 +33,9 @@ const Team_Colors := {
 @export_enum("light", "medium", "heavy", "immovable") var weight_class: String = "medium"
 @export var debuff_duration_mult: float = 0.0
 @export var buff_duration_mult: float = 0.0
+@export var skill_bar_start_count: int = 0
+@export var skill_bar_max: int = 5
+@export var spell_shield_count: int = 0
 
 func _to_string() -> String:
 	return name

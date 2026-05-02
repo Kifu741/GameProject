@@ -414,9 +414,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="HP_Bar" parent="." instance=ExtResource("7_aojh7")]
 offset_left = 3.0
-offset_top = -20.0
+offset_top = -25.0
 offset_right = 21.0
-offset_bottom = -16.0
+offset_bottom = -21.0
 metadata/_edit_use_anchors_ = true
 
 [node name="IdleAnimation" type="AnimatedSprite2D" parent="."]
@@ -434,7 +434,7 @@ sprite_frames = SubResource("SpriteFrames_a8csq")
 animation = &"utok1"
 flip_h = true
 
-[connection signal="body_entered" from="dmg_areax" to="." method="_on_dmg_areax_body_entered"]
 [connection signal="body_entered" from="dmg_areax" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="dmg_areax" to="." method="_on_dmg_areax_body_entered"]
 [connection signal="body_exited" from="dmg_areax" to="." method="_on_dmg_areax_body_exited"]
 [connection signal="timeout" from="AttackCD" to="." method="_on_timer_timeout"]

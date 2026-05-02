@@ -295,9 +295,9 @@ sprite_frames = SubResource("SpriteFrames_bsvyy")
 
 [node name="HP_Bar" parent="." instance=ExtResource("8_dx46l")]
 offset_left = -1.0
-offset_top = -20.0
+offset_top = -24.0
 offset_right = 17.0
-offset_bottom = -16.0
+offset_bottom = -20.0
 metadata/_edit_use_anchors_ = true
 
 [connection signal="body_entered" from="dmg_area" to="." method="_on_dmg_area_body_entered"]

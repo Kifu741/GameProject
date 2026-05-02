@@ -11,6 +11,7 @@ func _on_body_entered(body: Node2D):
 	if body.is_in_group("Enemy") and not body in units_in_range:
 		units_in_range.append(body)
 
+
 func _on_body_exited(body: Node2D):
 	if body.is_in_group("Enemy"):
 		units_in_range.erase(body)

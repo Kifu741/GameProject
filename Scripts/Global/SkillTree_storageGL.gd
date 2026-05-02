@@ -41,6 +41,26 @@ var on_spawn_skills: Dictionary = {
 	"Doombringer": [],
 	"Plague_Cloud": [],
 	"Soul_Leech": [],
+	#MARKSMAN
+	"Sniper": [],
+	"Gunner": [],
+	"Duelist": [],
+	"Spray_Fire": [],
+	"Rampage": [],
+	"Duel_Mode": [],
+	"Mega_Headshot": [],
+	"Distance_Bonus": [],
+	"Inferno_Trigger": [],
+	"Suppression_Fire": [],
+	"Focus_Shot": [],
+	"Burn_The_Witch": [],
+	"Pierce": [],
+	"Herbalist": [],
+	"Specialist": [],
+	"Flesh_Tax": [],
+	"Better_Aim": [],
+	"Perfect_Opener": [],
+	"Eagle_Eye": [],
 }
 
 var on_death_skills: Dictionary = {
@@ -49,13 +69,15 @@ var on_death_skills: Dictionary = {
 	"Booooooom": [],
 	#MAGE
 	"Spell_Collapse": [],
+	#MARKSMAN
 }
 
 var on_request_attack_skills: Dictionary = {
-#TANK
+	#TANK
 	"XXXXXX": [],
 	"XXXXXXXXXXX": [],
-#MAGE
+	#MAGE
+	#MARKSMAN
 }
 
 var on_take_hit_skills: Dictionary = {
@@ -64,11 +86,15 @@ var on_take_hit_skills: Dictionary = {
 	#MAGE
 	"Phase_Shift": [],
 	"Curse_Catalyst": [],
+	#MARKSMAN
+	"Step_Back": [],
 }
 
 var on_kill_skills: Dictionary = {
 	#TANK
 	"Iron_Will": [],
+	#MARKSMAN
+	"Quick_Reload": [],
 }
 
 var tank_skill_map: Dictionary = { #překladový slovník z AA --> Goliath
@@ -96,7 +122,28 @@ var tank_skill_map: Dictionary = { #překladový slovník z AA --> Goliath
 	}
 var scout_skill_map: Dictionary = {}
 var bruiser_skill_map: Dictionary = {}
-var marksman_skill_map: Dictionary = {}
+var marksman_skill_map: Dictionary = {
+	"AA": "Sniper",
+	"BB": "Gunner",
+	"CC": "Duelist",
+	"DD": "Flesh_Tax",
+	"EE": "Better_Aim",
+	"FF": "Perfect_Opener",
+	"GG": "Eagle_Eye",
+	"HH": "Focus_Shot",
+	"II": "Burn_The_Witch",
+	"JJ": "Pierce",
+	"KK": "Herbalist",
+	"LL": "Specialist",
+	"MM": "Distance_Bonus",
+	"NN": "Inferno_Trigger",
+	"OO": "Suppression_Fire",
+	"PP": "Step_Back",
+	"QQ": "Quick_Reload",
+	"RR": "Spray_Fire",
+	"SS": "Rampage",
+	"TT": "Duel_Mode",
+	"UU": "Mega_Headshot",}
 var mage_skill_map: Dictionary = {
 	"AA": "Archmage",
 	"BB": "Hexer",
@@ -330,31 +377,32 @@ func get_save_data() -> Dictionary:
 	return save_dict
 
 
-# Tuto funkci zavoláš po zapnutí hry (při načítání). Vrátí slovníky do původního stavu.
+# 1. BEZPEČNÉ NAČÍTÁNÍ (Data se vloží do existujících klíčů)
 func load_save_data(saved_data: Dictionary):
-	if saved_data.has("on_spawn"):
-		on_spawn_skills = saved_data["on_spawn"]
-	if saved_data.has("on_death"):
-		on_death_skills = saved_data["on_death"]
-	if saved_data.has("on_request_attack"):
-		on_request_attack_skills = saved_data["on_request_attack"]
-	if saved_data.has("on_take_hit"):
-		on_take_hit_skills = saved_data["on_take_hit"]
-	if saved_data.has("on_kill"):
-		on_kill_skills = saved_data["on_kill"]
-		
-	print("✅ Skilly byly úspěšně načteny z uložené hry!")
+	var dict_map = {
+		"on_spawn": on_spawn_skills,
+		"on_death": on_death_skills,
+		"on_request_attack": on_request_attack_skills,
+		"on_take_hit": on_take_hit_skills,
+		"on_kill": on_kill_skills
+	}
 	
-# PŘIDEJ DO: SkillTreeStorage.gd
+	for key in dict_map.keys():
+		if saved_data.has(key):
+			var saved_dict = saved_data[key]
+			var runtime_dict = dict_map[key]
+			# Projdeme klíče v uložených datech
+			for skill_name in saved_dict.keys():
+				# Zápis proběhne JEN POKUD tento skill v aktuálním kódu existuje
+				if runtime_dict.has(skill_name):
+					runtime_dict[skill_name] = saved_dict[skill_name]
+	
+	print("✅ Skilly načteny (nové skilly z kódu zůstaly zachovány)")
+
+# 2. CHYTRÝ RESET (Vrátí slovníky do stavu "prázdné pole", ale nesmaže klíče)
 func reset_skills():
-	for key in on_spawn_skills.keys():
-		on_spawn_skills[key] = []
-	for key in on_death_skills.keys():
-		on_death_skills[key] = []
-	for key in on_request_attack_skills.keys():
-		on_request_attack_skills[key] = []
-	for key in on_take_hit_skills.keys():
-		on_take_hit_skills[key] = []
-	for key in on_kill_skills.keys():
-		on_kill_skills[key] = []
-	print("🔄 Všechny skilly byly vyresetovány!")
+	var all_dicts = [on_spawn_skills, on_death_skills, on_request_attack_skills, on_take_hit_skills, on_kill_skills]
+	for d in all_dicts:
+		for key in d.keys():
+			d[key] = [] # Vyčistí pole jednotek, ale klíč (jméno skillu) nechá
+	print("🔄 Všechny skilly vyresetovány, struktura zachována.")

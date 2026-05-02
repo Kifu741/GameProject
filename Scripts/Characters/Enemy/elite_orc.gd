@@ -42,7 +42,7 @@ extends Node2D
 @onready var rarity: String = "table1" 
 @onready var actual_animation_frame: int = 0
 @onready var unStuned = false
-
+@onready var spell_shield_count = stats.spell_shield_count
 
 # --- SPECIFIKA ELITE ORCA ---
 var attack_count: int = 0 # Počítání Multi hitu
@@ -62,6 +62,8 @@ var attack_count: int = 0 # Počítání Multi hitu
 @onready var weight_class = stats.weight_class
 @onready var debuff_duration_mult = stats.debuff_duration_mult
 @onready var buff_duration_mult = stats.buff_duration_mult
+@onready var skill_bar_max = stats.skill_bar_max
+@onready var skill_bar_start_count = stats.skill_bar_start_count
 
 var attack_effects: Array[StatusEffect] = [] 
 var on_attack_effects: Array[Callable] = []    
@@ -85,6 +87,9 @@ func _ready() -> void:
 	SkillTreeGl.skill_tree_prock_on_spawn(self)
 	health_bar.max_hp = HP0
 	health_bar.current_hp = HP0
+	$HP_Bar/Skill_Bar.set_max_charges(skill_bar_max)
+	for i in range(skill_bar_start_count):
+		$HP_Bar/Skill_Bar.add_charge()
 
 func _process(delta: float) -> void:
 	current_animation.material = material
@@ -113,16 +118,12 @@ func _process(delta: float) -> void:
 	
 	if name_list.size() > 0 and rdy_to_attack and not Stuned and not is_attacking and not dead:
 		rdy_to_attack = false
-		
-		# SPECIFIKUM ELITE ORCA: Lifesteal a Multi Hit cyklus
-		if attack_count % 3 == 0 and Global.evolved_icon[stats.name] == true: 
+		if $HP_Bar/Skill_Bar.current_charges >= skill_bar_max:
 			await life_steal_attack()
-		elif attack_count % 4 == 0: 
+		elif randf() <= 0.25: 
 			await multi_hit()
 		else:
 			await attack_sequence()
-		attack_count += 1
-
 # --- STANDARTNÍ ÚTOK (Nový systém) ---
 func attack_sequence(): 
 	idle = false
@@ -135,7 +136,9 @@ func attack_sequence():
 	if dead == false:
 		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG, attack_effects)
 		process_attack_results(result)
-		
+		$HP_Bar/Skill_Bar.add_charge() 
+		attack_count += 1
+
 	await attack_animation.animation_finished
 	$AttackCD.start(CD)
 	idle = true
@@ -153,18 +156,24 @@ func multi_hit():
 	if dead == false:
 		var result1 = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG, attack_effects)
 		process_attack_results(result1)
+		$HP_Bar/Skill_Bar.add_charge() 
+		attack_count += 1
 	await special_animation.animation_finished
 	
 	special_animation.play("utok3")
 	if dead == false:
 		var result2 = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG, attack_effects)
 		process_attack_results(result2)
+		$HP_Bar/Skill_Bar.add_charge() 
+		attack_count += 1
 	await special_animation.animation_finished
 	
 	special_animation.play("utok4")
 	if dead == false:
 		var result3 = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG, attack_effects)
 		process_attack_results(result3)
+		$HP_Bar/Skill_Bar.add_charge() 
+		attack_count += 1
 	await special_animation.animation_finished
 	
 	$AttackCD.start(CD)
@@ -184,7 +193,7 @@ func life_steal_attack():
 		# Dává 2x větší poškození podle originálu
 		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG * 2.0, attack_effects)
 		process_attack_results(result)
-		
+		$HP_Bar/Skill_Bar.use_skill()
 		# Vyléčení vypočítané PŘESNĚ z toho, co dal, přes CombatManager
 		var heal_amount = result.total_damage * real_LS
 		if heal_amount > 0:
@@ -202,9 +211,6 @@ func life_steal_attack():
 func process_attack_results(result: Dictionary):
 	if result.hit_count == 0:
 		return
-	if result.killed_targets.size() > 0:
-		SkillTreeGl.skill_tree_prock_on_kill(self)
-
 	for effect in on_attack_effects:
 		effect.call(result, self)
 

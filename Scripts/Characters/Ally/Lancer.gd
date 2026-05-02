@@ -53,6 +53,9 @@ extends Node2D
 @onready var weight_class = stats.weight_class
 @onready var debuff_duration_mult = stats.debuff_duration_mult
 @onready var buff_duration_mult = stats.buff_duration_mult
+@onready var skill_bar_max = stats.skill_bar_max
+@onready var skill_bar_start_count = stats.skill_bar_start_count
+@onready var spell_shield_count = stats.spell_shield_count
 
 # --- SPECIFIKA LANCERA ---
 @onready var stop_charge = false
@@ -83,6 +86,9 @@ func _ready() -> void:
 	health_bar.max_hp = HP0
 	health_bar.current_hp = HP0
 	SkillTreeGl.skill_tree_prock_on_spawn(self) # PŘIDÁNO
+	$HP_Bar/Skill_Bar.set_max_charges(skill_bar_max)
+	for i in range(skill_bar_start_count):
+		$HP_Bar/Skill_Bar.add_charge()
 
 func _process(delta: float) -> void:
 	current_animation.material = material
@@ -112,17 +118,17 @@ func _process(delta: float) -> void:
 	
 	if name_list.size() > 0 and rdy_to_attack and not Stuned and not is_attacking and not dead:
 		rdy_to_attack = false
-		
-		# SPECIFIKUM LANCERA: První výpad
 		if stop_charge == false:
 			stop_charge = true
-			
 			# Nový systém pro úvodní výpad
 			var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG * special_dmg, attack_effects)
 			process_attack_results(result)
-			
-			$AttackCD.start(CD / 2.0)
 			change_to_walk_animation()
+			
+		if $HP_Bar/Skill_Bar.current_charges >= skill_bar_max and Global.evolved_icon[stats.name] == true:
+			#await on_evolve()
+			$HP_Bar/Skill_Bar.use_skill()
+			print("z Lancer: Chybi main skill")
 		else:
 			await attack_sequence()
 
@@ -138,6 +144,7 @@ func attack_sequence():
 	if dead == false:
 		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG, attack_effects)
 		process_attack_results(result)
+		$HP_Bar/Skill_Bar.add_charge()
 		attack_count += 1
 		
 	await attack_animation.animation_finished
@@ -148,9 +155,6 @@ func attack_sequence():
 func process_attack_results(result: Dictionary):
 	if result.hit_count == 0:
 		return
-	if result.killed_targets.size() > 0:
-		SkillTreeGl.skill_tree_prock_on_kill(self)
-
 	for effect in on_attack_effects:
 		effect.call(result, self)
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://2kovq0egub2m"]
+[gd_scene load_steps=57 format=3 uid="uid://2kovq0egub2m"]
 
 [ext_resource type="Script" path="res://Scripts/MainScenes/skill_trees_room.gd" id="1_68csx"]
 [ext_resource type="Texture2D" uid="uid://cykk0a7xmusob" path="res://Pictures/BackGrounds/ArmoryBG.png" id="2_pbpg4"]
@@ -33,6 +33,27 @@
 [ext_resource type="Texture2D" uid="uid://77remwyjbbtx" path="res://Pictures/Icons/SkillTreeIcons/Mage/sufferingFeedsMe.png" id="22_y7v2j"]
 [ext_resource type="Texture2D" uid="uid://wey5do04u31n" path="res://Pictures/Icons/SkillTreeIcons/Mage/burningFocus.png" id="23_puirr"]
 [ext_resource type="Texture2D" uid="uid://dlmi8owsvufvg" path="res://Pictures/Icons/SkillTreeIcons/Mage/phaseShift.png" id="27_f7yle"]
+[ext_resource type="Texture2D" uid="uid://cyq7wonr24njf" path="res://Pictures/Icons/SkillTreeIcons/Marksman/burn_the_witch.png" id="31_no5bn"]
+[ext_resource type="Texture2D" uid="uid://colnqqy2mxwb4" path="res://Pictures/Icons/SkillTreeIcons/Marksman/focus_shot.png" id="32_76g0g"]
+[ext_resource type="Texture2D" uid="uid://dqsy1dxgpnow1" path="res://Pictures/Icons/SkillTreeIcons/Marksman/specialist.png" id="33_dux35"]
+[ext_resource type="Texture2D" uid="uid://d37fhd7q3mqge" path="res://Pictures/Icons/SkillTreeIcons/Marksman/pierce.png" id="33_iyf5u"]
+[ext_resource type="Texture2D" uid="uid://bcdlsuqqe863t" path="res://Pictures/Icons/SkillTreeIcons/Marksman/herbalist.png" id="34_4e3j6"]
+[ext_resource type="Texture2D" uid="uid://yowdhtijn58i" path="res://Pictures/Icons/SkillTreeIcons/Marksman/spray_shot.png" id="35_08071"]
+[ext_resource type="Texture2D" uid="uid://dt730u4lgmuwp" path="res://Pictures/Icons/SkillTreeIcons/Marksman/quick_reload.png" id="36_8bt7s"]
+[ext_resource type="Texture2D" uid="uid://dyv4eibqhln12" path="res://Pictures/Icons/SkillTreeIcons/Marksman/marks_mega_headshot.png" id="37_cydvc"]
+[ext_resource type="Texture2D" uid="uid://btggvmqtyystm" path="res://Pictures/Icons/SkillTreeIcons/Marksman/distancebonus.png" id="38_opw3u"]
+[ext_resource type="Texture2D" uid="uid://bf50ijw3r6a8k" path="res://Pictures/Icons/SkillTreeIcons/Marksman/flesh_tax.png" id="39_1dcxl"]
+[ext_resource type="Texture2D" uid="uid://bfuyvxgy4hn66" path="res://Pictures/Icons/SkillTreeIcons/Marksman/rampage.png" id="39_gil23"]
+[ext_resource type="Texture2D" uid="uid://c3bxrj0jfca28" path="res://Pictures/Icons/SkillTreeIcons/Marksman/duel_mode.png" id="40_5yo0q"]
+[ext_resource type="Texture2D" uid="uid://j8bolvj4sts1" path="res://Pictures/Icons/SkillTreeIcons/Marksman/better_aim.png" id="40_s0n6i"]
+[ext_resource type="Texture2D" uid="uid://ck37mv8cm6p2q" path="res://Pictures/Icons/SkillTreeIcons/Marksman/suppression_fire.png" id="41_0iiwl"]
+[ext_resource type="Texture2D" uid="uid://bigipamrmq1tc" path="res://Pictures/Icons/SkillTreeIcons/Marksman/perfect opener.png" id="42_4qem8"]
+[ext_resource type="Texture2D" uid="uid://bf1lptro6ps75" path="res://Pictures/Icons/SkillTreeIcons/Marksman/eagle eye.png" id="43_c3fvs"]
+[ext_resource type="Texture2D" uid="uid://dfy006r0tldbm" path="res://Pictures/Icons/SkillTreeIcons/Marksman/inferno_trigger.png" id="43_hrwx1"]
+[ext_resource type="Texture2D" uid="uid://dhnj60hlel78b" path="res://Pictures/Icons/SkillTreeIcons/Marksman/marks_sniper.png" id="44_q3nop"]
+[ext_resource type="Texture2D" uid="uid://68aldptddpnn" path="res://Pictures/Icons/SkillTreeIcons/Marksman/gunner.png" id="45_0jcjp"]
+[ext_resource type="Texture2D" uid="uid://d25fhili36c3j" path="res://Pictures/Icons/SkillTreeIcons/Marksman/step_back.png" id="47_2n77e"]
+[ext_resource type="Texture2D" uid="uid://03ea4adkrp" path="res://Pictures/Icons/SkillTreeIcons/Marksman/duelist.png" id="51_l5poc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qb3lr"]
 content_margin_left = 24.0
@@ -124,7 +145,6 @@ text = "Town
 "
 
 [node name="SkilTreeBG" type="NinePatchRect" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -978,10 +998,14 @@ offset_left = 485.5
 offset_top = 189.0
 offset_right = 503.5
 offset_bottom = 207.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2b9d1]Burn The Witch[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]+ 35% DMG against mages[/color][/font_size]"
+texture_normal = ExtResource("31_no5bn")
+texture_pressed = ExtResource("31_no5bn")
+texture_disabled = ExtResource("31_no5bn")
+script = ExtResource("9_u168j")
 
 [node name="HH" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -989,10 +1013,15 @@ offset_left = 407.75
 offset_top = 189.0
 offset_right = 425.75
 offset_bottom = 207.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2b9d1]Focus Shot[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]If not attacking for 8 seconds,
+ the next attack deals + 30% DMG[/color][/font_size]"
+texture_normal = ExtResource("32_76g0g")
+texture_pressed = ExtResource("32_76g0g")
+texture_disabled = ExtResource("32_76g0g")
+script = ExtResource("9_u168j")
 
 [node name="LL" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1000,10 +1029,14 @@ offset_left = 721.75
 offset_top = 189.0
 offset_right = 739.75
 offset_bottom = 207.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2b9d1]Specialist[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]Adds attack evolution + 40% DMG [/color][/font_size]"
+texture_normal = ExtResource("33_dux35")
+texture_pressed = ExtResource("33_dux35")
+texture_disabled = ExtResource("33_dux35")
+script = ExtResource("9_u168j")
 
 [node name="JJ" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1011,10 +1044,15 @@ offset_left = 564.75
 offset_top = 189.0
 offset_right = 582.75
 offset_bottom = 207.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2b9d1]Pierce[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]Attacks hit a second enemy in a line, 
+both taking 75% DMG[/color][/font_size]"
+texture_normal = ExtResource("33_iyf5u")
+texture_pressed = ExtResource("33_iyf5u")
+texture_disabled = ExtResource("33_iyf5u")
+script = ExtResource("9_u168j")
 
 [node name="KK" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1022,10 +1060,14 @@ offset_left = 643.75
 offset_top = 189.0
 offset_right = 661.75
 offset_bottom = 207.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2b9d1]Herbalist[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]+ 30% Buff Duration Multiplier[/color][/font_size]"
+texture_normal = ExtResource("34_4e3j6")
+texture_pressed = ExtResource("34_4e3j6")
+texture_disabled = ExtResource("34_4e3j6")
+script = ExtResource("9_u168j")
 
 [node name="RR" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1033,10 +1075,16 @@ offset_left = 487.5
 offset_top = 20.0
 offset_right = 505.5
 offset_bottom = 38.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=25 freq=3.5][color=#e5c05c]~| Spray Fire |~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]Hits random targets within range
++ 10% DMG
++ 10% Attack Speed[/color][/font_size]"
+texture_normal = ExtResource("35_08071")
+texture_pressed = ExtResource("35_08071")
+texture_disabled = ExtResource("35_08071")
+script = ExtResource("9_u168j")
 
 [node name="QQ" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1044,10 +1092,15 @@ offset_left = 409.75
 offset_top = 20.0
 offset_right = 427.75
 offset_bottom = 38.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=25 freq=3.5][color=#e5c05c]~| Quick Reload |~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]Instantly recharges 3 mana bars 
+upon killing an enemy[/color][/font_size]"
+texture_normal = ExtResource("36_8bt7s")
+texture_pressed = ExtResource("36_8bt7s")
+texture_disabled = ExtResource("36_8bt7s")
+script = ExtResource("9_u168j")
 
 [node name="UU" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1055,10 +1108,14 @@ offset_left = 723.75
 offset_top = 20.0
 offset_right = 741.75
 offset_bottom = 38.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=25 freq=3.5][color=#e5c05c]~| Mega Headshot |~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]20% chance to deal 300% DMG on attack[/color][/font_size]"
+texture_normal = ExtResource("37_cydvc")
+texture_pressed = ExtResource("37_cydvc")
+texture_disabled = ExtResource("37_cydvc")
+script = ExtResource("9_u168j")
 
 [node name="SS" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1066,10 +1123,16 @@ offset_left = 566.75
 offset_top = 20.0
 offset_right = 584.75
 offset_bottom = 38.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=25 freq=3.5][color=#e5c05c]~| Rampage |~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]Gains +5% Cooldown Reduction 
+with each attack until moving
+ (max 50% CD)[/color][/font_size]"
+texture_normal = ExtResource("39_gil23")
+texture_pressed = ExtResource("39_gil23")
+texture_disabled = ExtResource("39_gil23")
+script = ExtResource("9_u168j")
 
 [node name="TT" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1077,10 +1140,17 @@ offset_left = 645.75
 offset_top = 20.0
 offset_right = 663.75
 offset_bottom = 38.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=25 freq=3.5][color=#e5c05c]~| Duel Mode |~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]If no allies are nearby
+ and only ONE enemy is within range,
+ gains + 50% DMG
+ gains Armor II[/color][/font_size]"
+texture_normal = ExtResource("40_5yo0q")
+texture_pressed = ExtResource("40_5yo0q")
+texture_disabled = ExtResource("40_5yo0q")
+script = ExtResource("9_u168j")
 
 [node name="MM" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1088,10 +1158,15 @@ offset_left = 448.75
 offset_top = 103.0
 offset_right = 466.75
 offset_bottom = 121.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#9b7bb5]~ Distance Bonus ~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]+ 25% DMG against distant enemies
+ (at least 30px)[/color][/font_size]"
+texture_normal = ExtResource("38_opw3u")
+texture_pressed = ExtResource("38_opw3u")
+texture_disabled = ExtResource("38_opw3u")
+script = ExtResource("9_u168j")
 
 [node name="DD" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1099,10 +1174,15 @@ offset_left = 448.75
 offset_top = 274.0
 offset_right = 466.75
 offset_bottom = 292.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2d1a2]Flesh Tax[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]Attacks deal 5% of enemy's MAX HP as bonus DMG
+(does not apply to bosses and base)[/color][/font_size]"
+texture_normal = ExtResource("39_1dcxl")
+texture_pressed = ExtResource("39_1dcxl")
+texture_disabled = ExtResource("39_1dcxl")
+script = ExtResource("9_u168j")
 
 [node name="NN" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1110,10 +1190,15 @@ offset_left = 528.0
 offset_top = 103.0
 offset_right = 546.0
 offset_bottom = 121.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#9b7bb5]~ Inferno Trigger ~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]After 7 attacks, attacks inflict Fire 
+(2s duration, total 20% HP)[/color][/font_size]"
+texture_normal = ExtResource("43_hrwx1")
+texture_pressed = ExtResource("43_hrwx1")
+texture_disabled = ExtResource("43_hrwx1")
+script = ExtResource("9_u168j")
 
 [node name="EE" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1121,10 +1206,15 @@ offset_left = 528.0
 offset_top = 274.0
 offset_right = 546.0
 offset_bottom = 292.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2d1a2]Better Aim[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]+ 25% Crit Chance
++ 25% Crit DMG[/color][/font_size]"
+texture_normal = ExtResource("40_s0n6i")
+texture_pressed = ExtResource("40_s0n6i")
+texture_disabled = ExtResource("40_s0n6i")
+script = ExtResource("9_u168j")
 
 [node name="OO" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1132,10 +1222,16 @@ offset_left = 607.0
 offset_top = 103.0
 offset_right = 625.0
 offset_bottom = 121.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#9b7bb5]~ Suppression Fire ~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]When hitting a nearby enemy,
+ has a 50% chance to apply Slow (-50% SPD for 2s) 
+and dash backward slightly[/color][/font_size]"
+texture_normal = ExtResource("41_0iiwl")
+texture_pressed = ExtResource("41_0iiwl")
+texture_disabled = ExtResource("41_0iiwl")
+script = ExtResource("9_u168j")
 
 [node name="FF" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1143,10 +1239,14 @@ offset_left = 607.0
 offset_top = 274.0
 offset_right = 625.0
 offset_bottom = 292.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2d1a2]Perfect Opener[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]First shot deals + 50% DMG[/color][/font_size]"
+texture_normal = ExtResource("42_4qem8")
+texture_pressed = ExtResource("42_4qem8")
+texture_disabled = ExtResource("42_4qem8")
+script = ExtResource("9_u168j")
 
 [node name="PP" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1154,10 +1254,16 @@ offset_left = 686.0
 offset_top = 103.0
 offset_right = 704.0
 offset_bottom = 121.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#9b7bb5]~ Step Back ~[/color][/wave][/font_size]
+[font_size=16][color=#444444]______________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]After the first hit, 
+dashes backward slightly and gains Strength 
+(+50% DMG for 10s)[/color][/font_size]"
+texture_normal = ExtResource("47_2n77e")
+texture_pressed = ExtResource("47_2n77e")
+texture_disabled = ExtResource("47_2n77e")
+script = ExtResource("9_u168j")
 
 [node name="GG" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1165,10 +1271,14 @@ offset_left = 686.0
 offset_top = 274.0
 offset_right = 704.0
 offset_bottom = 292.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#a2d1a2]Eagle Eye[/color][/wave][/font_size]
+[font_size=16][color=#444444]_________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]+ 30% Range[/color][/font_size]"
+texture_normal = ExtResource("43_c3fvs")
+texture_pressed = ExtResource("43_c3fvs")
+texture_disabled = ExtResource("43_c3fvs")
+script = ExtResource("9_u168j")
 
 [node name="AA" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1176,10 +1286,15 @@ offset_left = 485.5
 offset_top = 359.0
 offset_right = 503.5
 offset_bottom = 377.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#f2f2f2]Sniper[/color][/wave][/font_size]
+[font_size=16][color=#444444]_________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]+ 10% DMG
+- 5% CD[/color][/font_size]"
+texture_normal = ExtResource("44_q3nop")
+texture_pressed = ExtResource("44_q3nop")
+texture_disabled = ExtResource("44_q3nop")
+script = ExtResource("9_u168j")
 
 [node name="BB" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1187,10 +1302,16 @@ offset_left = 564.75
 offset_top = 359.0
 offset_right = 582.75
 offset_bottom = 377.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#f2f2f2]Gunner[/color][/wave][/font_size]
+[font_size=16][color=#444444]_________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]+ 5% DMG
++ 5% CD
+- 5% SPD[/color][/font_size]"
+texture_normal = ExtResource("45_0jcjp")
+texture_pressed = ExtResource("45_0jcjp")
+texture_disabled = ExtResource("45_0jcjp")
+script = ExtResource("9_u168j")
 
 [node name="CC" type="TextureButton" parent="SkilTreeBG/Marksman"]
 layout_mode = 0
@@ -1198,10 +1319,16 @@ offset_left = 643.75
 offset_top = 359.0
 offset_right = 661.75
 offset_bottom = 377.0
-scale = Vector2(3.86111, 3.86111)
-texture_normal = ExtResource("7_ga44u")
-texture_pressed = ExtResource("7_a5ee4")
-texture_disabled = ExtResource("7_yxysc")
+scale = Vector2(2.138, 2.138)
+tooltip_text = "[font_size=22][wave amp=20 freq=2][color=#f2f2f2]Duelist[/color][/wave][/font_size]
+[font_size=16][color=#444444]_________________________[/color][/font_size]
+[font_size=16][color=#bbbbbb]- 5% DMG
++ 5% HP
++ 5% CD[/color][/font_size]"
+texture_normal = ExtResource("51_l5poc")
+texture_pressed = ExtResource("51_l5poc")
+texture_disabled = ExtResource("51_l5poc")
+script = ExtResource("9_u168j")
 
 [node name="Tank" type="Control" parent="SkilTreeBG"]
 visible = false

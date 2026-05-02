@@ -51,6 +51,9 @@ extends Node2D
 @onready var weight_class = stats.weight_class
 @onready var debuff_duration_mult = stats.debuff_duration_mult
 @onready var buff_duration_mult = stats.buff_duration_mult
+@onready var skill_bar_max = stats.skill_bar_max 
+@onready var skill_bar_start_count = stats.skill_bar_start_count
+@onready var spell_shield_count = stats.spell_shield_count
 
 # --- SPECIFIKA TEMPLARA ---
 @export var block_chance: int = 10
@@ -86,6 +89,9 @@ func _ready() -> void:
 	health_bar.max_hp = HP0
 	health_bar.current_hp = HP0
 	SkillTreeGl.skill_tree_prock_on_spawn(self) # PŘIDÁNO
+	$HP_Bar/Skill_Bar.set_max_charges(skill_bar_max) 
+	for i in range(skill_bar_start_count):
+		$HP_Bar/Skill_Bar.add_charge()
 
 func _process(delta: float) -> void:
 	current_animation.material = material
@@ -114,12 +120,11 @@ func _process(delta: float) -> void:
 		current_animation.play()
 	
 	if name_list.size() > 0 and rdy_to_attack and not Stuned and not is_attacking and not dead:
-		rdy_to_attack = false
-		if attack_count % 3 == 0 and Global.evolved_icon[stats.name] == true:
-			await multi_hit()
+		rdy_to_attack = false 
+		if $HP_Bar/Skill_Bar.current_charges >= skill_bar_max and Global.evolved_icon[stats.name] == true:
+			await on_evolve()
 		else:
 			await attack_sequence()
-		attack_count += 1
 
 # --- STANDARTNÍ ÚTOK (Nový systém) ---
 func attack_sequence():
@@ -134,7 +139,9 @@ func attack_sequence():
 	if dead == false:
 		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG, attack_effects)
 		process_attack_results(result)
-		
+		$HP_Bar/Skill_Bar.add_charge() 
+		attack_count += 1
+
 	await attack_animation.animation_finished
 	$AttackCD.start(CD)
 	idle = true
@@ -142,7 +149,7 @@ func attack_sequence():
 	can_block = true
 
 # --- MULTI HIT EVOLVE (Nový systém - zasáhne 2x!) ---
-func multi_hit():
+func on_evolve():
 	can_block = false
 	idle = false
 	is_attacking = true
@@ -162,6 +169,8 @@ func multi_hit():
 	if dead == false:
 		var result2 = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG * on_evolve_dmg, attack_effects)
 		process_attack_results(result2)
+		$HP_Bar/Skill_Bar.use_skill()
+
 	await on_evolve_animation.animation_finished
 	
 	$AttackCD.start(CD)
@@ -172,9 +181,6 @@ func multi_hit():
 func process_attack_results(result: Dictionary):
 	if result.hit_count == 0:
 		return
-	if result.killed_targets.size() > 0:
-		SkillTreeGl.skill_tree_prock_on_kill(self)
-
 	for effect in on_attack_effects:
 		effect.call(result, self)
 

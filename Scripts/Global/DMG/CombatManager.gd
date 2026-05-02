@@ -8,7 +8,6 @@ extends Node
 const FACTION_MATCHUPS: Dictionary = {
 	"Skeletons": {
 		"Divine": 1.2,  # Skeleton dostane o 20 % víc dmg od Divine
-		#"Blunt": 1.5,   # Od palcátů dostane o 50 % víc
 		#"Poison": 0.0   # Je imunní vůči jedu (dmg * 0)
 	},
 	"Orc": {
@@ -35,17 +34,20 @@ func request_attack(attacker: Node, targets: Array, damage_amount: float, effect
 		
 	var limit = 1 
 	if attacker.get("stats") and "max_targets" in attacker.stats:
-		limit = attacker.stats.max_targets
+		limit = attacker.max_targets
 	
-	if targets.size() > limit: 
-		targets.sort_custom(func(a, b):
-			var dist_a = a.global_position.distance_squared_to(attacker.global_position)
-			var dist_b = b.global_position.distance_squared_to(attacker.global_position)
-			print(dist_a, " = a, ",dist_b," = b")
-			return dist_a < dist_b
-		)
-		targets = targets.slice(0, limit)
-		
+	if targets.size() > limit:
+		if attacker.is_in_group("Spray_Fire"):
+			# Zamíchá pole cílů naprosto náhodně! 
+			targets.shuffle()
+		else: 
+			targets.sort_custom(func(a, b):
+				var dist_a = a.global_position.distance_squared_to(attacker.global_position)
+				var dist_b = b.global_position.distance_squared_to(attacker.global_position)
+				print(dist_a, " = a, ",dist_b," = b")
+				return dist_a < dist_b
+			)
+	targets = targets.slice(0, limit)
 	for target in targets:
 		apply_global_knockback(attacker,target,attacker.knockback_power,0.25)
 
@@ -54,9 +56,9 @@ func request_attack(attacker: Node, targets: Array, damage_amount: float, effect
 	var final_damage = damage_amount
 	var is_crit = false
 	if attacker.get("stats"):
-		if randf() < attacker.stats.crit_chance:
+		if randf() < attacker.crit_chance:
 			is_crit = true
-			final_damage *= attacker.stats.crit_multiplier
+			final_damage *= attacker.crit_multiplier
 	# --- CRIT LOGIKA KONEC ---
 
 	for target in targets: 
@@ -80,6 +82,45 @@ func request_attack(attacker: Node, targets: Array, damage_amount: float, effect
 					Fx.show_skill(target,"Curse Of Shattering",SkillTreeGl.armor_debuff_modifiers)
 			if attacker.is_in_group("Plague_Cloud"):
 				SkillTreeGl.spawn_damage_zone(target.global_position,attacker.DMG/10,5,attacker)
+			if attacker.is_in_group("Flesh_Tax") and target.weight_class != "immovable":
+				current_target_damage += target.HP0*0.05
+				print(current_target_damage)
+			if attacker.is_in_group("Burn_The_Witch"):
+				var current_class = Global.ally_classes.get(target.stats.name)
+				if current_class == "Mage":
+					current_target_damage *= 1.35
+			if attacker.is_in_group("Distance_Bonus"):
+				var distance_threshold_squared = 900
+				if attacker.global_position.distance_squared_to(target.global_position) > distance_threshold_squared:
+					current_target_damage *= 1.25
+			if attacker.is_in_group("Inferno_Trigger"):
+				if attacker.attack_count >= 7:
+					if attacker.get_meta("fire_hits", false):
+						print("Inferno Trigger se uz procnulo")
+					else:
+						attacker.set_meta("fire_hits",true)
+						attacker.attack_effects.append(StatusEffect.new("burn", 2.0, 0.05, 1.0))
+						Fx.show_skill(attacker,"Inferno Trigger",Color.ORANGE_RED)
+			if attacker.is_in_group("Mega_Headshot"):
+				if randf() <= 0.20:
+					current_target_damage *= 3
+					Fx.show_skill(attacker,"MEGA HEADSHOT!",Color.RED)
+			if attacker.is_in_group("Suppression_Fire"):
+				var radar = attacker.find_child("SuppressionFire", true, false)
+				if radar != null:
+					if "units_in_range" in radar:
+						if target in radar.units_in_range:
+							if randf() <= 0.5:
+								effects.append(StatusEffect.new("slow", 2.0, 0.5, 1.0))
+								var skok_vzdalenost = 25
+								if attacker.is_in_group("Ally"):
+									get_tree().create_tween().tween_property(attacker, "position:x", attacker.position.x + skok_vzdalenost, 0.2)
+								elif attacker.is_in_group("Enemy"):
+									get_tree().create_tween().tween_property(attacker, "position:x", attacker.position.x - skok_vzdalenost, 0.2)
+			if attacker.is_in_group("Rampage"):
+				SkillTreeGl.zkontroluj_rampage_meta(attacker)
+			if attacker.is_in_group("Focus_Shot"):
+				current_target_damage = SkillTreeGl.vypocitej_focus_shot(attacker, current_target_damage)
 			# --- SKILL TREE LOGIKA KONEC---
 			
 			#Imunita z BuffManageru
@@ -92,6 +133,10 @@ func request_attack(attacker: Node, targets: Array, damage_amount: float, effect
 			# 2. ZÍSKÁNÍ SKUTEČNÉHO DMG Voláme take_hit a uložíme si, kolik to reálně ubralo
 			var dealt_amount = 0.0
 			if target.has_method("take_hit"):
+				if "spell_shield_count" in target:
+					if target.spell_shield_count >= 1:
+						current_target_damage = 0
+						target.spell_shield_count -= 1
 				dealt_amount = target.take_hit(current_target_damage, attacker)
 			
 			# 3. ZAPISOVÁNÍ DO VÝSLEDKU
@@ -211,4 +256,4 @@ func apply_global_knockback(attacker: Node2D, target: Node2D, base_force: float,
 	tween.set_ease(Tween.EASE_OUT)
 	tween.tween_property(target, "global_position", target_pos, duration)
 	
-	print("🌪️ Knockback aplikován na ", target.name, " silou ", final_force)
+	print("Knockback aplikován na ", target.name, " silou ", final_force)

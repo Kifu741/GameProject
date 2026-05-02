@@ -57,7 +57,7 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -81.0
+offset_left = -97.0
 offset_top = 16.0
 offset_right = 209.0
 offset_bottom = 316.0
@@ -127,9 +127,9 @@ texture_normal = ExtResource("17_stbw8")
 
 [node name="MissingItem1" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = -65.0
+offset_left = -70.0
 offset_top = 31.0
-offset_right = -47.0
+offset_right = -52.0
 offset_bottom = 49.0
 scale = Vector2(3.4, 3.4)
 texture_normal = ExtResource("18_817cw")
@@ -145,9 +145,9 @@ texture_normal = ExtResource("18_817cw")
 
 [node name="ItemSlot1" type="GridContainer" parent="."]
 layout_mode = 0
-offset_left = -57.0
+offset_left = -62.0
 offset_top = 39.0
-offset_right = -18.0
+offset_right = -23.0
 offset_bottom = 80.0
 mouse_filter = 2
 
@@ -161,10 +161,10 @@ mouse_filter = 2
 
 [node name="Label1" type="Label" parent="."]
 layout_mode = 0
-offset_left = -31.0
-offset_top = 96.0
-offset_right = 94.0
-offset_bottom = 172.0
+offset_left = -61.0
+offset_top = 114.0
+offset_right = 64.0
+offset_bottom = 190.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_constants/line_spacing = 17
 theme_override_constants/outline_size = 2
@@ -179,11 +179,21 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_constants/line_spacing = 17
 theme_override_constants/outline_size = 2
 
+[node name="Label3" type="Label" parent="."]
+layout_mode = 0
+offset_left = -59.0
+offset_top = 94.0
+offset_right = -19.0
+offset_bottom = 119.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 17
+theme_override_constants/outline_size = 2
+
 [node name="Bch-pixilart" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = -68.0
+offset_left = -93.0
 offset_top = 215.0
-offset_right = -60.0
+offset_right = -85.0
 offset_bottom = 223.0
 scale = Vector2(4, 4)
 texture_normal = ExtResource("7_lxkrt")
@@ -191,9 +201,9 @@ texture_disabled = ExtResource("8_hmuq5")
 
 [node name="Cd-pixilart" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = -64.0
+offset_left = -89.0
 offset_top = 184.0
-offset_right = -56.0
+offset_right = -81.0
 offset_bottom = 192.0
 scale = Vector2(4, 4)
 texture_normal = ExtResource("8_eovlg")
@@ -201,9 +211,9 @@ texture_disabled = ExtResource("10_3ilrj")
 
 [node name="Dmg-pixilart" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = -64.0
+offset_left = -89.0
 offset_top = 106.0
-offset_right = -56.0
+offset_right = -81.0
 offset_bottom = 114.0
 scale = Vector2(4, 4)
 texture_normal = ExtResource("9_3bigm")
@@ -211,9 +221,9 @@ texture_disabled = ExtResource("10_jo627")
 
 [node name="Hp-pixilart" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = -64.0
+offset_left = -89.0
 offset_top = 136.0
-offset_right = -56.0
+offset_right = -81.0
 offset_bottom = 144.0
 scale = Vector2(4, 4)
 texture_normal = ExtResource("10_kbw5l")
@@ -221,9 +231,9 @@ texture_disabled = ExtResource("14_nystp")
 
 [node name="Spd-pixilart" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = -69.0
+offset_left = -94.0
 offset_top = 160.0
-offset_right = -61.0
+offset_right = -86.0
 offset_bottom = 168.0
 scale = Vector2(4, 4)
 texture_normal = ExtResource("11_xfnnx")
@@ -289,7 +299,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -585.0
 offset_top = -117.0
-offset_right = -45.0
+offset_right = -107.0
 offset_bottom = 324.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -312,10 +322,10 @@ columns = 7
 
 [node name="ItemsCloseButton" type="Button" parent="ItemWindow"]
 layout_mode = 0
-offset_left = 487.0
-offset_top = 12.0
-offset_right = 529.0
-offset_bottom = 57.0
+offset_left = 414.0
+offset_top = 14.0
+offset_right = 463.0
+offset_bottom = 72.0
 text = "X"
 
 [connection signal="pressed" from="Button2" to="Button2" method="_on_pressed"]

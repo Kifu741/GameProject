@@ -52,9 +52,12 @@ extends Node2D
 @onready var weight_class = stats.weight_class
 @onready var debuff_duration_mult = stats.debuff_duration_mult
 @onready var buff_duration_mult = stats.buff_duration_mult
+@onready var skill_bar_max = stats.skill_bar_max
+@onready var skill_bar_start_count = stats.skill_bar_start_count
+@onready var spell_shield_count = stats.spell_shield_count
 
 # --- SPECIFIKA ARCHERA ---
-@onready var on_evolve_dmg: float = 3
+@onready var on_evolve_dmg: float = 2
 @onready var special_dmg: float = 1
 
 # --- SYSTÉMOVÁ POLE PRO COMBAT MANAGER A SKILLTREE ---
@@ -62,6 +65,7 @@ var attack_effects: Array[StatusEffect] = []
 var on_attack_effects: Array[Callable] = []    
 var damage_taken_modifiers: Array[Callable] = []
 var on_hit_reactions_modifiers: Array[Callable] = []
+
 
 func set_stats(value: UnitStats) -> void: 
 	stats = value 
@@ -79,7 +83,9 @@ func _ready() -> void:
 	health_bar.max_hp = HP0
 	health_bar.current_hp = HP0
 	SkillTreeGl.skill_tree_prock_on_spawn(self) # PŘIDÁNO
-
+	$HP_Bar/Skill_Bar.set_max_charges(skill_bar_max)
+	for i in range(skill_bar_start_count):
+		$HP_Bar/Skill_Bar.add_charge()
 func _process(delta: float) -> void:
 	current_animation.material = material
 	walk_animation.speed_scale = animation_speed
@@ -107,15 +113,11 @@ func _process(delta: float) -> void:
 		current_animation.play()
 
 	if name_list.size() > 0 and rdy_to_attack and not Stuned and not is_attacking and not dead:
-		rdy_to_attack = false
-		
-		# SPECIFICKÁ LOGIKA ARCHERA ZACHOVÁNA
-		if attack_count % 3 == 0 and Global.evolved_icon[stats.name] == true:
+		rdy_to_attack = false 
+		if $HP_Bar/Skill_Bar.current_charges >= skill_bar_max and Global.evolved_icon[stats.name] == true:
 			await on_evolve()
 		else:
 			await attack_sequence()
-		attack_count += 1
-
 # --- STANDARTNÍ ÚTOK (Nový systém) ---
 func attack_sequence(): 
 	idle = false
@@ -128,6 +130,8 @@ func attack_sequence():
 	if dead == false:
 		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG, attack_effects)
 		process_attack_results(result)
+		$HP_Bar/Skill_Bar.add_charge() #pecka
+		attack_count += 1
 		
 	await attack_animation.animation_finished
 	$AttackCD.start(CD)
@@ -144,9 +148,10 @@ func on_evolve() -> void:
 	on_evolve_animation.play("utok2")
 	
 	if dead == false:
-		# Zde se DMG násobí jeho specifickým on_evolve_dmg (3x)
-		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG * on_evolve_dmg, attack_effects)
+		# Zde se DMG násobí jeho specifickým on_evolve_dmg (2x)
+		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG * on_evolve_dmg * on_evolve_dmg_mult, attack_effects)
 		process_attack_results(result)
+		$HP_Bar/Skill_Bar.use_skill() 
 		
 	await on_evolve_animation.animation_finished
 	$AttackCD.start(CD)
@@ -156,9 +161,6 @@ func on_evolve() -> void:
 func process_attack_results(result: Dictionary):
 	if result.hit_count == 0:
 		return
-	if result.killed_targets.size() > 0:
-		SkillTreeGl.skill_tree_prock_on_kill(self)
-
 	for effect in on_attack_effects:
 		effect.call(result, self)
 

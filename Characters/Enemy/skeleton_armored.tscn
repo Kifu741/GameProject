@@ -371,9 +371,9 @@ sprite_frames = SubResource("SpriteFrames_874n0")
 
 [node name="HP_Bar" parent="." instance=ExtResource("8_tvjyw")]
 offset_left = -1.0
-offset_top = -21.0
+offset_top = -23.0
 offset_right = 17.0
-offset_bottom = -17.0
+offset_bottom = -19.0
 metadata/_edit_use_anchors_ = true
 
 [node name="SpecialAnimation" type="AnimatedSprite2D" parent="."]

@@ -5,6 +5,7 @@ extends Control
 @onready var item_window: NinePatchRect = $ItemWindow
 @onready var selected_container: HBoxContainer = $SelectedContainer
 var vybrany: String = ""
+var vybrana_unit
 var vybrany_zmena = true
 var zmena_itemu = false
 @onready var characters_data = Global.owned_characters
@@ -15,6 +16,8 @@ var last_child_count: int = 0
 @onready var itemslot2 :  GridContainer = $ItemSlot2
 @onready var Label1 : Label = $Label1
 @onready var Label2 : Label = $Label2
+@onready var Label3 : Label = $Label3
+@onready var Label4 : Label = $Label4
 
 var DMG1 = 0
 var HP1 = 0
@@ -57,7 +60,6 @@ func _ready():
 		# ✅ Přidáme signalizaci výběru
 		icon_instance.set_meta("character_name", data.name)  # Uložíme jméno postavy
 		icon_instance.set_meta("spawner_path", data.spawner_path)  # Přidáme spawner_path!
-		
 		# Nastavíme text labelu, pokud existuje
 		if icon_instance.has_node("Label"):
 			if Global.postavy.has(data.name):
@@ -98,6 +100,7 @@ func _process(delta):
 		if vybrany != "":
 			await get_tree().process_frame
 			_add_items_to_slot(vybrany)
+			update_unit_stats_label(vybrany)
 	if vybrany != "" : #dava popisky k itemum
 		if itemslot1.get_child_count() == 1: #má v sobě ikonku
 			var left_item = itemslot1.get_child(0)
@@ -129,7 +132,8 @@ func _drop_data(position, data):
 
 		# Uložíme do Global.upgrade
 		vybrany = character_name  # Vjyčistíme předchozí postavy (vždy jedna)
-		
+		vybrana_unit = data
+		vybrany_zmena = true  # OPRAVA: Řekneme systému, že proběhla změna!
 		print("✅ Uložena postava:", character_name, "| Spawner:", spawner_path)
 
 	# Pokud přetahujeme zpět do `grid`, odstraníme ji ze seznamu
@@ -144,6 +148,7 @@ func move_icon_to_slot(clicked_icon: TextureButton) -> void: #dá jednotku do sl
 		grid.remove_child(clicked_icon)
 		selected_container.add_child(clicked_icon)
 		vybrany = clicked_icon.name
+		vybrana_unit = clicked_icon  # OPRAVA: Odkomentováno a vráceno!
 		vybrany_zmena = true
 	elif selected_container.get_child(0) != clicked_icon:
 		var icon_in_slot = selected_container.get_child(0)
@@ -153,6 +158,7 @@ func move_icon_to_slot(clicked_icon: TextureButton) -> void: #dá jednotku do sl
 		selected_container.add_child(clicked_icon)
 		grid.add_child(icon_in_slot)
 		vybrany = clicked_icon.name
+		vybrana_unit = clicked_icon  # OPRAVA: Přidáno i sem!
 		vybrany_zmena = true
 
 func move_item_icon_to_slot(clicked_icon: TextureButton) -> void: 
@@ -161,6 +167,7 @@ func move_item_icon_to_slot(clicked_icon: TextureButton) -> void:
 		item_grid.add_child(clicked_icon)
 		ItemManager.unequip_item(clicked_icon.name)
 		Label1.text = ""
+		print("TADY jde out")
 		return
 	if clicked_icon.get_parent() == itemslot2:
 		itemslot2.remove_child(clicked_icon)
@@ -176,6 +183,7 @@ func move_item_icon_to_slot(clicked_icon: TextureButton) -> void:
 			itemslot1.add_child(clicked_icon)
 			ItemManager.assign_item_to_character(clicked_icon.name,vybrany)
 			Label1.text = get_item_stats_text(clicked_icon.name,1)
+			print("TADY jde in")
 			return
 	if clicked_icon.get_parent() == item_grid and itemslot1.get_child_count() != 0 and itemslot2.get_child_count() == 0 :
 		if $SelectedContainer.get_child_count() == 0: #pokud není žádná unit vybrána
@@ -328,6 +336,36 @@ func dissable_mini_icons():
 		$"Bch-pixilart2".disabled = true
 	else:
 		$"Bch-pixilart2".disabled = false
+
+func update_unit_stats_label(unit_name: String) -> void:
+	# 1. Sestavíme přesnou cestu k .tres souboru podle jména jednotky
+	var resource_path = "res://Data/Units/Ally/" + unit_name + ".tres"
+	
+	# 2. Zkontrolujeme, jestli soubor na dané cestě existuje
+	if ResourceLoader.exists(resource_path):
+		# 3. Načteme resource
+		var unit_data = load(resource_path)
+		
+		# 4. Vytáhneme hodnoty přesně podle tvých názvů proměnných z obrázku/dat
+		var hp_val = unit_data.HP
+		var dmg_val = unit_data.Dmg
+		var cd_val = unit_data.CD
+		var spd_val = abs(unit_data.speed)
+		var bch_val = unit_data.BuffChance
+		
+		# 5. Sestavíme text a vložíme ho do Label3 přesně podle tvého zadání
+		var result = ""
+		result += str(dmg_val) + " DMG\n"
+		result += str(hp_val) + " HP\n"
+		result += str(spd_val) + " SPD\n"
+		result += str(cd_val) + " CD\n"
+		result += str(bch_val) + " BCH"
+		
+		Label3.text = result
+	else:
+		# Vypsání chyby do konzole, pokud soubor neexistuje (dobré pro kontrolu překlepů)
+		print("❌ Chyba: Resource pro jednotku '", unit_name, "' nebyl nalezen na cestě: ", resource_path)
+		Label3.text = "Data nenalezena"
 
 func open_item_window():
 	if Global.open_item_window == true:

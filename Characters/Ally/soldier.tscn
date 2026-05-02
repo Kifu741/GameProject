@@ -354,9 +354,9 @@ flip_h = true
 
 [node name="HP_Bar" parent="." instance=ExtResource("8_0mdep")]
 offset_left = 1.0
-offset_top = -22.0
+offset_top = -26.0
 offset_right = 19.0
-offset_bottom = -18.0
+offset_bottom = -22.0
 
 [node name="OnEvolveAnimation" type="AnimatedSprite2D" parent="."]
 visible = false
@@ -379,8 +379,8 @@ monitorable = false
 position = Vector2(-15.75, -9)
 shape = SubResource("RectangleShape2D_ygw0x")
 
-[connection signal="body_entered" from="dmg_areax" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="dmg_areax" to="." method="_on_dmg_areax_body_entered"]
+[connection signal="body_entered" from="dmg_areax" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="dmg_areax" to="." method="_on_dmg_areax_body_exited"]
 [connection signal="timeout" from="AttackCD" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="dmg_areax2" to="." method="_on_dmg_areax_2_body_entered"]

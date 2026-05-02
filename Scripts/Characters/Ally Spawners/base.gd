@@ -16,10 +16,11 @@ var damage_taken_modifiers: Array[Callable] = []
 # Seznam funkcí, které reagují PO zásahu (např. Thorns, Rage gain)
 var on_hit_reactions_modifiers: Array[Callable] = []
 
+
 func _ready() -> void: #při spuštění
 	health_bar.max_hp = HP0
 	health_bar.current_hp = HP0
-
+	$HP_Bar/Skill_Bar.visible = false
 func take_hit(damage: float, attacker: Node) -> float:
 	if Global.game_end == true: return 0.0
 	if dead: return 0.0

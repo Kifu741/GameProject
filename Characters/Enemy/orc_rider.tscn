@@ -406,10 +406,10 @@ frame = 3
 frame_progress = 0.00191379
 
 [node name="HP_Bar" parent="." instance=ExtResource("8_pnw17")]
-offset_left = -2.0
-offset_top = -27.0
-offset_right = 16.0
-offset_bottom = -23.0
+offset_left = -3.0
+offset_top = -31.0
+offset_right = 15.0
+offset_bottom = -27.0
 metadata/_edit_use_anchors_ = true
 
 [node name="SpecialAnimation" type="AnimatedSprite2D" parent="."]
@@ -421,11 +421,9 @@ frame_progress = 1.0
 
 [node name="OnEvolveAnimation" type="AnimatedSprite2D" parent="."]
 visible = false
-position = Vector2(6, -1)
+position = Vector2(12, -1)
 sprite_frames = SubResource("SpriteFrames_ue885")
 animation = &"utok1"
-frame = 5
-frame_progress = 1.0
 
 [connection signal="body_entered" from="dmg_area" to="." method="_on_dmg_area_body_entered"]
 [connection signal="body_exited" from="dmg_area" to="." method="_on_dmg_area_body_exited"]

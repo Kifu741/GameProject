@@ -334,10 +334,9 @@ frame_progress = 1.0
 flip_h = true
 
 [node name="HP_Bar" parent="." instance=ExtResource("6_jgf8p")]
-offset_left = -1.0
-offset_top = -22.0
-offset_right = 17.0
-offset_bottom = -18.0
+offset_top = -27.0
+offset_right = 18.0
+offset_bottom = -23.0
 
 [node name="IdleAnimation" type="AnimatedSprite2D" parent="."]
 visible = false
@@ -355,7 +354,7 @@ offset_right = 19.0
 offset_bottom = -22.0
 columns = 10
 
-[connection signal="body_entered" from="dmg_areax" to="." method="_on_dmg_areax_body_entered"]
 [connection signal="body_entered" from="dmg_areax" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="dmg_areax" to="." method="_on_dmg_areax_body_entered"]
 [connection signal="body_exited" from="dmg_areax" to="." method="_on_dmg_areax_body_exited"]
 [connection signal="timeout" from="AttackCD" to="." method="_on_timer_timeout"]

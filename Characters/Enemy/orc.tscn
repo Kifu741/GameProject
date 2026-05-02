@@ -275,9 +275,9 @@ frame_progress = 0.103364
 
 [node name="HP_Bar" parent="." instance=ExtResource("8_w402m")]
 offset_left = -2.0
-offset_top = -22.0
+offset_top = -24.0
 offset_right = 16.0
-offset_bottom = -18.0
+offset_bottom = -20.0
 
 [connection signal="body_entered" from="dmg_area" to="." method="_on_dmg_area_body_entered"]
 [connection signal="body_exited" from="dmg_area" to="." method="_on_dmg_area_body_exited"]

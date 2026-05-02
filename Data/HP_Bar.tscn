@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://barylf3pmi1fb"]
+[gd_scene load_steps=3 format=3 uid="uid://barylf3pmi1fb"]
 
 [ext_resource type="Script" path="res://Scripts/Components/HP_Bar.gd" id="1_nmlpk"]
+[ext_resource type="Script" path="res://Scripts/Components/skill_bar.gd" id="2_v5nl2"]
 
 [node name="HP_Bar" type="Control"]
 layout_mode = 3
@@ -15,3 +16,10 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="SubViewport" type="SubViewport" parent="."]
+
+[node name="Skill_Bar" type="Control" parent="."]
+anchors_preset = 0
+offset_top = 4.0
+offset_right = 18.0
+offset_bottom = 7.0
+script = ExtResource("2_v5nl2")

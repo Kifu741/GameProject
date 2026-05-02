@@ -115,7 +115,7 @@ anchor_bottom = 0.5
 offset_left = -92.0
 offset_top = -57.0
 offset_right = 92.0
-offset_bottom = 24.0
+offset_bottom = 55.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_dhb0f")
@@ -138,20 +138,20 @@ horizontal_alignment = 1
 
 [node name="yes" type="Button" parent="LeaveMenu"]
 layout_mode = 0
-offset_left = 110.0
-offset_top = 48.0
-offset_right = 157.0
-offset_bottom = 74.0
+offset_left = 104.0
+offset_top = 68.0
+offset_right = 162.0
+offset_bottom = 103.0
 theme = ExtResource("8_l8dyg")
 theme_override_font_sizes/font_size = 17
 text = "Yes"
 
 [node name="no" type="Button" parent="LeaveMenu"]
 layout_mode = 0
-offset_left = 25.0
-offset_top = 48.0
-offset_right = 72.0
-offset_bottom = 74.0
+offset_left = 28.0
+offset_top = 68.0
+offset_right = 77.0
+offset_bottom = 103.0
 theme = ExtResource("8_l8dyg")
 theme_override_font_sizes/font_size = 17
 text = "No"
@@ -166,10 +166,10 @@ color = Color(0, 0, 0, 1)
 
 [node name="Label" type="Label" parent="LoadingScreen"]
 layout_mode = 0
-offset_left = 367.0
-offset_top = 258.0
-offset_right = 446.0
-offset_bottom = 281.0
+offset_left = 332.0
+offset_top = 251.0
+offset_right = 424.0
+offset_bottom = 276.0
 text = "Loading...."
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

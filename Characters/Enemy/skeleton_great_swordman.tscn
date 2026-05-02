@@ -374,9 +374,9 @@ scale = Vector2(0.85, 0.85)
 sprite_frames = SubResource("SpriteFrames_nmknp")
 
 [node name="HP_Bar" parent="." instance=ExtResource("8_1oh8a")]
-offset_top = -20.0
+offset_top = -23.0
 offset_right = 18.0
-offset_bottom = -16.0
+offset_bottom = -19.0
 metadata/_edit_use_anchors_ = true
 
 [node name="SpecialAnimation" type="AnimatedSprite2D" parent="."]
@@ -385,6 +385,8 @@ position = Vector2(6, -4)
 scale = Vector2(0.85, 0.85)
 sprite_frames = SubResource("SpriteFrames_q2mui")
 animation = &"utok2"
+frame = 2
+frame_progress = 1.0
 
 [connection signal="body_entered" from="dmg_area" to="." method="_on_dmg_area_body_entered"]
 [connection signal="body_exited" from="dmg_area" to="." method="_on_dmg_area_body_exited"]

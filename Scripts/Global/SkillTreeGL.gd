@@ -12,12 +12,14 @@ const BOOOOOM_RANGE = preload("res://Scenes/SkillTree/Skils/boooom_range.tscn")
 const ARROWPROOF_RANGE = preload("res://Scenes/SkillTree/Skils/arrowproof_range.tscn")
 const AGGAINST_ALL_ODS_RANGE = preload("res://Scenes/SkillTree/Skils/against_all_ods_range.tscn")
 const SPELL_COLLAPSE = preload("res://Scenes/SkillTree/Skils/spell_collapse_range.tscn")
+const SUPPRESSION_FIRE_RANGE = preload("res://Scenes/SkillTree/Skils/suppression_fire_range.tscn")
+const DUEL_MODE_RANGE = preload("res://Scenes/SkillTree/Skils/duel_mode_range.tscn")
 
 const dmg_color = Color.WHITE
 const crit_execute = Color.DARK_RED
 const tank_class_color = Color.DIM_GRAY
 const bruiser_class_color = Color.INDIAN_RED
-const scout_class_color = Color.DARK_ORANGE
+const scout_class_color = Color.WEB_GREEN
 const marksman_class_color = Color.DODGER_BLUE
 const mage_class_color = Color.WEB_PURPLE
 const support_class_color = Color.SADDLE_BROWN
@@ -54,6 +56,7 @@ func skill_tree_prock_on_request_attack(unit):
 	for skill in SkillTreeStorageGl.on_request_attack_skills.keys():
 		if SkillTreeStorageGl.on_request_attack_skills[skill].has(u_name):
 			call(skill, unit)
+	#TATO FUNKCE NEEXISTUJE V JEDNOTKÁCH, NIKDY SE NESPOUŠTÍ
 
 func skill_tree_prock_on_take_hit(unit):
 	var u_name = unit.stats.name
@@ -75,6 +78,8 @@ func request_attack_to_Combat_Manager(attacker: Node, targets: Array, damage_amo
 	#prostor na úpravy útoků skrze SkillTree
 	if attacker.is_in_group("First_Cast") and attacker.attack_count == 0:
 		new_damage *= 1.6
+	if attacker.is_in_group("Perfect_Opener") and attacker.attack_count == 0:
+		new_damage *= 1.5
 	var new_result = CombatManager.request_attack(new_attacker,new_targets,new_damage,new_effects) #závěr funkce, posílá dál do CombatManageru
 	#life steal funkce zde
 	#sem if pokud udela jednotka kill, tedy: if kill v new_result, pak zavolej funkci ze 
@@ -567,7 +572,7 @@ func Doombringer(unit: Node):
 
 func Scholar(unit: Node):
 	unit.HP0 += unit.stats.HP * 0.1 * int(Global.postavy[unit.stats.name] / 3)
-	unit.DMG += unit.stats.DMG * 0.1 * int(Global.postavy[unit.stats.name] / 3)
+	unit.DMG += unit.stats.Dmg * 0.1 * int(Global.postavy[unit.stats.name] / 3)
 	Fx.show_skill(unit,"Scholar",mage_class_color)
 
 func Mana_Storm(unit: Node):
@@ -579,3 +584,176 @@ func Mana_Storm(unit: Node):
 	unit.CD /= 1 +(0.02 * unlocked_mage_count) 
 	var text = "Mana Storm: " + str(unlocked_mage_count) + "x"
 	Fx.show_skill(unit,text,deffensive_buff)
+
+#---MARKSMAN CLASS---
+
+func Sniper(unit: Node):
+	unit.DMG *= 1.10
+	unit.CD *= 1.05
+	Fx.show_skill(unit,"Sniper",scout_class_color)
+
+func Gunner(unit: Node):
+	unit.DMG *= 1.05
+	unit.CD *= 0.95
+	unit.SPEED *= 0.95
+	Fx.show_skill(unit,"Gunner",scout_class_color)
+
+func Duelist(unit: Node):
+	unit.DMG *= 0.95
+	unit.CD *= 0.95
+	unit.HP = unit.HP * 1.05
+	unit.HP0 = unit.HP0 * 1.05 
+	Fx.show_skill(unit,"Duelist",scout_class_color)
+
+func Flesh_Tax(unit: Node):
+	unit.add_to_group("Flesh_Tax")
+	Fx.show_skill(unit,"Flesh Tax",offensive_buff)
+
+func Pierce(unit: Node):
+	unit.max_targets += 1
+	unit.DMG += 0.75
+	Fx.show_skill(unit,"Pierce",offensive_buff)
+
+func Burn_The_Witch(unit: Node):
+	unit.add_to_group("Burn_The_Witch")
+	Fx.show_skill(unit,"Burn The Witch",offensive_buff)
+
+func Distance_Bonus(unit: Node):
+	unit.add_to_group("Distance_Bonus")
+	Fx.show_skill(unit,"Distance Bonus",marksman_class_color)
+
+func Inferno_Trigger(unit: Node):
+	unit.add_to_group("Inferno_Trigger")
+	#Fx v CM
+
+func Better_Aim(unit: Node):
+	unit.crit_chance += 0.25
+	unit.crit_multiplier += 0.25
+
+func Perfect_Opener(unit: Node):
+	unit.add_to_group("Perfect_Opener")
+	Fx.show_skill(unit,"Perfect Opener",offensive_buff)
+
+func Eagle_Eye(unit: Node): 
+	var range_plus = unit.range * 1.30
+	unit.range_set_up(range_plus)
+	unit.range = range_plus
+	Fx.show_skill(unit,"Eagle Eye",offensive_buff)
+
+func Quick_Reload(unit: Node): 
+	for i in range(3):
+		unit.get_node("HP_Bar/Skill_Bar").add_charge()
+	Fx.show_skill(unit,"Quick Reload",crit_execute)
+
+func Specialist(unit: Node):
+	unit.on_evolve_dmg_mult *= 1.4
+	Fx.show_skill(unit,"Specialist",offensive_buff)
+
+func Spray_Fire(unit: Node):
+	unit.add_to_group("Spray_Fire")
+	unit.DMG *= 1.1
+	unit.CD *= 0.9
+	Fx.show_skill(unit,"Spray Fire",offensive_buff)
+
+func Mega_Headshot(unit: Node):
+	unit.add_to_group("Mega_Headshot")
+	#Fx v CM
+
+func Step_Back(unit: Node) -> bool:
+	if unit.get_meta("step_back_prock", false):
+		return false # Už bylo použito, damage projde
+	# Pokud jsme se dostali sem, skill se právě aktivuje
+	unit.set_meta("step_back_prock", true)
+	if is_instance_valid(unit) and "dead" in unit and not unit.dead:
+		var skok_vzdalenost = 50
+		if unit.is_in_group("Ally"):
+			get_tree().create_tween().tween_property(unit, "position:x", unit.position.x + skok_vzdalenost, 0.2)
+		elif unit.is_in_group("Enemy"):
+			get_tree().create_tween().tween_property(unit, "position:x", unit.position.x - skok_vzdalenost, 0.2)
+		Fx.show_skill(unit, "Step Back", scout_class_color)
+		BuffManager.apply_DmgBoost(unit,unit.DMG,1.50,10,1)
+		return true
+	return false
+
+func Herbalist(unit: Node):
+	unit.buff_duration_mult *= 1.3
+	Fx.show_skill(unit,"Herbalist",deffensive_buff)
+
+func Suppression_Fire(unit: Node):
+	var center_node = unit.get_node_or_null("CollisionShape2D") #hledame stred jednotky
+	if center_node == null:
+		center_node = unit
+	else:
+		var suppression_fire_range_instance = SUPPRESSION_FIRE_RANGE.instantiate()
+		suppression_fire_range_instance.name = "SuppressionFire"
+		center_node.add_child(suppression_fire_range_instance)
+	unit.add_to_group("Suppression_Fire")
+
+func Rampage(unit: Node):
+	unit.add_to_group("Rampage")
+
+func zkontroluj_rampage_meta(unit: Node):
+	var current_pos = unit.global_position
+	# --- 1. ZÁCHRANA PŮVODNÍHO COOLDOWNU ---
+	# Pokud střílí úplně poprvé, uložíme si jeho čistý CD do lepíku.
+	# get_meta se zeptá: "Máš původní CD?" Pokud ne, vezme jeho aktuální (čistý) unit.CD
+	var base_cd = unit.get_meta("rampage_base_cd", unit.CD)
+	if not unit.has_meta("rampage_base_cd"):
+		unit.set_meta("rampage_base_cd", base_cd) # Navždy si zapamatuje čistý základ
+	# --- 2. ČTENÍ STACKŮ A POZICE ---
+	var last_pos = unit.get_meta("rampage_last_pos", current_pos)
+	var stacks = unit.get_meta("rampage_stacks", 0)
+	# --- 3. LOGIKA STACKOVÁNÍ ---
+	if current_pos.distance_to(last_pos) < 1.0:
+		stacks += 1
+		if stacks > 10:
+			stacks = 10 # Maximálně 10 stacků
+		Fx.show_skill(unit, "RAMPAGE " + str(stacks), Color.DARK_ORANGE)
+	else:
+		stacks = 1 # Reset po pohybu
+		Fx.show_skill(unit, "Rampage Reset", Color.GRAY)
+	# Uložíme nové hodnoty do lepíků
+	unit.set_meta("rampage_last_pos", current_pos)
+	unit.set_meta("rampage_stacks", stacks)
+	# --- 4. BEZPEČNÝ VÝPOČET COOLDOWNU ---
+	# Spočítáme bonus: 5% za stack, max 50% (0.50)
+	var cd_sleva = stacks * 0.05 
+	# Aplikujeme slevu na ten PŮVODNÍ ZAPAMATOVANÝ ZÁKLAD, ne na ten aktuální!
+	# Tím pádem se to nikdy nepropadne do nekonečna.
+	unit.CD = base_cd * (1.0 - cd_sleva)
+
+func Duel_Mode(unit: Node):
+	var center_node = unit.get_node_or_null("CollisionShape2D")
+	if center_node == null:
+		center_node = unit
+	# Vytvoření instance radaru
+	var duel_mode_radar = DUEL_MODE_RANGE.instantiate()
+	duel_mode_radar.name = "DuelMode"
+	# PROPOJENÍ: Řekneme radaru, kdo je jeho "páníček"
+	duel_mode_radar.moje_jednotka = unit 
+	# Nalepíme radar na jednotku
+	center_node.add_child(duel_mode_radar)
+	unit.add_to_group("Duel_Mode")
+
+func Focus_Shot(unit: Node):
+	unit.add_to_group("Focus_Shot")
+
+func vypocitej_focus_shot(unit: Node, zakladni_dmg: float) -> float:
+	var nyni = Time.get_ticks_msec() # Aktuální čas v ms
+	
+	# 1. Přečteme, kdy se naposledy útočilo (pokud nikdy, dáme 0)
+	var posledni_utok = unit.get_meta("focus_last_attack_time", 0)
+	
+	# 2. Rozdíl v čase (5 vteřin = 5000 ms)
+	var rozdil = nyni - posledni_utok
+	var vysledna_dmg = zakladni_dmg
+	
+	if rozdil >= 8000:
+		# Uplynulo dost času! Bonus +30%
+		vysledna_dmg = zakladni_dmg * 1.3
+		Fx.show_skill(unit, "Focus Shot", Color.ORANGE_RED)
+	
+	# 3. Aktualizujeme lepík na aktuální čas (každý útok resetuje časovač)
+	unit.set_meta("focus_last_attack_time", nyni)
+	
+	return vysledna_dmg

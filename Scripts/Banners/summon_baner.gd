@@ -14,3 +14,11 @@ func _on_button_pressed() -> void:
 func _ready() -> void:
 	$Button2.visible = Global.new_unit
 	$Button3.text = Summon.last_summoned_name
+
+func _on_button_3_pressed() -> void:
+	if Global.next_opening_item == true:
+		return
+	else:
+		queue_free()
+		get_tree().change_scene_to_file("res://Scenes/MainScenes/hall_of_units.tscn")
+		Global.in_level_selection = false

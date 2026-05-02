@@ -353,9 +353,9 @@ flip_h = true
 
 [node name="HP_Bar" parent="." instance=ExtResource("9_s6ax4")]
 offset_left = 4.0
-offset_top = -28.0
+offset_top = -32.0
 offset_right = 22.0
-offset_bottom = -24.0
+offset_bottom = -28.0
 
 [node name="BuffSlot" type="GridContainer" parent="."]
 offset_left = -1.0
@@ -364,7 +364,7 @@ offset_right = 19.0
 offset_bottom = -28.0
 columns = 10
 
-[connection signal="body_entered" from="dmg_areax" to="." method="_on_dmg_areax_body_entered"]
 [connection signal="body_entered" from="dmg_areax" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="dmg_areax" to="." method="_on_dmg_areax_body_entered"]
 [connection signal="body_exited" from="dmg_areax" to="." method="_on_dmg_areax_body_exited"]
 [connection signal="timeout" from="AttackCD" to="." method="_on_timer_timeout"]

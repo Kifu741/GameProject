@@ -25,3 +25,6 @@ knockback_power = 0.0
 weight_class = "medium"
 debuff_duration_mult = 1.0
 buff_duration_mult = 1.0
+skill_bar_start_count = 0
+skill_bar_max = 5
+spell_shield_count = 0

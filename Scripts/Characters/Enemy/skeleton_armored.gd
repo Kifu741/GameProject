@@ -15,6 +15,8 @@ extends Node2D
 @onready var idle_animation: AnimatedSprite2D = $IdleAnimation
 @onready var special_animation: AnimatedSprite2D = $SpecialAnimation
 @onready var on_evolve_animation: AnimatedSprite2D = $OnEvolveAnimation
+@onready var skill_bar_max = stats.skill_bar_max 
+@onready var skill_bar_start_count = stats.skill_bar_start_count
 
 # --- NEPŘÁTELSKÉ ŠKÁLOVÁNÍ ---
 @onready var HP0 = stats.HP * Global.danger_multiplier
@@ -60,7 +62,7 @@ var attack_count: int = 0
 @onready var weight_class = stats.weight_class
 @onready var debuff_duration_mult = stats.debuff_duration_mult
 @onready var buff_duration_mult = stats.buff_duration_mult
-
+@onready var spell_shield_count = stats.spell_shield_count
 var attack_effects: Array[StatusEffect] = [] 
 var on_attack_effects: Array[Callable] = []    
 var damage_taken_modifiers: Array[Callable] = []
@@ -82,6 +84,9 @@ func _ready() -> void:
 	SkillTreeGl.skill_tree_prock_on_spawn(self)
 	health_bar.max_hp = HP0
 	health_bar.current_hp = HP0
+	$HP_Bar/Skill_Bar.set_max_charges(skill_bar_max) 
+	for i in range(skill_bar_start_count):
+		$HP_Bar/Skill_Bar.add_charge()
 
 func _process(delta: float) -> void:
 	current_animation.material = material
@@ -110,11 +115,10 @@ func _process(delta: float) -> void:
 	
 	if name_list.size() > 0 and rdy_to_attack and not Stuned and not is_attacking and not dead:
 		rdy_to_attack = false
-		if attack_count % 3 == 0: 
-			await multi_hit()
+		if $HP_Bar/Skill_Bar.current_charges >= skill_bar_max:
+			await on_evolve()
 		else:
 			await attack_sequence()
-		attack_count += 1
 
 # --- STANDARTNÍ ÚTOK (Nový systém) ---
 func attack_sequence(): 
@@ -128,14 +132,15 @@ func attack_sequence():
 	if dead == false:
 		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG, attack_effects)
 		process_attack_results(result)
-		
+		$HP_Bar/Skill_Bar.add_charge() 
+		attack_count += 1
 	await attack_animation.animation_finished
 	$AttackCD.start(CD)
 	idle = true
 	is_attacking = false
 
 # --- MULTI HIT (Nový systém - 2 rychlejší rány se 75% DMG) ---
-func multi_hit(): 
+func on_evolve(): 
 	idle = false
 	is_attacking = true
 	change_to_special_animation()
@@ -152,6 +157,7 @@ func multi_hit():
 	if dead == false:
 		var result2 = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG * 0.75, attack_effects)
 		process_attack_results(result2)
+		$HP_Bar/Skill_Bar.use_skill()
 	await special_animation.animation_finished
 	
 	$AttackCD.start(CD)
@@ -161,9 +167,6 @@ func multi_hit():
 func process_attack_results(result: Dictionary):
 	if result.hit_count == 0:
 		return
-	if result.killed_targets.size() > 0:
-		SkillTreeGl.skill_tree_prock_on_kill(self)
-
 	for effect in on_attack_effects:
 		effect.call(result, self)
 

@@ -42,6 +42,8 @@ func _on_button_pressed(clicked_button: TextureButton, active_group: Array, tier
 		if btn == clicked_button:
 			btn.disabled = false # Vybrané zůstane aktivní
 			btn.button_mask = 0
+			btn.toggle_mode = true
+			btn.set_pressed_no_signal(true)
 		else:
 			btn.disabled = true # Ostatní v témže tieru se zamknou
 			
@@ -114,3 +116,4 @@ func load_unit_tree(unit_name: String):
 	
 	# 2. Nyní ty kódy pošleme rovnou do tvé funkce, která fyzicky odemkne tlačítka
 	restore_unlocked_skills(saved_codes)
+	print(saved_codes)

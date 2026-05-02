@@ -4,7 +4,7 @@ extends Control
 @export var current_hp: float = 850
 @export var tick_interval: float = 25   # Čárka každých 100 HP
 @export var major_tick_interval: float = 100 # Silnější čárka každých xxx HP
-@export var border_color := Color.DARK_SLATE_GRAY
+@export var border_color := Color.DIM_GRAY
 
 
 var bar_color := Color(0.8, 0, 0, 0.6)

@@ -52,6 +52,9 @@ var attack_count: int = 0
 @onready var weight_class = stats.weight_class
 @onready var debuff_duration_mult = stats.debuff_duration_mult
 @onready var buff_duration_mult = stats.buff_duration_mult
+@onready var skill_bar_max = stats.skill_bar_max 
+@onready var skill_bar_start_count = stats.skill_bar_start_count
+@onready var spell_shield_count = stats.spell_shield_count
 var attack_effects: Array[StatusEffect] = [] 
 # 2. ÚTOK (NOVÉ) - "Když já trefím někoho"
 var on_attack_effects: Array[Callable] = []    #Chain Reaction...
@@ -76,6 +79,9 @@ func _ready() -> void:
 	$".".material = unique_material
 	health_bar.max_hp = HP0
 	health_bar.current_hp = HP0
+	$HP_Bar/Skill_Bar.set_max_charges(skill_bar_max)
+	for i in range(skill_bar_start_count):
+		$HP_Bar/Skill_Bar.add_charge()
 
 func _process(delta: float) -> void:
 	current_animation.material = material
@@ -102,8 +108,12 @@ func _process(delta: float) -> void:
 		current_animation.play()
 	
 	if name_list.size() > 0 and rdy_to_attack and not Stuned and not is_attacking and not dead:
-		rdy_to_attack = false
-		await attack_sequence()
+		rdy_to_attack = false 
+		if $HP_Bar/Skill_Bar.current_charges >= skill_bar_max:
+			#await on_evolve()
+			$HP_Bar/Skill_Bar.use_skill()
+		else:
+			await attack_sequence()
 
 func attack_sequence(): #prikaz utok
 	can_block = false
@@ -116,6 +126,8 @@ func attack_sequence(): #prikaz utok
 	if dead == false:
 		var result = SkillTreeGl.request_attack_to_Combat_Manager(self, target, DMG, attack_effects) #zaútočí + získá z toho útoku info (kolik dmg, kolik unit dostalo hit, jestli nekdo umrel...)
 		process_attack_results(result) #do SK i, to nad tim pr
+		$HP_Bar/Skill_Bar.add_charge() 
+		attack_count += 1
 	await attack_animation.animation_finished
 	$AttackCD.start(CD)
 	idle = true
@@ -157,9 +169,6 @@ func process_attack_results(result: Dictionary):
 	# Pokud jsme nikoho netrefili, efekty nespouštíme (nebo podle potřeby)
 	if result.hit_count == 0:
 		return
-	if result.killed_targets.size() > 0:
-		SkillTreeGl.skill_tree_prock_on_kill(self)
-
 	# Projdeme všechny aktivní útočné skilly (Lifesteal, atd.)
 	for effect in on_attack_effects:
 		# Předáme jim výsledek a sebe (jako útočníka)

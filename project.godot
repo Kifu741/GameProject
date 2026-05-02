@@ -69,6 +69,15 @@ First_Cast="deal more DMG on first attack"
 Suffering_Feeds_Me="attack deal + 10% for enemy debuff on target"
 Curse_Of_Shattering="add vurnability modifier to target"
 Plague_Cloud="spawne dsp cloud pod enemy na 5 s"
+Flesh_Tax="deals 5% max HP dmg"
+Burn_The_Witch="deal more dmg to mages"
+Inferno_Trigger="after 10 attack, any other deals burn"
+Perfect_Opener="first attack deal +50% DMG"
+Spray_Fire="target ranom enemies in range"
+Mega_Headshot="small chance to deal 3x dmg"
+Suppression_Fire="marksman skill"
+Rampage="gain CD while not moving"
+Focus_Shot=""
 
 [gui]
 

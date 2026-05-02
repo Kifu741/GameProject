@@ -249,10 +249,6 @@ var evolved_icon = {
 	"Templar": false,
 	"IceWizard": false,
 	"Swordsman": false,
-	"OrcRider": false,
-	"ArmoredOrc": false,
-	"EliteOrc": false,
-	"SkeletonGreatSwordMan": false,
 }
 
 var allowed_units =  {
